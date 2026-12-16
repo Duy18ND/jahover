@@ -1,0 +1,10082 @@
+[
+ {
+  "key": "t:1193890",
+  "word": "火災保険",
+  "reading": "かさいほけん",
+  "senses": [
+   {
+    "en": [
+     "fire insurance"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bảo hiểm hỏa hoạn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1162130",
+  "word": "一月",
+  "reading": "ひとつき",
+  "senses": [
+   {
+    "en": [
+     "one month"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "một tháng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1258870",
+  "word": "県知事",
+  "reading": "けんちじ",
+  "senses": [
+   {
+    "en": [
+     "prefectural governor"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thống đốc tỉnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1367380",
+  "word": "人工",
+  "reading": "じんこう",
+  "senses": [
+   {
+    "en": [
+     "artificial",
+     "man-made",
+     "human work",
+     "human skill",
+     "artificiality"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhân tạo",
+    "sức người",
+    "do con người làm ra"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1453790",
+  "word": "導入",
+  "reading": "どうにゅう",
+  "senses": [
+   {
+    "en": [
+     "introduction",
+     "bringing in",
+     "installation",
+     "setting up",
+     "importation"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "introduction (to a story, lecture, etc.)",
+     "introductory part"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "áp dụng",
+    "đưa vào sử dụng",
+    "nhập khẩu",
+    "triển khai"
+   ],
+   [
+    "phần mở đầu",
+    "lời dẫn nhập"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1589010",
+  "word": "置物",
+  "reading": "おきもの",
+  "senses": [
+   {
+    "en": [
+     "ornament",
+     "decorative object"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "figurehead",
+     "leader without real power"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đồ trang trí",
+    "vật trưng bày"
+   ],
+   [
+    "bù nhìn",
+    "kẻ bù nhìn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1145190",
+  "word": "レジスタンス",
+  "reading": "レジスタンス",
+  "senses": [
+   {
+    "en": [
+     "resistance (movement)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "popular resistance against a military invasion (esp. of that by the French against the Nazis in World War II)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phong trào kháng chiến",
+    "sự kháng cự"
+   ],
+   [
+    "phong trào kháng chiến (chống phát xít)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2821500",
+  "word": "一",
+  "reading": "ひと",
+  "senses": [
+   {
+    "en": [
+     "one"
+    ],
+    "pos": [
+     "pref"
+    ],
+    "info": [
+     "esp. ひと"
+    ]
+   },
+   {
+    "en": [
+     "one"
+    ],
+    "pos": [
+     "num"
+    ],
+    "info": [
+     "when counting aloud, usu. ひ or ひい"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "một",
+    "đơn (tiền tố)"
+   ],
+   [
+    "một"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1433090",
+  "word": "通学",
+  "reading": "つうがく",
+  "senses": [
+   {
+    "en": [
+     "commuting to school",
+     "school commute"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đi học",
+    "sự đi học"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2843418",
+  "word": "新型コロナウイルス感染症",
+  "reading": "しんがたコロナウイルスかんせんしょう",
+  "senses": [
+   {
+    "en": [
+     "COVID-19",
+     "coronavirus disease 2019"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "med"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bệnh do virus corona 2019",
+    "COVID-19"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1046160",
+  "word": "瓜姆",
+  "reading": "グアム",
+  "senses": [
+   {
+    "en": [
+     "Guam"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "Guam"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: không có dấu tiếng Việt",
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1598710",
+  "word": "刺",
+  "reading": "とげ",
+  "senses": [
+   {
+    "en": [
+     "thorn",
+     "spine",
+     "prickle"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "splinter (esp. lodged in one's flesh)",
+     "hard sharp item (esp. lodged in one's throat, e.g. fish bone)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "biting words"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "gai (thực vật, động vật)"
+   ],
+   [
+    "dằm (đâm vào da)",
+    "xương (mắc ở họng)"
+   ],
+   [
+    "lời nói cay độc",
+    "lời châm chọc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1268990",
+  "word": "午後",
+  "reading": "ごご",
+  "senses": [
+   {
+    "en": [
+     "afternoon",
+     "p.m."
+    ],
+    "pos": [
+     "n",
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "buổi chiều",
+    "chiều",
+    "sau mười hai giờ trưa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1755570",
+  "word": "山間",
+  "reading": "やまあい",
+  "senses": [
+   {
+    "en": [
+     "(in) the mountains",
+     "(among) the mountains",
+     "(through) the mountains",
+     "(in a) mountain valley"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giữa các ngọn núi",
+    "vùng núi",
+    "thung lũng núi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1549260",
+  "word": "卵巣",
+  "reading": "らんそう",
+  "senses": [
+   {
+    "en": [
+     "ovary"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "anat"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "buồng trứng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1310330",
+  "word": "支流",
+  "reading": "しりゅう",
+  "senses": [
+   {
+    "en": [
+     "tributary",
+     "branch"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhánh sông",
+    "chi lưu",
+    "nhánh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1581730",
+  "word": "注ぐ",
+  "reading": "そそぐ",
+  "senses": [
+   {
+    "en": [
+     "to pour (into)"
+    ],
+    "pos": [
+     "v5g",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to sprinkle on (from above)",
+     "to water (e.g. plants)",
+     "to pour onto",
+     "to spray"
+    ],
+    "pos": [
+     "v5g",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to shed (tears)"
+    ],
+    "pos": [
+     "v5g",
+     "vt"
+    ],
+    "info": [
+     "as 涙を〜"
+    ]
+   },
+   {
+    "en": [
+     "to concentrate one's energy (strength, attention, etc.) on",
+     "to devote to",
+     "to fix (one's eyes) on"
+    ],
+    "pos": [
+     "v5g",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to flow into (e.g. of a river)",
+     "to run into",
+     "to drain into"
+    ],
+    "pos": [
+     "v5g",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "to fall (of rain, snow)",
+     "to pour down"
+    ],
+    "pos": [
+     "v5g",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rót",
+    "đổ vào"
+   ],
+   [
+    "tưới (nước)",
+    "vẩy (nước)"
+   ],
+   [
+    "chảy (nước mắt)",
+    "rơi (lệ)"
+   ],
+   [
+    "dồn hết",
+    "cống hiến",
+    "tập trung (sức lực, tình cảm)"
+   ],
+   [
+    "đổ ra",
+    "chảy vào (sông, biển)"
+   ],
+   [
+    "rơi xuống (mưa, tuyết)",
+    "đổ xuống"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1358930",
+  "word": "伸び率",
+  "reading": "のびりつ",
+  "senses": [
+   {
+    "en": [
+     "growth rate"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "elongation percentage"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "physics"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tốc độ tăng trưởng",
+    "tỉ lệ tăng trưởng"
+   ],
+   [
+    "độ giãn dài",
+    "tỉ lệ giãn dài"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1103430",
+  "word": "パンフ",
+  "reading": "パンフ",
+  "senses": [
+   {
+    "en": [
+     "pamphlet",
+     "brochure",
+     "leaflet"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tờ rơi",
+    "tập gấp quảng cáo",
+    "sách mỏng giới thiệu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2038160",
+  "word": "誰にも",
+  "reading": "だれにも",
+  "senses": [
+   {
+    "en": [
+     "to anyone",
+     "to everyone"
+    ],
+    "pos": [
+     "exp"
+    ]
+   },
+   {
+    "en": [
+     "by anyone",
+     "by everyone"
+    ],
+    "pos": [
+     "exp"
+    ]
+   },
+   {
+    "en": [
+     "in everyone",
+     "in anyone"
+    ],
+    "pos": [
+     "exp"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cho bất cứ ai",
+    "với bất cứ ai"
+   ],
+   [
+    "bởi bất cứ ai"
+   ],
+   [
+    "ở bất cứ ai"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1714030",
+  "word": "対論",
+  "reading": "たいろん",
+  "senses": [
+   {
+    "en": [
+     "arguing face to face"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tranh luận trực tiếp",
+    "đối luận",
+    "tranh cãi mặt đối mặt"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1531530",
+  "word": "名残",
+  "reading": "なごり",
+  "senses": [
+   {
+    "en": [
+     "remains",
+     "traces",
+     "vestiges",
+     "relics"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "(the sorrow of) parting"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "end"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dấu vết",
+    "tàn tích",
+    "dấu tích còn lại"
+   ],
+   [
+    "nỗi lưu luyến khi chia tay"
+   ],
+   [
+    "sự kết thúc",
+    "tàn cuộc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1134830",
+  "word": "モザンビーク",
+  "reading": "モザンビーク",
+  "senses": [
+   {
+    "en": [
+     "Mozambique"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "Mozambique"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: không có dấu tiếng Việt",
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1019620",
+  "word": "アルミ",
+  "reading": "アルミ",
+  "senses": [
+   {
+    "en": [
+     "aluminum",
+     "aluminium"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhôm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1180060",
+  "word": "応用",
+  "reading": "おうよう",
+  "senses": [
+   {
+    "en": [
+     "(practical) application",
+     "putting to practical use"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "applied (e.g. physics, linguistics, research)"
+    ],
+    "pos": [
+     "adj-f"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ứng dụng",
+    "vận dụng"
+   ],
+   [
+    "ứng dụng (như vật lý ứng dụng)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2820720",
+  "word": "実に",
+  "reading": "じつに",
+  "senses": [
+   {
+    "en": [
+     "really",
+     "truly",
+     "indeed",
+     "very",
+     "extremely",
+     "terribly"
+    ],
+    "pos": [
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thực sự",
+    "quả thực",
+    "thật là"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1099990",
+  "word": "バレリーナ",
+  "reading": "バレリーナ",
+  "senses": [
+   {
+    "en": [
+     "ballerina"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nữ diễn viên ba lê"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1609410",
+  "word": "恐る恐る",
+  "reading": "おそるおそる",
+  "senses": [
+   {
+    "en": [
+     "fearfully",
+     "timidly",
+     "nervously",
+     "cautiously",
+     "gingerly"
+    ],
+    "pos": [
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rón rén",
+    "khép nép",
+    "rụt rè",
+    "ngập ngừng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1088990",
+  "word": "ドリーム",
+  "reading": "ドリーム",
+  "senses": [
+   {
+    "en": [
+     "dream"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giấc mơ",
+    "ước mơ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1528160",
+  "word": "魅力的",
+  "reading": "みりょくてき",
+  "senses": [
+   {
+    "en": [
+     "charming",
+     "fascinating",
+     "attractive"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hấp dẫn",
+    "lôi cuốn",
+    "quyến rũ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1259210",
+  "word": "見せる",
+  "reading": "みせる",
+  "senses": [
+   {
+    "en": [
+     "to show",
+     "to display"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to make (something or someone) look ...",
+     "to present an appearance of ..."
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to make (something) worth watching",
+     "to be entertaining"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to have (something) looked at (by a specialist)",
+     "to have (an antique, etc.) appraised"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to have (an injury, person, etc.) looked at (by a doctor)",
+     "to take (someone) to a doctor"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ],
+    "info": [
+     "also written as 診せる"
+    ]
+   },
+   {
+    "en": [
+     "to make a show of (doing)",
+     "to do in a conspicuous manner",
+     "to do in view of others"
+    ],
+    "pos": [
+     "aux-v",
+     "v1"
+    ],
+    "info": [
+     "after the -te form of a verb"
+    ]
+   },
+   {
+    "en": [
+     "to resolve to do",
+     "to do at any cost",
+     "to show others that one will ..."
+    ],
+    "pos": [
+     "aux-v",
+     "v1"
+    ],
+    "info": [
+     "after the -te form of a verb"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cho xem",
+    "cho thấy",
+    "chỉ cho"
+   ],
+   [
+    "làm cho vẻ như",
+    "tỏ vẻ",
+    "tạo cảm giác"
+   ],
+   [
+    "làm cho đáng xem",
+    "cuốn hút người xem"
+   ],
+   [
+    "đem cho chuyên gia giám định",
+    "cho chuyên gia xem"
+   ],
+   [
+    "đưa đi khám",
+    "cho bác sĩ xem"
+   ],
+   [
+    "làm ra vẻ (cho người khác thấy)"
+   ],
+   [
+    "nhất quyết làm (cho biết tay)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1004710",
+  "word": "この頃",
+  "reading": "このごろ",
+  "senses": [
+   {
+    "en": [
+     "these days",
+     "nowadays",
+     "now",
+     "at present",
+     "recently",
+     "lately"
+    ],
+    "pos": [
+     "adv",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dạo này",
+    "gần đây",
+    "thời gian này"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1386470",
+  "word": "説明書",
+  "reading": "せつめいしょ",
+  "senses": [
+   {
+    "en": [
+     "(printed) instructions",
+     "manual",
+     "explanatory leaflet (pamphlet, note)",
+     "description"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bản hướng dẫn",
+    "sách hướng dẫn",
+    "tờ hướng dẫn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1063890",
+  "word": "シンボリスト",
+  "reading": "シンボリスト",
+  "senses": [
+   {
+    "en": [
+     "symbolist"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "người theo chủ nghĩa tượng trưng",
+    "nhà thơ tượng trưng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1330410",
+  "word": "樹立",
+  "reading": "じゅりつ",
+  "senses": [
+   {
+    "en": [
+     "establishment",
+     "founding",
+     "setting (a record)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thiết lập",
+    "thành lập",
+    "lập (kỷ lục)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1260890",
+  "word": "元帥",
+  "reading": "げんすい",
+  "senses": [
+   {
+    "en": [
+     "(field) marshal",
+     "(fleet) admiral",
+     "general of the army"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thống chế",
+    "nguyên soái",
+    "đô đốc hải quân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1277570",
+  "word": "好感",
+  "reading": "こうかん",
+  "senses": [
+   {
+    "en": [
+     "good feeling",
+     "good will",
+     "favourable impression",
+     "favorable impression"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thiện cảm",
+    "ấn tượng tốt"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1543930",
+  "word": "余韻",
+  "reading": "よいん",
+  "senses": [
+   {
+    "en": [
+     "reverberation",
+     "swelling (of a hymn)",
+     "trailing note"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "lingering memory",
+     "aftertaste"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "suggestiveness (of a book, poem, etc.)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tiếng vang vọng",
+    "dư âm"
+   ],
+   [
+    "dư ba",
+    "dư vị",
+    "nỗi niềm còn đọng lại"
+   ],
+   [
+    "ý tại ngôn ngoại",
+    "nốt lắng đọng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1418150",
+  "word": "担架",
+  "reading": "たんか",
+  "senses": [
+   {
+    "en": [
+     "stretcher",
+     "litter",
+     "gurney"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cáng cứu thương",
+    "cáng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1629290",
+  "word": "１４日",
+  "reading": "じゅうよっか",
+  "senses": [
+   {
+    "en": [
+     "14th day of the month"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "14 days"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngày 14 (trong tháng)"
+   ],
+   [
+    "mười bốn ngày",
+    "14 ngày"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1214730",
+  "word": "艦船",
+  "reading": "かんせん",
+  "senses": [
+   {
+    "en": [
+     "warships and other vessels"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "naval vessels"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tàu chiến và thuyền bè"
+   ],
+   [
+    "tàu quân sự",
+    "chiến hạm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1057190",
+  "word": "サブ",
+  "reading": "サブ",
+  "senses": [
+   {
+    "en": [
+     "sub",
+     "substitute",
+     "reserve",
+     "backup"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "sub-"
+    ],
+    "pos": [
+     "pref"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dự bị",
+    "phụ trợ",
+    "thay thế"
+   ],
+   [
+    "phụ-",
+    "thứ-"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1381830",
+  "word": "静けさ",
+  "reading": "しずけさ",
+  "senses": [
+   {
+    "en": [
+     "stillness",
+     "silence",
+     "quiet",
+     "hush",
+     "calm",
+     "serenity"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sự yên tĩnh",
+    "sự tĩnh lặng",
+    "sự thanh bình"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1303180",
+  "word": "山崩れ",
+  "reading": "やまくずれ",
+  "senses": [
+   {
+    "en": [
+     "landslide"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sạt lở đất",
+    "lở núi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1289400",
+  "word": "今日は",
+  "reading": "こんにちは",
+  "senses": [
+   {
+    "en": [
+     "hello",
+     "good day",
+     "good afternoon"
+    ],
+    "pos": [
+     "int"
+    ],
+    "misc": [
+     "uk"
+    ],
+    "info": [
+     "は is pronounced as わ"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "xin chào",
+    "chào buổi chiều"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1473410",
+  "word": "媒酌",
+  "reading": "ばいしゃく",
+  "senses": [
+   {
+    "en": [
+     "matchmaking",
+     "acting as a go-between"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "làm mối",
+    "mai mối"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1253650",
+  "word": "激減",
+  "reading": "げきげん",
+  "senses": [
+   {
+    "en": [
+     "dramatic decrease",
+     "sharp drop",
+     "sudden fall"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giảm mạnh",
+    "giảm sút nghiêm trọng",
+    "sụt giảm đột ngột"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2016410",
+  "word": "みたい",
+  "reading": "みたい",
+  "senses": [
+   {
+    "en": [
+     "-like",
+     "sort of",
+     "similar to",
+     "resembling"
+    ],
+    "pos": [
+     "suf",
+     "adj-na"
+    ],
+    "misc": [
+     "col"
+    ]
+   },
+   {
+    "en": [
+     "it seems that ...",
+     "it looks like ...",
+     "apparently"
+    ],
+    "pos": [
+     "aux"
+    ],
+    "misc": [
+     "col"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "như",
+    "giống như"
+   ],
+   [
+    "có vẻ như",
+    "hình như",
+    "dường như"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1290640",
+  "word": "魂胆",
+  "reading": "こんたん",
+  "senses": [
+   {
+    "en": [
+     "ulterior motive",
+     "plot",
+     "scheme"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "complicated circumstances",
+     "intricacies"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dã tâm",
+    "ý đồ đen tối",
+    "mưu đồ"
+   ],
+   [
+    "tình thế phức tạp",
+    "uẩn khúc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1524720",
+  "word": "毎日",
+  "reading": "まいにち",
+  "senses": [
+   {
+    "en": [
+     "every day",
+     "daily"
+    ],
+    "pos": [
+     "n",
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mỗi ngày",
+    "hằng ngày"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1454170",
+  "word": "道筋",
+  "reading": "みちすじ",
+  "senses": [
+   {
+    "en": [
+     "course (of a road, moving object, etc.)",
+     "way",
+     "route",
+     "path",
+     "road"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "course (of events, action, etc.)",
+     "direction (e.g. an argument is heading in)",
+     "process"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "reasoning",
+     "logic",
+     "coherence"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đường đi",
+    "lộ trình",
+    "tuyến đường"
+   ],
+   [
+    "trình tự",
+    "tiến trình",
+    "hướng phát triển"
+   ],
+   [
+    "tính logic",
+    "mạch lạc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2016840",
+  "word": "やった",
+  "reading": "やった",
+  "senses": [
+   {
+    "en": [
+     "hooray",
+     "yay",
+     "whee",
+     "yowzer",
+     "whoopee",
+     "yes"
+    ],
+    "pos": [
+     "int"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hoan hô",
+    "tuyệt vời",
+    "làm được rồi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1436400",
+  "word": "提示",
+  "reading": "ていじ",
+  "senses": [
+   {
+    "en": [
+     "presentation (of a passport, ID, etc.)",
+     "showing",
+     "production (e.g. of documents)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "presentation (of a plan, response, etc.)",
+     "bringing up",
+     "citing (an example)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "xuất trình (giấy tờ, hộ chiếu)"
+   ],
+   [
+    "đưa ra",
+    "đề xuất (kế hoạch, phương án)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1391650",
+  "word": "旋回",
+  "reading": "せんかい",
+  "senses": [
+   {
+    "en": [
+     "revolution",
+     "rotation",
+     "turning",
+     "circling",
+     "swiveling"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "turning (an aircraft or ship)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "quay vòng",
+    "xoay vòng",
+    "lượn vòng"
+   ],
+   [
+    "đổi hướng (máy bay, tàu thuyền)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1341240",
+  "word": "瞬時",
+  "reading": "しゅんじ",
+  "senses": [
+   {
+    "en": [
+     "instant",
+     "moment",
+     "(split) second",
+     "(in a) flash",
+     "(in the) blink of an eye"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khoảnh khoắc",
+    "chớp mắt",
+    "tức thì"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1546150",
+  "word": "溶接",
+  "reading": "ようせつ",
+  "senses": [
+   {
+    "en": [
+     "welding"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hàn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1313120",
+  "word": "歯科医",
+  "reading": "しかい",
+  "senses": [
+   {
+    "en": [
+     "dentist"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nha sĩ",
+    "bác sĩ nha khoa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1271370",
+  "word": "誤植",
+  "reading": "ごしょく",
+  "senses": [
+   {
+    "en": [
+     "misprint",
+     "typographical error",
+     "typo"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lỗi in ấn",
+    "lỗi đánh máy"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1134260",
+  "word": "メンタル",
+  "reading": "メンタル",
+  "senses": [
+   {
+    "en": [
+     "mental"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "mental health",
+     "mental state",
+     "mental resolve",
+     "mentality"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "(thuộc) tinh thần",
+    "(thuộc) tâm lý"
+   ],
+   [
+    "tinh thần",
+    "tâm lý",
+    "sức khỏe tinh thần"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1312400",
+  "word": "試行",
+  "reading": "しこう",
+  "senses": [
+   {
+    "en": [
+     "making an attempt",
+     "trial run"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thử nghiệm",
+    "làm thử",
+    "chạy thử"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1556040",
+  "word": "類",
+  "reading": "るい",
+  "senses": [
+   {
+    "en": [
+     "kind",
+     "sort",
+     "type",
+     "class",
+     "genus",
+     "order",
+     "family"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ]
+   },
+   {
+    "en": [
+     "similar example",
+     "parallel",
+     "the like"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "loại",
+    "thứ",
+    "hạng",
+    "chi (sinh học)"
+   ],
+   [
+    "thứ tương tự",
+    "ví dụ tương tự"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1087370",
+  "word": "トロール",
+  "reading": "トロール",
+  "senses": [
+   {
+    "en": [
+     "trawl (net)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lưới cào",
+    "lưới kéo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1596950",
+  "word": "戦い",
+  "reading": "たたかい",
+  "senses": [
+   {
+    "en": [
+     "battle",
+     "war",
+     "fight",
+     "conflict"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "fight (against time, poverty, etc.)",
+     "struggle (for freedom, survival, etc.)",
+     "war (e.g. on drugs)",
+     "battle (e.g. against nature)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "contest",
+     "competition",
+     "match",
+     "game"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trận chiến",
+    "cuộc chiến",
+    "chiến tranh"
+   ],
+   [
+    "cuộc đấu tranh",
+    "sự vật lộn (với thời gian, bệnh tật...)"
+   ],
+   [
+    "trận đấu",
+    "cuộc thi đấu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1362950",
+  "word": "申し上げる",
+  "reading": "もうしあげる",
+  "senses": [
+   {
+    "en": [
+     "to say",
+     "to tell",
+     "to state",
+     "to express",
+     "to offer",
+     "to extend (greetings, congratulations, etc.)"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ],
+    "misc": [
+     "hum"
+    ]
+   },
+   {
+    "en": [
+     "to do"
+    ],
+    "pos": [
+     "v1",
+     "aux-v"
+    ],
+    "misc": [
+     "hum"
+    ],
+    "info": [
+     "after a word beginning with お- or ご-"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thưa",
+    "bày tỏ",
+    "nói"
+   ],
+   [
+    "làm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1402840",
+  "word": "送付",
+  "reading": "そうふ",
+  "senses": [
+   {
+    "en": [
+     "sending",
+     "forwarding",
+     "remitting"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "gửi đi",
+    "chuyển gửi (tài liệu, hàng hóa)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1425750",
+  "word": "仲介",
+  "reading": "ちゅうかい",
+  "senses": [
+   {
+    "en": [
+     "agency",
+     "intermediation"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "môi giới",
+    "làm trung gian"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1030660",
+  "word": "エロ",
+  "reading": "エロ",
+  "senses": [
+   {
+    "en": [
+     "erotic",
+     "pornographic",
+     "obscene"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   },
+   {
+    "en": [
+     "perverted",
+     "horny",
+     "dirty"
+    ],
+    "pos": [
+     "n-pref"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khiêu dâm",
+    "gợi dục",
+    "đồi trụy"
+   ],
+   [
+    "dâm dục",
+    "hám gái",
+    "dâm đãng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1370480",
+  "word": "図版",
+  "reading": "ずはん",
+  "senses": [
+   {
+    "en": [
+     "plate",
+     "illustration",
+     "figure"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hình minh họa",
+    "tranh minh họa (trong sách)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2142120",
+  "word": "でなければならない",
+  "reading": "でなければならない",
+  "senses": [
+   {
+    "en": [
+     "having to be",
+     "must be",
+     "should be",
+     "ought to be"
+    ],
+    "pos": [
+     "exp"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phải là",
+    "bắt buộc phải là"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1126140",
+  "word": "マーク",
+  "reading": "マーク",
+  "senses": [
+   {
+    "en": [
+     "mark",
+     "sign",
+     "symbol",
+     "emblem",
+     "logo",
+     "label",
+     "brand"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "to mark",
+     "to put a mark on"
+    ],
+    "pos": [
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "trademark"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   },
+   {
+    "en": [
+     "paying attention to",
+     "keeping one's eye on",
+     "watching",
+     "marking (a player)",
+     "guarding"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "setting (a record)",
+     "posting",
+     "recording"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dấu",
+    "ký hiệu",
+    "biểu tượng",
+    "logo"
+   ],
+   [
+    "đánh dấu"
+   ],
+   [
+    "nhãn hiệu thương mại"
+   ],
+   [
+    "để mắt tới",
+    "theo dõi",
+    "kèm người (thể thao)"
+   ],
+   [
+    "thiết lập (kỷ lục)",
+    "đạt được"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1408990",
+  "word": "舵",
+  "reading": "かじ",
+  "senses": [
+   {
+    "en": [
+     "rudder",
+     "helm"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bánh lái",
+    "lá lái"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1073380",
+  "word": "スポーツ新聞",
+  "reading": "スポーツしんぶん",
+  "senses": [
+   {
+    "en": [
+     "sports newspaper"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "báo thể thao"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1609940",
+  "word": "順路",
+  "reading": "じゅんろ",
+  "senses": [
+   {
+    "en": [
+     "(regular) route",
+     "fixed route",
+     "specified route",
+     "suggested route"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lộ trình quy định",
+    "tuyến đường theo hướng dẫn",
+    "lối đi tham quan"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1433550",
+  "word": "通夜",
+  "reading": "つや",
+  "senses": [
+   {
+    "en": [
+     "all-night vigil over a body",
+     "wake"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lễ thức canh người chết",
+    "lễ viếng trước tang lễ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1516190",
+  "word": "宝庫",
+  "reading": "ほうこ",
+  "senses": [
+   {
+    "en": [
+     "treasury",
+     "treasure house",
+     "storehouse",
+     "repository"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "treasure trove",
+     "rich source (of)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kho tàng",
+    "kho báu"
+   ],
+   [
+    "nguồn dồi dào",
+    "mỏ (thông tin, tài nguyên)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1322880",
+  "word": "社債",
+  "reading": "しゃさい",
+  "senses": [
+   {
+    "en": [
+     "corporate bond",
+     "corporate debenture"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trái phiếu công ty",
+    "trái phiếu doanh nghiệp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1411430",
+  "word": "退陣",
+  "reading": "たいじん",
+  "senses": [
+   {
+    "en": [
+     "resignation",
+     "stepping down",
+     "retirement"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "retreat",
+     "decamping",
+     "withdrawal"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "từ chức",
+    "rút lui (khỏi chức vụ, chính trường)"
+   ],
+   [
+    "rút quân",
+    "rút lui"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1258880",
+  "word": "県庁",
+  "reading": "けんちょう",
+  "senses": [
+   {
+    "en": [
+     "prefectural office"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ủy ban tỉnh",
+    "tòa thị chính tỉnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1493640",
+  "word": "不相応",
+  "reading": "ふそうおう",
+  "senses": [
+   {
+    "en": [
+     "unsuited",
+     "inappropriate",
+     "improper",
+     "undeserved"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "không tương xứng",
+    "không phù hợp",
+    "quá sức"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1625610",
+  "word": "配管",
+  "reading": "はいかん",
+  "senses": [
+   {
+    "en": [
+     "plumbing",
+     "piping"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đặt ống",
+    "lắp ráp đường ống",
+    "hệ thống đường ống"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1480720",
+  "word": "反対側",
+  "reading": "はんたいがわ",
+  "senses": [
+   {
+    "en": [
+     "opposite side",
+     "opposition"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phía đối diện",
+    "bên đối lập",
+    "bên phản đối"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1539100",
+  "word": "優位",
+  "reading": "ゆうい",
+  "senses": [
+   {
+    "en": [
+     "predominance",
+     "superiority",
+     "ascendancy",
+     "advantage",
+     "supremacy"
+    ],
+    "pos": [
+     "n",
+     "adj-na"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ưu thế",
+    "vị thế vượt trội"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1142130",
+  "word": "リニア",
+  "reading": "リニア",
+  "senses": [
+   {
+    "en": [
+     "linear"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "linear motor train",
+     "linear induction motor train",
+     "magnetic levitation train",
+     "maglev train"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tuyến tính"
+   ],
+   [
+    "tàu đệm từ",
+    "tàu tuyến tính"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1562400",
+  "word": "話題",
+  "reading": "わだい",
+  "senses": [
+   {
+    "en": [
+     "topic",
+     "subject"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "much talked about",
+     "topical",
+     "in the news",
+     "hot"
+    ],
+    "pos": [
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chủ đề",
+    "đề tài"
+   ],
+   [
+    "được quan tâm",
+    "nổi bật",
+    "gây sốt"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1537980",
+  "word": "役に立つ",
+  "reading": "やくにたつ",
+  "senses": [
+   {
+    "en": [
+     "to be helpful",
+     "to be useful"
+    ],
+    "pos": [
+     "exp",
+     "v5t"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "có ích",
+    "có ích lợi",
+    "giúp ích"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1170210",
+  "word": "院長",
+  "reading": "いんちょう",
+  "senses": [
+   {
+    "en": [
+     "director (of a hospital, institution, academy, etc.)",
+     "superintendent",
+     "rector"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "viện trưởng",
+    "giám đốc (bệnh viện, học viện...)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1463310",
+  "word": "二塁",
+  "reading": "にるい",
+  "senses": [
+   {
+    "en": [
+     "second base"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "baseb"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chốt hai",
+    "gôn hai"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1304410",
+  "word": "斬新",
+  "reading": "ざんしん",
+  "senses": [
+   {
+    "en": [
+     "novel",
+     "original",
+     "new",
+     "innovative"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mới lạ",
+    "độc đáo",
+    "sáng tạo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1034270",
+  "word": "オクラ",
+  "reading": "オクラ",
+  "senses": [
+   {
+    "en": [
+     "okra (Abelmoschus esculentus)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đậu bắp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1533220",
+  "word": "免職",
+  "reading": "めんしょく",
+  "senses": [
+   {
+    "en": [
+     "dismissal",
+     "sacking",
+     "discharge"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bãi chức",
+    "miễn nhiệm",
+    "sa thải"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1497360",
+  "word": "浮かべる",
+  "reading": "うかべる",
+  "senses": [
+   {
+    "en": [
+     "to float",
+     "to set afloat",
+     "to launch"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to show on one's face (smile, sadness, etc.)"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to recall",
+     "to call to mind",
+     "to imagine",
+     "to think of"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thả nổi",
+    "cho nổi"
+   ],
+   [
+    "hiện lên (nụ cười, nét mặt...)",
+    "lộ ra"
+   ],
+   [
+    "gợi nhớ",
+    "nghĩ ra",
+    "nhớ lại"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1497870",
+  "word": "腐敗",
+  "reading": "ふはい",
+  "senses": [
+   {
+    "en": [
+     "decomposition",
+     "putrefaction",
+     "putrescence",
+     "spoilage"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "corruption",
+     "degeneracy",
+     "decay",
+     "depravity"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thối rữa",
+    "mục nát",
+    "ôi thiu"
+   ],
+   [
+    "tham nhũng",
+    "hủ bại",
+    "suy đồi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1514590",
+  "word": "補助",
+  "reading": "ほじょ",
+  "senses": [
+   {
+    "en": [
+     "assistance",
+     "support",
+     "help",
+     "aid"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "subsidy",
+     "supplement",
+     "subvention",
+     "grant-in-aid"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "spotting (in weight training)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hỗ trợ",
+    "bổ trợ",
+    "giúp đỡ"
+   ],
+   [
+    "trợ cấp",
+    "bao cấp"
+   ],
+   [
+    "đỡ tạ",
+    "hỗ trợ (trong tập tạ)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2846699",
+  "word": "パラパラ",
+  "reading": "パラパラ",
+  "senses": [
+   {
+    "en": [
+     "para para",
+     "disco dancing with synchronized arm motions"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "điệu nhảy parapara"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1076400",
+  "word": "タブー",
+  "reading": "タブー",
+  "senses": [
+   {
+    "en": [
+     "taboo"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "điều cấm kỵ",
+    "điều kiêng kỵ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1455670",
+  "word": "独り言",
+  "reading": "ひとりごと",
+  "senses": [
+   {
+    "en": [
+     "soliloquy",
+     "monologue",
+     "speaking to oneself"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nói một mình",
+    "độc thoại"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1020240",
+  "word": "アンチ",
+  "reading": "アンチ",
+  "senses": [
+   {
+    "en": [
+     "anti-"
+    ],
+    "pos": [
+     "pref"
+    ]
+   },
+   {
+    "en": [
+     "hater"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "col"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chống",
+    "phản"
+   ],
+   [
+    "người ghét",
+    "antifan"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1486200",
+  "word": "微量",
+  "reading": "びりょう",
+  "senses": [
+   {
+    "en": [
+     "minuscule amount",
+     "extremely small quantity"
+    ],
+    "pos": [
+     "n",
+     "adj-na",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lượng cực nhỏ",
+    "lượng vi mô",
+    "vi lượng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1291180",
+  "word": "差し支える",
+  "reading": "さしつかえる",
+  "senses": [
+   {
+    "en": [
+     "to interfere (with)",
+     "to hinder",
+     "to be hindered (from doing)",
+     "to become impeded",
+     "to have difficulty",
+     "to suffer inconvenience"
+    ],
+    "pos": [
+     "v1",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cản trở",
+    "ảnh hưởng tiêu cực",
+    "gây trở ngại"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1584790",
+  "word": "問屋",
+  "reading": "とんや",
+  "senses": [
+   {
+    "en": [
+     "wholesale store",
+     "wholesale dealer",
+     "wholesaler"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đại lý bán buôn",
+    "nhà bán buôn",
+    "cửa hàng bán buôn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1006550",
+  "word": "せっかち",
+  "reading": "せっかち",
+  "senses": [
+   {
+    "en": [
+     "hasty",
+     "impatient",
+     "restless",
+     "rash"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ],
+    "info": [
+     "from 急き勝ち (haste-prone)"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nóng vội",
+    "vội vàng",
+    "hấp tấp",
+    "thiếu kiên nhẫn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2836842",
+  "word": "好感度",
+  "reading": "こうかんど",
+  "senses": [
+   {
+    "en": [
+     "likability",
+     "favorability",
+     "popularity"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "độ thiện cảm",
+    "mức độ được yêu thích"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1367760",
+  "word": "人材",
+  "reading": "じんざい",
+  "senses": [
+   {
+    "en": [
+     "capable person",
+     "talented person"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "human resources",
+     "personnel"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhân tài",
+    "người tài năng"
+   ],
+   [
+    "nhân lực",
+    "nguồn nhân lực"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1084700",
+  "word": "トーナメント",
+  "reading": "トーナメント",
+  "senses": [
+   {
+    "en": [
+     "tournament"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "knockout tournament (esp. single-elimination)",
+     "elimination tournament"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giải đấu",
+    "vòng đấu"
+   ],
+   [
+    "đấu loại trực tiếp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1558220",
+  "word": "歴代",
+  "reading": "れきだい",
+  "senses": [
+   {
+    "en": [
+     "successive generations",
+     "successive emperors"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "các đời",
+    "qua các thời kỳ",
+    "nhiều thế hệ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1053130",
+  "word": "コンパス",
+  "reading": "コンパス",
+  "senses": [
+   {
+    "en": [
+     "compass (for drawing circles, etc.)",
+     "pair of compasses"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "(mariner's) compass"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "length of one's stride",
+     "length of one's legs"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "col"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "com-pa"
+   ],
+   [
+    "la bàn"
+   ],
+   [
+    "sải chân",
+    "chiều dài chân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: không có dấu tiếng Việt"
+  ]
+ },
+ {
+  "key": "t:1211480",
+  "word": "完遂",
+  "reading": "かんすい",
+  "senses": [
+   {
+    "en": [
+     "successful execution",
+     "accomplishment",
+     "completion",
+     "fulfillment",
+     "carrying through"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hoàn thành",
+    "làm trọn",
+    "thực hiện đến cùng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1202320",
+  "word": "絵巻物",
+  "reading": "えまきもの",
+  "senses": [
+   {
+    "en": [
+     "picture scroll"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "art"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cuộn tranh",
+    "tranh cuộn emakimono"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1324940",
+  "word": "主",
+  "reading": "おも",
+  "senses": [
+   {
+    "en": [
+     "chief",
+     "main",
+     "principal",
+     "important"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "main secondary or supporting role (in kyogen)"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ],
+    "info": [
+     "usu. written as オモ"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chính",
+    "chủ yếu",
+    "quan trọng"
+   ],
+   [
+    "vai phụ chính (trong kịch kyogen)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1792100",
+  "word": "内閣法制局",
+  "reading": "ないかくほうせいきょく",
+  "senses": [
+   {
+    "en": [
+     "Cabinet Legislation Bureau"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "Cục Pháp chế Nội các"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1074700",
+  "word": "セミコロン",
+  "reading": "セミコロン",
+  "senses": [
+   {
+    "en": [
+     "semicolon"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dấu chấm phẩy"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1620220",
+  "word": "続伸",
+  "reading": "ぞくしん",
+  "senses": [
+   {
+    "en": [
+     "continuous rise (in market price)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tiếp tục tăng giá",
+    "tăng liên tục (giá thị trường)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2037270",
+  "word": "ブログ",
+  "reading": "ブログ",
+  "senses": [
+   {
+    "en": [
+     "blog"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "internet"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "blog",
+    "nhật ký điện tử"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1484930",
+  "word": "非常に",
+  "reading": "ひじょうに",
+  "senses": [
+   {
+    "en": [
+     "very",
+     "extremely",
+     "exceedingly"
+    ],
+    "pos": [
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rất",
+    "vô cùng",
+    "cực kỳ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1333150",
+  "word": "臭い",
+  "reading": "くさい",
+  "senses": [
+   {
+    "en": [
+     "stinking",
+     "smelly"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "suspicious",
+     "fishy"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "hammy (acting)",
+     "over-the-top",
+     "cheesy"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "clumsy",
+     "unskilled"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "(overly) gamey",
+     "strong-tasting"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "smelling of"
+    ],
+    "pos": [
+     "suf",
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "looking like",
+     "appearing like",
+     "smacking of",
+     "-ish"
+    ],
+    "pos": [
+     "suf",
+     "adj-i"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hôi",
+    "thối",
+    "có mùi khó chịu"
+   ],
+   [
+    "đáng ngờ",
+    "khả nghi"
+   ],
+   [
+    "khoa trương",
+    "làm quá (diễn xuất)"
+   ],
+   [
+    "vụng về"
+   ],
+   [
+    "nồng mùi thịt thú rừng"
+   ],
+   [
+    "có mùi"
+   ],
+   [
+    "mang vẻ",
+    "đậm mùi",
+    "có vẻ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1254790",
+  "word": "結婚",
+  "reading": "けっこん",
+  "senses": [
+   {
+    "en": [
+     "marriage"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kết hôn",
+    "lấy vợ",
+    "lấy chồng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1479560",
+  "word": "半生",
+  "reading": "はんせい",
+  "senses": [
+   {
+    "en": [
+     "half a lifetime",
+     "half one's life",
+     "one's life so far"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nửa đời người",
+    "nửa đời đã qua"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1304390",
+  "word": "酸味",
+  "reading": "さんみ",
+  "senses": [
+   {
+    "en": [
+     "sourness",
+     "acidity"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vị chua",
+    "độ chua"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2274860",
+  "word": "物販",
+  "reading": "ぶっぱん",
+  "senses": [
+   {
+    "en": [
+     "sale of goods (as opposed to services)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bán hàng",
+    "bán vật phẩm",
+    "kinh doanh hàng hóa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1138800",
+  "word": "ラジアル",
+  "reading": "ラジアル",
+  "senses": [
+   {
+    "en": [
+     "radial"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hướng tâm",
+    "xuyên tâm",
+    "lốp radian"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1039890",
+  "word": "ガイダンス",
+  "reading": "ガイダンス",
+  "senses": [
+   {
+    "en": [
+     "guidance"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sự hướng dẫn",
+    "buổi định hướng",
+    "chỉ dẫn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1499940",
+  "word": "風船",
+  "reading": "ふうせん",
+  "senses": [
+   {
+    "en": [
+     "balloon (toy or decoration)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "balloon (hot-air or gas)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "dated"
+    ],
+    "info": [
+     "orig. meaning"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bong bóng",
+    "quả bóng bay"
+   ],
+   [
+    "khinh khí cầu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1654850",
+  "word": "速攻",
+  "reading": "そっこう",
+  "senses": [
+   {
+    "en": [
+     "swift attack",
+     "quick attack",
+     "fast break",
+     "breakaway"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "right away",
+     "without delay",
+     "immediately",
+     "right off the bat"
+    ],
+    "pos": [
+     "adv",
+     "n"
+    ],
+    "misc": [
+     "col"
+    ],
+    "info": [
+     "also as ソッコー"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tấn công nhanh",
+    "phản công nhanh"
+   ],
+   [
+    "ngay lập tức",
+    "liền",
+    "ngay tức khắc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1550060",
+  "word": "理念",
+  "reading": "りねん",
+  "senses": [
+   {
+    "en": [
+     "(Platonic) ideal (of how things ought to be, e.g. human rights)",
+     "foundational principle",
+     "idea",
+     "conception (e.g. of the university)",
+     "doctrine",
+     "ideology"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "triết lý",
+    "quan niệm",
+    "lý tưởng",
+    "nguyên lý nền tảng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1221170",
+  "word": "機敏",
+  "reading": "きびん",
+  "senses": [
+   {
+    "en": [
+     "quick",
+     "prompt",
+     "alert",
+     "smart",
+     "clever",
+     "astute",
+     "shrewd",
+     "quick-witted"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhanh nhẹn",
+    "lanh lợi",
+    "nhạy bén",
+    "linh hoạt"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1483960",
+  "word": "碑文",
+  "reading": "ひぶん",
+  "senses": [
+   {
+    "en": [
+     "inscription",
+     "epitaph",
+     "epigraph"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "văn bia",
+    "bài minh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1460740",
+  "word": "軟化",
+  "reading": "なんか",
+  "senses": [
+   {
+    "en": [
+     "softening"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "softening (of attitude)",
+     "mollification"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "weakening (of the market)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ],
+    "field": [
+     "finc"
+    ]
+   },
+   {
+    "en": [
+     "blanching (of vegetables; by depriving them of light)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "làm mềm",
+    "mềm đi"
+   ],
+   [
+    "dịu đi (thái độ)",
+    "mềm mỏng hơn"
+   ],
+   [
+    "giảm giá",
+    "suy yếu (thị trường)"
+   ],
+   [
+    "làm trắng rau củ (bằng cách che ánh sáng)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1763270",
+  "word": "地方分権",
+  "reading": "ちほうぶんけん",
+  "senses": [
+   {
+    "en": [
+     "decentralization of power",
+     "decentralisation of power"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phân quyền địa phương",
+    "phi tập trung hóa quyền lực"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1378360",
+  "word": "清貧",
+  "reading": "せいひん",
+  "senses": [
+   {
+    "en": [
+     "poverty without selfish desire",
+     "honourable poverty (honorable)",
+     "being poor yet honest"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thanh bần",
+    "nghèo mà trong sạch"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1610210",
+  "word": "託す",
+  "reading": "たくす",
+  "senses": [
+   {
+    "en": [
+     "to entrust (someone) with",
+     "to leave (a matter) with someone",
+     "to place under someone's care"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to have someone deliver (a message, parcel, etc.)",
+     "to send (through someone)",
+     "to leave (a message) with someone"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to use (something) to express (one's feelings, opinion, etc.)",
+     "to express in the form of (something)"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to use as a pretext"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giao phó",
+    "ủy thác",
+    "nhờ cậy"
+   ],
+   [
+    "nhờ chuyển giúp (tin nhắn, đồ vật)",
+    "gửi gắm"
+   ],
+   [
+    "mượn (vật gì) để bày tỏ (tâm tình, tình cảm)",
+    "gửi gắm (tâm tư vào vật gì)"
+   ],
+   [
+    "lấy cớ",
+    "viện cớ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1009800",
+  "word": "に対して",
+  "reading": "にたいして",
+  "senses": [
+   {
+    "en": [
+     "towards",
+     "against",
+     "regarding",
+     "in contrast with"
+    ],
+    "pos": [
+     "exp"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đối với",
+    "hướng về",
+    "trái ngược với",
+    "so với"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1203380",
+  "word": "外科",
+  "reading": "げか",
+  "senses": [
+   {
+    "en": [
+     "surgery (branch of medicine)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "department of surgery"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngoại khoa",
+    "khoa ngoại"
+   ],
+   [
+    "khoa ngoại (trong bệnh viện)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1601320",
+  "word": "ばら撒く",
+  "reading": "ばらまく",
+  "senses": [
+   {
+    "en": [
+     "to scatter",
+     "to disseminate (e.g. a rumor)",
+     "to spread (e.g. germs)",
+     "to broadcast"
+    ],
+    "pos": [
+     "v5k",
+     "vt"
+    ],
+    "misc": [
+     "uk"
+    ]
+   },
+   {
+    "en": [
+     "to distribute widely (e.g. leaflets)",
+     "to hand out freely",
+     "to spend recklessly"
+    ],
+    "pos": [
+     "v5k",
+     "vt"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rải",
+    "gieo rắc (tin đồn, mầm bệnh)",
+    "tung vung vãi"
+   ],
+   [
+    "phát tán (tờ rơi)",
+    "vung tiền",
+    "tiêu xài hoang phí"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1256110",
+  "word": "健やか",
+  "reading": "すこやか",
+  "senses": [
+   {
+    "en": [
+     "vigorous",
+     "healthy",
+     "sound"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khỏe mạnh",
+    "tráng kiện",
+    "lành mạnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1267600",
+  "word": "胡椒",
+  "reading": "こしょう",
+  "senses": [
+   {
+    "en": [
+     "pepper"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hạt tiêu",
+    "tiêu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1418790",
+  "word": "短調",
+  "reading": "たんちょう",
+  "senses": [
+   {
+    "en": [
+     "minor key"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "music"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "điệu thứ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2000350",
+  "word": "婦女暴行",
+  "reading": "ふじょぼうこう",
+  "senses": [
+   {
+    "en": [
+     "sexual assault (of a woman)",
+     "rape"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hiếp dâm phụ nữ",
+    "cưỡng dâm phụ nữ",
+    "xâm hại tình dục phụ nữ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1209220",
+  "word": "噛み付く",
+  "reading": "かみつく",
+  "senses": [
+   {
+    "en": [
+     "to bite (at)",
+     "to snap at"
+    ],
+    "pos": [
+     "v5k",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "to snap at (someone)",
+     "to flare up at",
+     "to jump down (someone's) throat"
+    ],
+    "pos": [
+     "v5k",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cắn",
+    "ngoạm"
+   ],
+   [
+    "gắt gỏng",
+    "nạt nộ",
+    "chĩa mũi dùi vào"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1320300",
+  "word": "室",
+  "reading": "しつ",
+  "senses": [
+   {
+    "en": [
+     "room"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ]
+   },
+   {
+    "en": [
+     "wife (of someone of high rank)"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ],
+    "misc": [
+     "rare"
+    ]
+   },
+   {
+    "en": [
+     "scabbard"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ],
+    "misc": [
+     "rare"
+    ]
+   },
+   {
+    "en": [
+     "Chinese \"Encampment\" constellation (one of the 28 mansions)"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ],
+    "field": [
+     "astron"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phòng",
+    "buồng"
+   ],
+   [
+    "vợ (người quyền quý)"
+   ],
+   [
+    "vỏ bao kiếm"
+   ],
+   [
+    "sao Thất (trong nhị thập bát tú)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1090430",
+  "word": "ナックル",
+  "reading": "ナックル",
+  "senses": [
+   {
+    "en": [
+     "knuckle"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "knuckleball"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "baseb"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khớp ngón tay",
+    "nắm đấm"
+   ],
+   [
+    "cú ném bóng knuckleball (bóng không xoáy)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1287150",
+  "word": "国務長官",
+  "reading": "こくむちょうかん",
+  "senses": [
+   {
+    "en": [
+     "Secretary of State"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngoại trưởng (Hoa Kỳ)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1129450",
+  "word": "マリンバ",
+  "reading": "マリンバ",
+  "senses": [
+   {
+    "en": [
+     "marimba (musical instrument)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đàn marimba",
+    "mộc cầm marimba"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1473070",
+  "word": "配合",
+  "reading": "はいごう",
+  "senses": [
+   {
+    "en": [
+     "combination",
+     "arrangement",
+     "distribution",
+     "harmony",
+     "mixture",
+     "compounding"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "marrying off"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ],
+    "misc": [
+     "arch"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phối hợp",
+    "kết hợp",
+    "pha trộn",
+    "phối trộn"
+   ],
+   [
+    "gả chồng",
+    "gả đi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1222250",
+  "word": "気質",
+  "reading": "きしつ",
+  "senses": [
+   {
+    "en": [
+     "disposition",
+     "temperament",
+     "nature",
+     "mentality",
+     "spirit",
+     "character",
+     "trait",
+     "turn of mind"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ],
+    "info": [
+     "かたぎ usu. as a suffix"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khí chất",
+    "tính tình",
+    "tính cách",
+    "bản tính"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1542190",
+  "word": "遊戯",
+  "reading": "ゆうぎ",
+  "senses": [
+   {
+    "en": [
+     "play",
+     "playing",
+     "game"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "play and dance (at a kindergarten or elementary school)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ],
+    "info": [
+     "usu. お〜"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trò chơi",
+    "hoạt động vui chơi"
+   ],
+   [
+    "múa hát vui chơi (ở nhà trẻ, trường tiểu học)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1080200",
+  "word": "テリトリー",
+  "reading": "テリトリー",
+  "senses": [
+   {
+    "en": [
+     "territory"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lãnh thổ",
+    "địa bàn",
+    "khu vực hoạt động"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1154250",
+  "word": "安物",
+  "reading": "やすもの",
+  "senses": [
+   {
+    "en": [
+     "cheap article",
+     "poor-quality article"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hàng rẻ tiền",
+    "đồ rẻ tiền",
+    "hàng kém chất lượng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1162600",
+  "word": "一座",
+  "reading": "いちざ",
+  "senses": [
+   {
+    "en": [
+     "the whole company",
+     "the party",
+     "all those present",
+     "everyone in attendance"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "attendance (at a gathering)",
+     "presence"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "banquet",
+     "dinner",
+     "party"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "troupe",
+     "(theatrical) company"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "(one) statue"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "top seat",
+     "head (of the table)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "arch"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "toàn thể người có mặt",
+    "cả phòng",
+    "cả hội trường"
+   ],
+   [
+    "sự tề tựu",
+    "sự có mặt"
+   ],
+   [
+    "tiệc",
+    "bữa tiệc"
+   ],
+   [
+    "đoàn kịch",
+    "gánh hát"
+   ],
+   [
+    "(một) bức tượng"
+   ],
+   [
+    "ghế trên",
+    "vị trí chủ tọa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2829587",
+  "word": "いらして",
+  "reading": "いらして",
+  "senses": [
+   {
+    "en": [
+     "coming",
+     "going",
+     "being (somewhere)",
+     "being (doing something)"
+    ],
+    "pos": [
+     "exp"
+    ],
+    "misc": [
+     "hon"
+    ],
+    "info": [
+     "abbr. of いらっしゃって"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đến",
+    "đi",
+    "ở",
+    "đang (kính ngữ)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1658800",
+  "word": "社会資本",
+  "reading": "しゃかいしほん",
+  "senses": [
+   {
+    "en": [
+     "social capital",
+     "SOC"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vốn xã hội",
+    "cơ sở hạ tầng xã hội"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1426090",
+  "word": "仲良く",
+  "reading": "なかよく",
+  "senses": [
+   {
+    "en": [
+     "on good terms (with)",
+     "on friendly terms (with)",
+     "(getting along) well",
+     "in harmony",
+     "happily",
+     "peacefully"
+    ],
+    "pos": [
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thân thiết",
+    "hòa thuận",
+    "hòa thuận với nhau",
+    "tốt đẹp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1605560",
+  "word": "雇い主",
+  "reading": "やといぬし",
+  "senses": [
+   {
+    "en": [
+     "employer"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "người sử dụng lao động",
+    "chủ thuê",
+    "ông chủ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1257040",
+  "word": "喧嘩",
+  "reading": "けんか",
+  "senses": [
+   {
+    "en": [
+     "quarrel",
+     "brawl",
+     "fight",
+     "squabble",
+     "scuffle",
+     "argument"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cãi nhau",
+    "đánh nhau",
+    "ẩu đả",
+    "tranh chấp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1310410",
+  "word": "施設",
+  "reading": "しせつ",
+  "senses": [
+   {
+    "en": [
+     "facility",
+     "facilities",
+     "institution",
+     "establishment"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "home (for the elderly, orphans, etc.)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cơ sở",
+    "cơ sở vật chất",
+    "trang thiết bị"
+   ],
+   [
+    "viện dưỡng lão",
+    "trại trẻ mồ côi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1235390",
+  "word": "共和党",
+  "reading": "きょうわとう",
+  "senses": [
+   {
+    "en": [
+     "Republican Party"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đảng Cộng hòa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1280490",
+  "word": "皇帝",
+  "reading": "こうてい",
+  "senses": [
+   {
+    "en": [
+     "emperor"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hoàng đế"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1021640",
+  "word": "イブ",
+  "reading": "イブ",
+  "senses": [
+   {
+    "en": [
+     "eve (esp. Christmas Eve)",
+     "the night before"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đêm trước",
+    "đêm vọng (nhất là đêm Giáng sinh)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1312890",
+  "word": "雌花",
+  "reading": "めばな",
+  "senses": [
+   {
+    "en": [
+     "female flower",
+     "pistillate flower"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "bot"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hoa cái"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1322180",
+  "word": "射る",
+  "reading": "いる",
+  "senses": [
+   {
+    "en": [
+     "to shoot (an arrow, bolt, dart, etc.)"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to hit (a target)",
+     "to shoot at"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to strike (e.g. of light)",
+     "to pierce (e.g. of a gaze)"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bắn (tên)"
+   ],
+   [
+    "bắn trúng (mục tiêu)",
+    "nhắm bắn"
+   ],
+   [
+    "chiếu vào (ánh sáng)",
+    "xuyên thấu (ánh mắt)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2749060",
+  "word": "全体的",
+  "reading": "ぜんたいてき",
+  "senses": [
+   {
+    "en": [
+     "overall",
+     "general",
+     "as a whole"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mang tính tổng thể",
+    "toàn diện",
+    "nhìn chung"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1112950",
+  "word": "フロン",
+  "reading": "フロン",
+  "senses": [
+   {
+    "en": [
+     "fluorocarbon",
+     "chlorofluorohydrocarbon",
+     "CFC"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khí freon",
+    "khí CFC"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1028700",
+  "word": "エステート",
+  "reading": "エステート",
+  "senses": [
+   {
+    "en": [
+     "estate"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bất động sản",
+    "khu đất",
+    "khu nhà ở"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1019880",
+  "word": "アングラ",
+  "reading": "アングラ",
+  "senses": [
+   {
+    "en": [
+     "underground (film, theater, etc.)",
+     "unconventional",
+     "alternative",
+     "experimental",
+     "radical"
+    ],
+    "pos": [
+     "adj-f"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   },
+   {
+    "en": [
+     "underground (economy, press, etc.)",
+     "unofficial",
+     "illegal",
+     "black (money)",
+     "shady",
+     "of unknown origin"
+    ],
+    "pos": [
+     "adj-f"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngầm (nghệ thuật)",
+    "phi truyền thống",
+    "độc lập"
+   ],
+   [
+    "ngầm (kinh tế)",
+    "bất hợp pháp",
+    "chui"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1602360",
+  "word": "広がる",
+  "reading": "ひろがる",
+  "senses": [
+   {
+    "en": [
+     "to spread (out)",
+     "to extend",
+     "to stretch",
+     "to reach to",
+     "to get around",
+     "to fill (e.g. a space)"
+    ],
+    "pos": [
+     "v5r",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lan ra",
+    "mở rộng",
+    "trải rộng",
+    "lan rộng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1536050",
+  "word": "問題点",
+  "reading": "もんだいてん",
+  "senses": [
+   {
+    "en": [
+     "the problem (at issue)",
+     "the point at issue",
+     "problematic issue",
+     "problem"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vấn đề",
+    "điểm mấu chốt",
+    "điểm còn tồn đọng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1091710",
+  "word": "ニュータウン",
+  "reading": "ニュータウン",
+  "senses": [
+   {
+    "en": [
+     "new town (esp. planned satellite towns of Osaka Prefecture)",
+     "new housing development"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khu đô thị mới",
+    "khu dân cư mới"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1444340",
+  "word": "塗料",
+  "reading": "とりょう",
+  "senses": [
+   {
+    "en": [
+     "paint",
+     "coating",
+     "varnish"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sơn",
+    "chất phủ",
+    "véc-ni"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1529420",
+  "word": "夢にも",
+  "reading": "ゆめにも",
+  "senses": [
+   {
+    "en": [
+     "(not) in the slightest",
+     "(not) at all"
+    ],
+    "pos": [
+     "adv"
+    ],
+    "info": [
+     "with neg. verb"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dù trong mơ cũng không",
+    "hoàn toàn không",
+    "chút nào cũng không"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1356210",
+  "word": "情",
+  "reading": "じょう",
+  "senses": [
+   {
+    "en": [
+     "feelings",
+     "emotion",
+     "sentiment"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "compassion",
+     "sympathy"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "passion",
+     "affection",
+     "love"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "the way things really are",
+     "the actual situation"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tình cảm",
+    "cảm xúc"
+   ],
+   [
+    "lòng trắc ẩn",
+    "tình thương",
+    "sự đồng cảm"
+   ],
+   [
+    "tình yêu",
+    "tình ái"
+   ],
+   [
+    "tình hình thực tế",
+    "chân tướng sự việc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1136560",
+  "word": "ユーゴ",
+  "reading": "ユーゴ",
+  "senses": [
+   {
+    "en": [
+     "Yugoslavia"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "hist",
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "Nam Tư"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1251680",
+  "word": "経理",
+  "reading": "けいり",
+  "senses": [
+   {
+    "en": [
+     "accounting",
+     "administration (of money)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kế toán",
+    "quản lý tài chính"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1214980",
+  "word": "観測",
+  "reading": "かんそく",
+  "senses": [
+   {
+    "en": [
+     "observation",
+     "survey",
+     "measurement"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "opinion",
+     "prediction",
+     "thinking"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "quan trắc",
+    "quan sát",
+    "đo đạc"
+   ],
+   [
+    "dự đoán",
+    "nhận định"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1269320",
+  "word": "後",
+  "reading": "あと",
+  "senses": [
+   {
+    "en": [
+     "behind",
+     "rear"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "after",
+     "later"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "remainder",
+     "the rest"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "more (e.g. five more minutes)",
+     "left"
+    ],
+    "pos": [
+     "n",
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "also",
+     "in addition"
+    ],
+    "pos": [
+     "n",
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "descendant",
+     "successor",
+     "heir"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "after one's death"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "past",
+     "previous"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ],
+    "misc": [
+     "arch"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phía sau",
+    "đằng sau"
+   ],
+   [
+    "sau",
+    "sau khi"
+   ],
+   [
+    "phần còn lại",
+    "phần dư"
+   ],
+   [
+    "thêm",
+    "nữa",
+    "còn lại"
+   ],
+   [
+    "ngoài ra",
+    "hơn nữa"
+   ],
+   [
+    "người thừa kế",
+    "hậu duệ",
+    "người kế tục"
+   ],
+   [
+    "sau khi chết",
+    "hậu sự"
+   ],
+   [
+    "trước đây",
+    "quá khứ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 2: không có dấu tiếng Việt"
+  ]
+ },
+ {
+  "key": "t:1441240",
+  "word": "転生",
+  "reading": "てんせい",
+  "senses": [
+   {
+    "en": [
+     "reincarnation",
+     "rebirth",
+     "transmigration",
+     "metempsychosis"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đầu thai",
+    "chuyển kiếp",
+    "luân hồi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1433280",
+  "word": "通常",
+  "reading": "つうじょう",
+  "senses": [
+   {
+    "en": [
+     "usual",
+     "ordinary",
+     "normal",
+     "regular",
+     "general",
+     "common"
+    ],
+    "pos": [
+     "adj-no",
+     "n",
+     "adv"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thông thường",
+    "bình thường"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1206030",
+  "word": "確立",
+  "reading": "かくりつ",
+  "senses": [
+   {
+    "en": [
+     "establishment",
+     "settlement"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "xác lập",
+    "thiết lập"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1207230",
+  "word": "楽",
+  "reading": "らく",
+  "senses": [
+   {
+    "en": [
+     "comfort",
+     "ease",
+     "relief",
+     "(at) peace",
+     "relaxation"
+    ],
+    "pos": [
+     "n",
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "easy",
+     "simple",
+     "without trouble",
+     "without hardships"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "(economically) comfortable"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "raku pottery"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   },
+   {
+    "en": [
+     "sukha (happiness)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "Buddh"
+    ]
+   },
+   {
+    "en": [
+     "final day (of a tournament)",
+     "final performance (of a run)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhàn nhã",
+    "thoải mái",
+    "an nhàn"
+   ],
+   [
+    "dễ dàng",
+    "đơn giản",
+    "không tốn sức"
+   ],
+   [
+    "khá giả",
+    "dư dả"
+   ],
+   [
+    "đồ gốm Raku"
+   ],
+   [
+    "lạc (hạnh phúc trong Phật giáo)"
+   ],
+   [
+    "ngày bế mạc (giải đấu)",
+    "buổi diễn cuối cùng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1013140",
+  "word": "寄越す",
+  "reading": "よこす",
+  "senses": [
+   {
+    "en": [
+     "to send",
+     "to forward"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ],
+    "misc": [
+     "uk"
+    ]
+   },
+   {
+    "en": [
+     "to hand over (e.g. money)"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ],
+    "misc": [
+     "uk"
+    ]
+   },
+   {
+    "en": [
+     "indicates that the action is directed towards the speaker",
+     "indicates that the object of an action arrives at or is received by the speaker"
+    ],
+    "pos": [
+     "aux-v",
+     "v5s"
+    ],
+    "misc": [
+     "uk"
+    ],
+    "info": [
+     "after the -te form of a verb; oft. with the nuance that the action is one-sided or unwelcome"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "gửi tới",
+    "gửi cho"
+   ],
+   [
+    "đưa cho",
+    "giao cho"
+   ],
+   [
+    "làm cho (hành động hướng về người nói)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1027610",
+  "word": "ＡＩＤＳ",
+  "reading": "エイズ",
+  "senses": [
+   {
+    "en": [
+     "acquired immune deficiency syndrome",
+     "AIDS"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bệnh AIDS",
+    "hội chứng suy giảm miễn dịch mắc phải"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2154810",
+  "word": "さよなら",
+  "reading": "さよなら",
+  "senses": [
+   {
+    "en": [
+     "goodbye",
+     "so long",
+     "farewell"
+    ],
+    "pos": [
+     "int"
+    ]
+   },
+   {
+    "en": [
+     "saying goodbye to (e.g. life as a bachelor)",
+     "putting an end to",
+     "parting with"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "farewell (performance, party, etc.)",
+     "final",
+     "last",
+     "game-winning (e.g. hit)"
+    ],
+    "pos": [
+     "adj-f"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tạm biệt",
+    "chào tạm biệt"
+   ],
+   [
+    "chia tay",
+    "từ biệt",
+    "chấm dứt"
+   ],
+   [
+    "chia tay (tiệc, buổi diễn...)",
+    "cuối cùng",
+    "ấn định chiến thắng (thể thao)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1505420",
+  "word": "文字通り",
+  "reading": "もじどおり",
+  "senses": [
+   {
+    "en": [
+     "literally",
+     "to the letter"
+    ],
+    "pos": [
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "literal"
+    ],
+    "pos": [
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "theo đúng nghĩa đen"
+   ],
+   [
+    "nghĩa đen"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1628250",
+  "word": "老夫婦",
+  "reading": "ろうふうふ",
+  "senses": [
+   {
+    "en": [
+     "old couple",
+     "elderly couple"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vợ chồng già",
+    "cặp đôi cao tuổi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1418290",
+  "word": "探究",
+  "reading": "たんきゅう",
+  "senses": [
+   {
+    "en": [
+     "research",
+     "investigation",
+     "enquiry",
+     "inquiry",
+     "study"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tìm tòi",
+    "nghiên cứu",
+    "khám phá"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1068610",
+  "word": "スクリプター",
+  "reading": "スクリプター",
+  "senses": [
+   {
+    "en": [
+     "script supervisor",
+     "continuity supervisor"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thư ký trường quay",
+    "người ghi chép kịch bản"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1107880",
+  "word": "ファインダー",
+  "reading": "ファインダー",
+  "senses": [
+   {
+    "en": [
+     "viewfinder",
+     "finder"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "photo"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kính ngắm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1217850",
+  "word": "顔つき",
+  "reading": "かおつき",
+  "senses": [
+   {
+    "en": [
+     "(outward) looks",
+     "features",
+     "face",
+     "countenance",
+     "expression"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vẻ mặt",
+    "nét mặt",
+    "diện mạo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1392010",
+  "word": "船主",
+  "reading": "せんしゅ",
+  "senses": [
+   {
+    "en": [
+     "shipowner"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chủ tàu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1375900",
+  "word": "政界",
+  "reading": "せいかい",
+  "senses": [
+   {
+    "en": [
+     "(world of) politics",
+     "political world",
+     "political circles"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chính trường",
+    "giới chính trị"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1449880",
+  "word": "到底",
+  "reading": "とうてい",
+  "senses": [
+   {
+    "en": [
+     "(cannot) possibly",
+     "(not) by any means",
+     "(not) at all",
+     "utterly",
+     "absolutely"
+    ],
+    "pos": [
+     "adv"
+    ],
+    "misc": [
+     "uk"
+    ],
+    "info": [
+     "with neg. sentence"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hoàn toàn không thể",
+    "tuyệt đối không thể",
+    "dù thế nào cũng không thể"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1396260",
+  "word": "全面",
+  "reading": "ぜんめん",
+  "senses": [
+   {
+    "en": [
+     "whole surface",
+     "entire"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "toàn bộ bề mặt",
+    "toàn diện"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1165580",
+  "word": "１年生",
+  "reading": "いちねんせい",
+  "senses": [
+   {
+    "en": [
+     "first-year student",
+     "first-year pupil"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "beginner",
+     "novice",
+     "newcomer",
+     "person who has been in a role for less than a year"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "annual"
+    ],
+    "pos": [
+     "adj-no"
+    ],
+    "field": [
+     "bot"
+    ]
+   },
+   {
+    "en": [
+     "annual plant"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ],
+    "field": [
+     "bot"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "học sinh năm nhất",
+    "sinh viên năm nhất"
+   ],
+   [
+    "người mới",
+    "tân binh"
+   ],
+   [
+    "hằng năm",
+    "hằng niên"
+   ],
+   [
+    "cây một năm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1135160",
+  "word": "モディスト",
+  "reading": "モディスト",
+  "senses": [
+   {
+    "en": [
+     "modiste"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thợ làm mũ nữ",
+    "nhà thiết kế thời trang nữ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1042620",
+  "word": "瓩",
+  "reading": "キログラム",
+  "senses": [
+   {
+    "en": [
+     "kilogram",
+     "kilogramme"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ki-lô-gam",
+    "kg",
+    "cân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1170990",
+  "word": "韻律",
+  "reading": "いんりつ",
+  "senses": [
+   {
+    "en": [
+     "metre (of a poem)",
+     "meter",
+     "rhythm"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "prosody"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "ling"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "âm luật",
+    "nhịp điệu",
+    "vần luật"
+   ],
+   [
+    "ngữ điệu",
+    "ngữ âm học"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1631110",
+  "word": "御用邸",
+  "reading": "ごようてい",
+  "senses": [
+   {
+    "en": [
+     "imperial villa"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "biệt thự hoàng gia"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1556370",
+  "word": "例えば",
+  "reading": "たとえば",
+  "senses": [
+   {
+    "en": [
+     "for example",
+     "for instance",
+     "e.g."
+    ],
+    "pos": [
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "supposing",
+     "suppose",
+     "if (for example)"
+    ],
+    "pos": [
+     "adv"
+    ],
+    "info": [
+     "paired with a conditional"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ví dụ",
+    "chẳng hạn"
+   ],
+   [
+    "giả sử",
+    "ví như"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1428210",
+  "word": "懲罰",
+  "reading": "ちょうばつ",
+  "senses": [
+   {
+    "en": [
+     "discipline",
+     "punishment",
+     "reprimand"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trừng phạt",
+    "kỷ luật",
+    "xử phạt"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1430760",
+  "word": "直下",
+  "reading": "ちょっか",
+  "senses": [
+   {
+    "en": [
+     "directly under"
+    ],
+    "pos": [
+     "n",
+     "adj-no",
+     "vs"
+    ]
+   },
+   {
+    "en": [
+     "falling perpendicularly"
+    ],
+    "pos": [
+     "n",
+     "vs"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngay bên dưới",
+    "ngay phía dưới"
+   ],
+   [
+    "rơi thẳng đứng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1278760",
+  "word": "恒常",
+  "reading": "こうじょう",
+  "senses": [
+   {
+    "en": [
+     "constancy",
+     "permanence"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thường xuyên",
+    "bất biến",
+    "liên tục"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1022330",
+  "word": "インサイダー",
+  "reading": "インサイダー",
+  "senses": [
+   {
+    "en": [
+     "insider"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "người trong cuộc",
+    "người nội bộ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1004140",
+  "word": "ぐるぐる",
+  "reading": "ぐるぐる",
+  "senses": [
+   {
+    "en": [
+     "(turning) round and round",
+     "in circles"
+    ],
+    "pos": [
+     "adv",
+     "adv-to"
+    ],
+    "misc": [
+     "on-mim"
+    ]
+   },
+   {
+    "en": [
+     "wrapping around",
+     "winding around"
+    ],
+    "pos": [
+     "adv",
+     "adv-to"
+    ],
+    "misc": [
+     "on-mim"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vòng quanh",
+    "xoay tròn"
+   ],
+   [
+    "quấn quanh",
+    "quấn nhiều vòng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1219790",
+  "word": "寄席",
+  "reading": "よせ",
+  "senses": [
+   {
+    "en": [
+     "entertainment hall (for rakugo, manzai, magic, music, etc.)",
+     "vaudeville theater (theatre)",
+     "music hall"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhà hát tạp kỹ",
+    "sân khấu biểu diễn truyền thống"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1071180",
+  "word": "ストライキ",
+  "reading": "ストライキ",
+  "senses": [
+   {
+    "en": [
+     "strike (i.e. industrial action)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bãi công",
+    "đình công"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1243210",
+  "word": "金脈",
+  "reading": "きんみゃく",
+  "senses": [
+   {
+    "en": [
+     "vein of gold"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "financial connections",
+     "patron",
+     "source of money"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mạch vàng"
+   ],
+   [
+    "nguồn tiền",
+    "mối quan hệ tài chính"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1033030",
+  "word": "オープンカー",
+  "reading": "オープンカー",
+  "senses": [
+   {
+    "en": [
+     "open-top car",
+     "convertible",
+     "soft-top",
+     "cabriolet"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "xe mui trần"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1018610",
+  "word": "アミノ酸",
+  "reading": "アミノさん",
+  "senses": [
+   {
+    "en": [
+     "amino acid"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "axit amin"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: không có dấu tiếng Việt"
+  ]
+ },
+ {
+  "key": "t:1339620",
+  "word": "出題",
+  "reading": "しゅつだい",
+  "senses": [
+   {
+    "en": [
+     "setting a question (for an exam, quiz, etc.)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "setting a theme (for composition of poetry)"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ra đề",
+    "đặt câu hỏi"
+   ],
+   [
+    "ra đề thơ",
+    "cho đề thơ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1278970",
+  "word": "抗日",
+  "reading": "こうにち",
+  "senses": [
+   {
+    "en": [
+     "resistance against Japanese aggression",
+     "anti-Japanese (campaign, movement, etc.)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kháng Nhật",
+    "chống Nhật"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1658270",
+  "word": "私案",
+  "reading": "しあん",
+  "senses": [
+   {
+    "en": [
+     "private plan",
+     "one's own plan"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kế hoạch cá nhân",
+    "ý kiến riêng",
+    "dự thảo riêng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1477700",
+  "word": "発着",
+  "reading": "はっちゃく",
+  "senses": [
+   {
+    "en": [
+     "arrival and departure"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đến và đi",
+    "khởi hành và cập bến"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1282190",
+  "word": "行方不明",
+  "reading": "ゆくえふめい",
+  "senses": [
+   {
+    "en": [
+     "missing (of a person)",
+     "lost",
+     "unaccounted for",
+     "whereabouts unknown"
+    ],
+    "pos": [
+     "adj-no",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mất tích",
+    "không rõ tung tích"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1789140",
+  "word": "特捜",
+  "reading": "とくそう",
+  "senses": [
+   {
+    "en": [
+     "special investigation"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "điều tra đặc biệt",
+    "ban chuyên án"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1613380",
+  "word": "引き取り",
+  "reading": "ひきとり",
+  "senses": [
+   {
+    "en": [
+     "taking",
+     "accepting",
+     "receipt",
+     "collection"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "leaving",
+     "departure",
+     "withdrawal"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhận",
+    "tiếp nhận",
+    "thu hồi"
+   ],
+   [
+    "rút lui",
+    "rời khỏi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1608725",
+  "word": "追っかける",
+  "reading": "おっかける",
+  "senses": [
+   {
+    "en": [
+     "to chase",
+     "to run after",
+     "to pursue"
+    ],
+    "pos": [
+     "v1",
+     "vt"
+    ],
+    "misc": [
+     "col"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đuổi theo",
+    "truy đuổi",
+    "bám theo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1649250",
+  "word": "ビースト",
+  "reading": "ビースト",
+  "senses": [
+   {
+    "en": [
+     "beast"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "quái thú",
+    "dã thú"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1396450",
+  "word": "禅僧",
+  "reading": "ぜんそう",
+  "senses": [
+   {
+    "en": [
+     "Zen priest"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thiền sư",
+    "nhà sư phái Thiền"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1614000",
+  "word": "学校法人",
+  "reading": "がっこうほうじん",
+  "senses": [
+   {
+    "en": [
+     "(legally) incorporated educational institution"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "pháp nhân trường học",
+    "tổ chức giáo dục"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1446920",
+  "word": "島内",
+  "reading": "とうない",
+  "senses": [
+   {
+    "en": [
+     "on an island",
+     "on-island"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trong đảo",
+    "nội bộ hòn đảo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1084320",
+  "word": "デリケート",
+  "reading": "デリケート",
+  "senses": [
+   {
+    "en": [
+     "sensitive (person, heart, etc.)"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "delicate (issue, problem, etc.)",
+     "sensitive"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "fragile",
+     "delicate",
+     "sensitive (e.g. skin)"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "delicate (fabric, shade, flavour, etc.)",
+     "subtle"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhạy cảm",
+    "dễ tổn thương"
+   ],
+   [
+    "tế nhị",
+    "phức tạp"
+   ],
+   [
+    "mỏng manh",
+    "dễ vỡ",
+    "dễ kích ứng"
+   ],
+   [
+    "tinh tế",
+    "nhẹ nhàng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1397090",
+  "word": "粗暴",
+  "reading": "そぼう",
+  "senses": [
+   {
+    "en": [
+     "rough (behaviour, temperament, etc.)",
+     "wild",
+     "rude",
+     "violent"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thô bạo",
+    "cục cằn",
+    "hung hăng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1585150",
+  "word": "両足",
+  "reading": "りょうあし",
+  "senses": [
+   {
+    "en": [
+     "both feet"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "both legs"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hai bàn chân"
+   ],
+   [
+    "hai chân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1749210",
+  "word": "相続税",
+  "reading": "そうぞくぜい",
+  "senses": [
+   {
+    "en": [
+     "inheritance tax",
+     "death duty"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thuế thừa kế"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2853262",
+  "word": "溝",
+  "reading": "どぶ",
+  "senses": [
+   {
+    "en": [
+     "ditch",
+     "drain",
+     "gutter",
+     "trench"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   },
+   {
+    "en": [
+     "gap (between cutting guides)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "uk"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rãnh nước",
+    "cống rãnh",
+    "mương"
+   ],
+   [
+    "khe hở",
+    "rãnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2159850",
+  "word": "アフィリエイト",
+  "reading": "アフィリエイト",
+  "senses": [
+   {
+    "en": [
+     "affiliate",
+     "affiliation"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tiếp thị liên kết",
+    "chi nhánh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1513820",
+  "word": "保証人",
+  "reading": "ほしょうにん",
+  "senses": [
+   {
+    "en": [
+     "guarantor",
+     "surety",
+     "sponsor",
+     "reference",
+     "bondsman"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "người bảo lãnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1247030",
+  "word": "繰り返す",
+  "reading": "くりかえす",
+  "senses": [
+   {
+    "en": [
+     "to repeat",
+     "to do over again"
+    ],
+    "pos": [
+     "v5s",
+     "vt",
+     "vi"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "lặp lại",
+    "làm lại"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1576900",
+  "word": "音",
+  "reading": "おと",
+  "senses": [
+   {
+    "en": [
+     "sound",
+     "noise"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "(musical) note"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "fame"
+    ],
+    "pos": [
+     "n"
+    ],
+    "info": [
+     "as ～に聞く, ～に聞こえた, etc."
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tiếng động",
+    "âm thanh"
+   ],
+   [
+    "nốt nhạc"
+   ],
+   [
+    "danh tiếng",
+    "tiếng tăm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1306680",
+  "word": "司法",
+  "reading": "しほう",
+  "senses": [
+   {
+    "en": [
+     "administration of justice",
+     "judicature"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tư pháp"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1514430",
+  "word": "歩道橋",
+  "reading": "ほどうきょう",
+  "senses": [
+   {
+    "en": [
+     "footbridge",
+     "pedestrian bridge",
+     "pedestrian overpass"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cầu vượt đi bộ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1480400",
+  "word": "反作用",
+  "reading": "はんさよう",
+  "senses": [
+   {
+    "en": [
+     "reaction"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "phản tác dụng",
+    "phản lực",
+    "phản ứng ngược"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1304920",
+  "word": "仕込み",
+  "reading": "しこみ",
+  "senses": [
+   {
+    "en": [
+     "training",
+     "education",
+     "upbringing"
+    ],
+    "pos": [
+     "n",
+     "n-suf"
+    ]
+   },
+   {
+    "en": [
+     "stocking up",
+     "laying in"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "preparation (e.g. ingredients)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "girl studying to become a geisha"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "dạy bảo",
+    "rèn giũa",
+    "huấn luyện"
+   ],
+   [
+    "nhập hàng",
+    "gom hàng"
+   ],
+   [
+    "sơ chế",
+    "chuẩn bị nguyên liệu"
+   ],
+   [
+    "nữ đồ đệ geisha"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1583990",
+  "word": "保育所",
+  "reading": "ほいくしょ",
+  "senses": [
+   {
+    "en": [
+     "nursery school",
+     "day care center",
+     "day nursery"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhà trẻ",
+    "trung tâm chăm sóc trẻ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1611830",
+  "word": "耳より",
+  "reading": "みみより",
+  "senses": [
+   {
+    "en": [
+     "welcome (news)",
+     "inviting",
+     "encouraging",
+     "tempting",
+     "hopeful"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đáng mừng",
+    "đáng chú ý",
+    "hấp dẫn",
+    "có lợi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1591430",
+  "word": "気持ち",
+  "reading": "きもち",
+  "senses": [
+   {
+    "en": [
+     "feeling",
+     "sensation",
+     "mood",
+     "state of mind"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "preparedness",
+     "readiness",
+     "attitude"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "thought",
+     "sentiment",
+     "consideration",
+     "solicitude",
+     "gratitude"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "hum"
+    ]
+   },
+   {
+    "en": [
+     "slightly",
+     "a bit",
+     "a little"
+    ],
+    "pos": [
+     "n",
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "small token of appreciation"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "hum"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cảm giác",
+    "tâm trạng",
+    "cảm xúc"
+   ],
+   [
+    "tâm lý chuẩn bị",
+    "thái độ"
+   ],
+   [
+    "tấm lòng",
+    "thành ý"
+   ],
+   [
+    "một chút",
+    "hơi hơi"
+   ],
+   [
+    "chút lòng thành",
+    "món quà mọn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1507350",
+  "word": "平時",
+  "reading": "へいじ",
+  "senses": [
+   {
+    "en": [
+     "peacetime",
+     "time of peace"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   },
+   {
+    "en": [
+     "ordinary times",
+     "normal times"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thời bình"
+   ],
+   [
+    "thời bình thường",
+    "lúc bình thường"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1307940",
+  "word": "子守",
+  "reading": "こもり",
+  "senses": [
+   {
+    "en": [
+     "looking after a baby",
+     "taking care of a baby",
+     "babysitting",
+     "babysitter"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "trông trẻ",
+    "người giữ trẻ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1207060",
+  "word": "学費",
+  "reading": "がくひ",
+  "senses": [
+   {
+    "en": [
+     "tuition",
+     "school expenses"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "học phí",
+    "chi phí học tập"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1392550",
+  "word": "鮮烈",
+  "reading": "せんれつ",
+  "senses": [
+   {
+    "en": [
+     "vivid",
+     "striking"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mãnh liệt",
+    "sâu sắc",
+    "chói lọi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:2834138",
+  "word": "思い切り",
+  "reading": "おもいきり",
+  "senses": [
+   {
+    "en": [
+     "to one's heart's content",
+     "as much as one wants",
+     "as hard as one can",
+     "with all one's strength",
+     "to the best of one's ability",
+     "to the utmost",
+     "with determination",
+     "hard",
+     "heavily"
+    ],
+    "pos": [
+     "adv"
+    ]
+   },
+   {
+    "en": [
+     "resolution",
+     "decisiveness",
+     "determination",
+     "resignation"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hết mình",
+    "thỏa thích",
+    "hết sức",
+    "dứt khoát"
+   ],
+   [
+    "sự dứt khoát",
+    "sự từ bỏ",
+    "sự cam chịu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1506460",
+  "word": "兵舎",
+  "reading": "へいしゃ",
+  "senses": [
+   {
+    "en": [
+     "barracks"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "doanh trại",
+    "doanh xá"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1191720",
+  "word": "嫁入り",
+  "reading": "よめいり",
+  "senses": [
+   {
+    "en": [
+     "marriage (of a woman)",
+     "marrying into a husband's family",
+     "becoming a bride"
+    ],
+    "pos": [
+     "n",
+     "vs",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "wedding",
+     "wedding ceremony"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đi lấy chồng",
+    "về nhà chồng",
+    "làm dâu"
+   ],
+   [
+    "lễ cưới",
+    "đám cưới"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1279860",
+  "word": "江",
+  "reading": "え",
+  "senses": [
+   {
+    "en": [
+     "inlet",
+     "bay"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "vụng biển",
+    "vịnh nhỏ",
+    "lạch sông"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1633680",
+  "word": "樽",
+  "reading": "たる",
+  "senses": [
+   {
+    "en": [
+     "cask",
+     "barrel"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thùng gỗ",
+    "thùng tròn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1210410",
+  "word": "寒気",
+  "reading": "さむけ",
+  "senses": [
+   {
+    "en": [
+     "chill",
+     "the shivers",
+     "shivering fit"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cảm giác ớn lạnh",
+    "sốt gai người",
+    "cơn rét run"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1258940",
+  "word": "県立",
+  "reading": "けんりつ",
+  "senses": [
+   {
+    "en": [
+     "prefectural",
+     "managed by a prefectural government"
+    ],
+    "pos": [
+     "adj-no",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "do tỉnh lập",
+    "thuộc tỉnh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1378780",
+  "word": "生ビール",
+  "reading": "なまビール",
+  "senses": [
+   {
+    "en": [
+     "unpasteurized beer"
+    ],
+    "pos": [
+     "n"
+    ],
+    "info": [
+     "often (mis)translated as \"draft beer\""
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bia tươi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1954240",
+  "word": "年商",
+  "reading": "ねんしょう",
+  "senses": [
+   {
+    "en": [
+     "yearly (annual) turnover"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "doanh thu hàng năm",
+    "doanh số năm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1479400",
+  "word": "半熟",
+  "reading": "はんじゅく",
+  "senses": [
+   {
+    "en": [
+     "half-cooked",
+     "half-done",
+     "soft-boiled"
+    ],
+    "pos": [
+     "adj-no",
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "half-ripe",
+     "unripe"
+    ],
+    "pos": [
+     "adj-no",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nửa chín nửa sống",
+    "lòng đào (trứng)"
+   ],
+   [
+    "chưa chín hẳn",
+    "ương (quả)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1597270",
+  "word": "淡々",
+  "reading": "たんたん",
+  "senses": [
+   {
+    "en": [
+     "uninterested",
+     "unconcerned",
+     "indifferent",
+     "dispassionate",
+     "matter-of-fact",
+     "detached"
+    ],
+    "pos": [
+     "adj-t",
+     "adv-to"
+    ]
+   },
+   {
+    "en": [
+     "plain",
+     "light",
+     "simple",
+     "bland"
+    ],
+    "pos": [
+     "adj-t",
+     "adv-to"
+    ]
+   },
+   {
+    "en": [
+     "flowing gently"
+    ],
+    "pos": [
+     "adj-t",
+     "adv-to"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bình thản",
+    "thản nhiên",
+    "lãnh đạm"
+   ],
+   [
+    "thanh đạm",
+    "nhẹ nhàng",
+    "đơn giản"
+   ],
+   [
+    "lững lờ",
+    "chảy êm ả"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1200600",
+  "word": "懐中電灯",
+  "reading": "かいちゅうでんとう",
+  "senses": [
+   {
+    "en": [
+     "(electric) torch",
+     "flashlight"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đèn pin"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1365100",
+  "word": "親衛",
+  "reading": "しんえい",
+  "senses": [
+   {
+    "en": [
+     "monarch's guards"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cận vệ",
+    "thân vệ",
+    "bảo vệ yếu nhân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1472650",
+  "word": "背",
+  "reading": "せい",
+  "senses": [
+   {
+    "en": [
+     "height",
+     "stature"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "chiều cao",
+    "vóc dáng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1129290",
+  "word": "マラソン",
+  "reading": "マラソン",
+  "senses": [
+   {
+    "en": [
+     "marathon"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "sports"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "marathon",
+    "chạy việt dã"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1318960",
+  "word": "辞意",
+  "reading": "じい",
+  "senses": [
+   {
+    "en": [
+     "intention to resign"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ý định từ chức",
+    "ý muốn từ nhiệm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1385070",
+  "word": "切手",
+  "reading": "きって",
+  "senses": [
+   {
+    "en": [
+     "stamp (postage)"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   },
+   {
+    "en": [
+     "merchandise certificate"
+    ],
+    "pos": [
+     "n"
+    ],
+    "misc": [
+     "abbr"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tem thư"
+   ],
+   [
+    "phiếu mua hàng",
+    "phiếu đổi quà"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1114220",
+  "word": "ブリスベン",
+  "reading": "ブリスベン",
+  "senses": [
+   {
+    "en": [
+     "Brisbane"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "Brisbane"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": [
+   "nghĩa 1: không có dấu tiếng Việt",
+   "nghĩa 1: giống hệt tiếng Anh"
+  ]
+ },
+ {
+  "key": "t:1103220",
+  "word": "パンチ",
+  "reading": "パンチ",
+  "senses": [
+   {
+    "en": [
+     "punch (with the fist)"
+    ],
+    "pos": [
+     "n",
+     "vs"
+    ]
+   },
+   {
+    "en": [
+     "punching (a hole)",
+     "hole punch"
+    ],
+    "pos": [
+     "n",
+     "vs"
+    ]
+   },
+   {
+    "en": [
+     "punch (drink)"
+    ],
+    "pos": [
+     "n"
+    ]
+   },
+   {
+    "en": [
+     "punch (in a song, speech, etc.)",
+     "impact"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cú đấm"
+   ],
+   [
+    "kìm bấm lỗ",
+    "bấm lỗ"
+   ],
+   [
+    "rượu punch",
+    "nước quả pha"
+   ],
+   [
+    "sức hút",
+    "ấn tượng mạnh",
+    "sức lôi cuốn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1059740",
+  "word": "シアター",
+  "reading": "シアター",
+  "senses": [
+   {
+    "en": [
+     "theater",
+     "theatre"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rạp hát",
+    "nhà hát",
+    "rạp chiếu phim"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1949190",
+  "word": "他",
+  "reading": "た",
+  "senses": [
+   {
+    "en": [
+     "other (esp. people and abstract matters)"
+    ],
+    "pos": [
+     "adv",
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khác",
+    "người khác",
+    "việc khác"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1260260",
+  "word": "賢い",
+  "reading": "かしこい",
+  "senses": [
+   {
+    "en": [
+     "wise",
+     "clever",
+     "smart"
+    ],
+    "pos": [
+     "adj-i"
+    ]
+   },
+   {
+    "en": [
+     "well-behaved (esp. children and pets)",
+     "obedient",
+     "good"
+    ],
+    "pos": [
+     "adj-i"
+    ],
+    "misc": [
+     "chn"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "thông minh",
+    "khôn ngoan",
+    "lanh lợi"
+   ],
+   [
+    "ngoan ngoãn",
+    "biết nghe lời (trẻ con, thú cưng)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1095330",
+  "word": "ハイパー",
+  "reading": "ハイパー",
+  "senses": [
+   {
+    "en": [
+     "hyper"
+    ],
+    "pos": [
+     "adj-f"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "siêu",
+    "cực độ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1125070",
+  "word": "ポジティブ",
+  "reading": "ポジティブ",
+  "senses": [
+   {
+    "en": [
+     "positive (e.g. thinking)"
+    ],
+    "pos": [
+     "adj-na"
+    ]
+   },
+   {
+    "en": [
+     "positive"
+    ],
+    "pos": [
+     "n"
+    ],
+    "field": [
+     "photo"
+    ]
+   },
+   {
+    "en": [
+     "positive (pole)",
+     "anode"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tích cực",
+    "lạc quan"
+   ],
+   [
+    "ảnh dương bản"
+   ],
+   [
+    "cực dương"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1463280",
+  "word": "二流",
+  "reading": "にりゅう",
+  "senses": [
+   {
+    "en": [
+     "second-rate",
+     "inferior"
+    ],
+    "pos": [
+     "n",
+     "adj-no"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hạng hai",
+    "hạng xoàng",
+    "kém chất lượng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1205280",
+  "word": "格安",
+  "reading": "かくやす",
+  "senses": [
+   {
+    "en": [
+     "(very) cheap",
+     "(very) inexpensive",
+     "cut-price",
+     "bargain (price)"
+    ],
+    "pos": [
+     "adj-no",
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rất rẻ",
+    "giá hời",
+    "giá bình dân"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1194660",
+  "word": "花見",
+  "reading": "はなみ",
+  "senses": [
+   {
+    "en": [
+     "cherry blossom viewing",
+     "flower viewing"
+    ],
+    "pos": [
+     "n",
+     "vs"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngắm hoa (đặc biệt là hoa anh đào)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1552120",
+  "word": "流す",
+  "reading": "ながす",
+  "senses": [
+   {
+    "en": [
+     "to drain",
+     "to pour",
+     "to run",
+     "to let flow",
+     "to flush",
+     "to shed (blood, tears)",
+     "to spill"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to float (e.g. logs down a river)",
+     "to set adrift"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to wash away",
+     "to carry away",
+     "to sweep away"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to broadcast",
+     "to play (e.g. music over a loudspeaker)",
+     "to send (electricity through a wire)"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to circulate (a rumour, information, etc.)",
+     "to spread",
+     "to distribute"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to cruise (of a taxi)",
+     "to stroll around (in search of customers, an audience, etc.)",
+     "to go from place to place"
+    ],
+    "pos": [
+     "v5s",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "to cancel (a plan, meeting, etc.)",
+     "to call off",
+     "to reject (e.g. a bill)"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to forfeit (a pawn)"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to do leisurely (e.g. running, swimming)",
+     "to do with ease",
+     "to do effortlessly"
+    ],
+    "pos": [
+     "v5s",
+     "vi"
+    ]
+   },
+   {
+    "en": [
+     "to exile",
+     "to banish"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   },
+   {
+    "en": [
+     "to hit (the ball) to the opposite field"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ],
+    "field": [
+     "baseb"
+    ]
+   },
+   {
+    "en": [
+     "to do inattentively",
+     "to do without concentrating",
+     "to put little effort into doing"
+    ],
+    "pos": [
+     "suf",
+     "v5s"
+    ],
+    "info": [
+     "after the -masu stem of a verb"
+    ]
+   },
+   {
+    "en": [
+     "to cause a miscarriage",
+     "to abort"
+    ],
+    "pos": [
+     "v5s",
+     "vt"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cho chảy",
+    "xả (nước)",
+    "làm trôi",
+    "chảy (nước mắt, máu)"
+   ],
+   [
+    "thả trôi",
+    "cho trôi dạt"
+   ],
+   [
+    "cuốn trôi",
+    "rửa sạch"
+   ],
+   [
+    "phát (nhạc, tin tức)",
+    "truyền (điện)"
+   ],
+   [
+    "lan truyền (tin đồn)",
+    "phát tán"
+   ],
+   [
+    "chạy rảo tìm khách (taxi)",
+    "đi lang thang biểu diễn"
+   ],
+   [
+    "hủy bỏ (kế hoạch, dự luật)"
+   ],
+   [
+    "mất quyền chuộc (đồ cầm đồ)"
+   ],
+   [
+    "làm tà tà",
+    "chạy/bơi dưỡng sức"
+   ],
+   [
+    "đày đi biệt xứ",
+    "lưu đày"
+   ],
+   [
+    "đánh bóng ngược hướng"
+   ],
+   [
+    "làm qua loa",
+    "làm cho xong chuyện"
+   ],
+   [
+    "phá thai",
+    "sẩy thai"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1085420",
+  "word": "トマト",
+  "reading": "トマト",
+  "senses": [
+   {
+    "en": [
+     "tomato (Solanum lycopersicum)"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cà chua"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1399430",
+  "word": "壮大",
+  "reading": "そうだい",
+  "senses": [
+   {
+    "en": [
+     "magnificent",
+     "grand",
+     "majestic",
+     "splendid"
+    ],
+    "pos": [
+     "adj-na",
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hùng vĩ",
+    "hoành tráng",
+    "quy mô lớn"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1163570",
+  "word": "一審",
+  "reading": "いっしん",
+  "senses": [
+   {
+    "en": [
+     "first instance",
+     "first trial"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sơ thẩm",
+    "phiên tòa thứ nhất"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "t:1188730",
+  "word": "何歳",
+  "reading": "なんさい",
+  "senses": [
+   {
+    "en": [
+     "how old",
+     "what age"
+    ],
+    "pos": [
+     "n"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "mấy tuổi",
+    "bao nhiêu tuổi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:肥",
+  "word": "肥",
+  "reading": "ヒ、こ.える、こえ、こ.やす、こ.やし、ふと.る",
+  "hanViet": "Phì",
+  "senses": [
+   {
+    "en": [
+     "fertilizer",
+     "get fat",
+     "fertile",
+     "manure",
+     "pamper"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "béo",
+    "phì nhiêu",
+    "màu mỡ",
+    "phân bón"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:廻",
+  "word": "廻",
+  "reading": "カイ、エ、まわ.る、まわ.す、もとお.る、めぐ.る、めぐ.らす",
+  "hanViet": "Hồi",
+  "senses": [
+   {
+    "en": [
+     "round",
+     "game",
+     "revolve",
+     "go around",
+     "circumference"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "xoay",
+    "quay quanh",
+    "vòng quanh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:紛",
+  "word": "紛",
+  "reading": "フン、まぎ.れる、-まぎ.れ、まぎ.らす、まぎ.らわす、まぎ.らわしい",
+  "hanViet": "Phân",
+  "senses": [
+   {
+    "en": [
+     "distract",
+     "be mistaken for",
+     "go astray",
+     "divert"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhầm lẫn",
+    "rối loạn",
+    "bối rối",
+    "phân tâm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:拔",
+  "word": "拔",
+  "reading": "バツ、ハイ、ぬ.く、ぬ.ける、ぬ.かす、ぬ.かる",
+  "hanViet": "Bạt, Bội",
+  "senses": [
+   {
+    "en": [
+     "extract",
+     "pull out",
+     "pilfer",
+     "quote",
+     "remove",
+     "omit"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nhổ",
+    "rút ra",
+    "vượt qua",
+    "trích dẫn",
+    "bỏ qua"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:始",
+  "word": "始",
+  "reading": "シ、はじ.める、-はじ.める、はじ.まる",
+  "hanViet": "Thủy, Thí",
+  "senses": [
+   {
+    "en": [
+     "commence",
+     "begin"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bắt đầu",
+    "khởi đầu"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:萄",
+  "word": "萄",
+  "reading": "ドウ、トウ",
+  "hanViet": "Đào",
+  "senses": [
+   {
+    "en": [
+     "grape vine",
+     "wild grape"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cây nho"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:碓",
+  "word": "碓",
+  "reading": "カク、タイ、たし.か、かく.たる",
+  "hanViet": "Đối",
+  "senses": [
+   {
+    "en": [
+     "pestle"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cối giã gạo",
+    "cối đập"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:播",
+  "word": "播",
+  "reading": "ハ、バン、ハン、ま.く",
+  "hanViet": "Bá, Bả",
+  "senses": [
+   {
+    "en": [
+     "plant",
+     "sow"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "gieo hạt",
+    "gieo rắc",
+    "phát tán"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:奄",
+  "word": "奄",
+  "reading": "エン、おお.う、たちまち",
+  "hanViet": "Yểm, Yêm",
+  "senses": [
+   {
+    "en": [
+     "cover",
+     "suffocate",
+     "obstruct"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "che phủ",
+    "nghẹt thở",
+    "bỗng nhiên"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:朗",
+  "word": "朗",
+  "reading": "ロウ、ほが.らか、あき.らか",
+  "hanViet": "Lãng",
+  "senses": [
+   {
+    "en": [
+     "melodious",
+     "clear",
+     "bright",
+     "serene",
+     "cheerful"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rõ ràng",
+    "sáng sủa",
+    "vui tươi",
+    "thanh thoát"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:援",
+  "word": "援",
+  "reading": "エン",
+  "hanViet": "Viên, Viện",
+  "senses": [
+   {
+    "en": [
+     "abet",
+     "help",
+     "save"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "giúp đỡ",
+    "cứu viện",
+    "hỗ trợ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:堀",
+  "word": "堀",
+  "reading": "クツ、ほり",
+  "hanViet": "Quật",
+  "senses": [
+   {
+    "en": [
+     "ditch",
+     "moat",
+     "canal"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "hào nước",
+    "mương đào",
+    "kênh"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:立",
+  "word": "立",
+  "reading": "リツ、リュウ、リットル、た.つ、-た.つ、た.ち-、た.てる、-た.てる、た.て-、たて-、-た.て、-だ.て、-だ.てる",
+  "hanViet": "Lập",
+  "senses": [
+   {
+    "en": [
+     "stand up",
+     "rise",
+     "set up",
+     "erect"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "đứng",
+    "thành lập",
+    "dựng lên",
+    "đứng dậy"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:畿",
+  "word": "畿",
+  "reading": "キ、みやこ",
+  "hanViet": "Kì",
+  "senses": [
+   {
+    "en": [
+     "capital",
+     "suburbs of capital"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "kinh kỳ",
+    "vùng phụ cận kinh đô"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:七",
+  "word": "七",
+  "reading": "シチ、なな、なな.つ、なの",
+  "hanViet": "Thất",
+  "senses": [
+   {
+    "en": [
+     "seven"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bảy",
+    "số bảy"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:蛮",
+  "word": "蛮",
+  "reading": "バン、えびす",
+  "hanViet": "Man",
+  "senses": [
+   {
+    "en": [
+     "barbarian"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "man rợ",
+    "dã man"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:臥",
+  "word": "臥",
+  "reading": "ガ、ふせ.る、ふ.せる、ふ.す",
+  "hanViet": "Ngọa",
+  "senses": [
+   {
+    "en": [
+     "bend down",
+     "bow",
+     "lie prostrate"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "nằm",
+    "ngả lưng",
+    "cúi phục"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:絢",
+  "word": "絢",
+  "reading": "ケン",
+  "hanViet": "Huyến",
+  "senses": [
+   {
+    "en": [
+     "brilliant fabric design"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rực rỡ",
+    "gấm vóc sặc sỡ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:槽",
+  "word": "槽",
+  "reading": "ソウ、ふね",
+  "hanViet": "Tào",
+  "senses": [
+   {
+    "en": [
+     "vat",
+     "tub",
+     "tank"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "máng",
+    "bể chứa",
+    "thùng chứa"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:甚",
+  "word": "甚",
+  "reading": "ジン、はなは.だ、はなは.だしい",
+  "hanViet": "Thậm",
+  "senses": [
+   {
+    "en": [
+     "tremendously",
+     "very",
+     "great",
+     "exceedingly"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "rất",
+    "lắm",
+    "quá đỗi",
+    "dữ dội"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:汀",
+  "word": "汀",
+  "reading": "テイ、みぎわ、なぎさ",
+  "hanViet": "Đinh",
+  "senses": [
+   {
+    "en": [
+     "water's edge",
+     "shore",
+     "bank"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bãi biển",
+    "bờ nước",
+    "mép nước"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:我",
+  "word": "我",
+  "reading": "ガ、われ、わ、わ.が-、わが-",
+  "hanViet": "Ngã",
+  "senses": [
+   {
+    "en": [
+     "ego",
+     "I",
+     "selfish",
+     "our",
+     "oneself"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "tôi",
+    "bản thân",
+    "chúng ta",
+    "ích kỷ"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:塗",
+  "word": "塗",
+  "reading": "ト、ぬ.る、ぬ.り、まみ.れる",
+  "hanViet": "Đồ, Trà",
+  "senses": [
+   {
+    "en": [
+     "paint",
+     "plaster",
+     "daub",
+     "smear",
+     "coating"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "sơn",
+    "quết",
+    "trát",
+    "bôi"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:俵",
+  "word": "俵",
+  "reading": "ヒョウ、たわら",
+  "hanViet": "Biểu",
+  "senses": [
+   {
+    "en": [
+     "bag",
+     "bale",
+     "sack",
+     "counter for bags"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "bao tải",
+    "túi rơm"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:語",
+  "word": "語",
+  "reading": "ゴ、かた.る、かた.らう",
+  "hanViet": "Ngữ, Ngứ",
+  "senses": [
+   {
+    "en": [
+     "word",
+     "speech",
+     "language"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ngôn ngữ",
+    "từ ngữ",
+    "kể lại",
+    "nói"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:捲",
+  "word": "捲",
+  "reading": "ケン、ま.く、ま.くる、まく.る、めく.る、まく.れる",
+  "hanViet": "Quyển, Quyền",
+  "senses": [
+   {
+    "en": [
+     "roll",
+     "wind",
+     "coil",
+     "turn pages",
+     "roll up sleeves",
+     "strip off",
+     "be turned",
+     "be rolled up"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cuộn lại",
+    "vén lên",
+    "lật (trang sách)"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:桐",
+  "word": "桐",
+  "reading": "トウ、ドウ、きり",
+  "hanViet": "Đồng",
+  "senses": [
+   {
+    "en": [
+     "paulownia"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cây hông",
+    "cây ngô đồng"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:級",
+  "word": "級",
+  "reading": "キュウ",
+  "hanViet": "Cấp",
+  "senses": [
+   {
+    "en": [
+     "class",
+     "rank",
+     "grade"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "cấp bậc",
+    "thứ bậc",
+    "lớp học"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:噌",
+  "word": "噌",
+  "reading": "ソウ、ショウ、ソ、かまびす.しい",
+  "hanViet": "Tăng, Tằng, Tung",
+  "senses": [
+   {
+    "en": [
+     "boisterous"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "ồn ào",
+    "huyên náo"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ },
+ {
+  "key": "k:勧",
+  "word": "勧",
+  "reading": "カン、ケン、すす.める",
+  "hanViet": "Khuyến",
+  "senses": [
+   {
+    "en": [
+     "persuade",
+     "recommend",
+     "advise",
+     "encourage",
+     "offer"
+    ]
+   }
+  ],
+  "vi": [
+   [
+    "khuyên bảo",
+    "khuyến khích",
+    "mời mọc"
+   ]
+  ],
+  "model": "gemini-3.8-flash",
+  "warnings": []
+ }
+]

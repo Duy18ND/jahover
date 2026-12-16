@@ -38,3 +38,263 @@
 {"key":"t:1543930","source":"ec52f81990e74c6e","model":"gemini-3.8-flash","vi":[["tiếng vang vọng","dư âm"],["dư ba","dư vị","nỗi niềm còn đọng lại"],["ý tại ngôn ngoại","nốt lắng đọng"]]}
 {"key":"t:1418150","source":"16cb5043b4f0b706","model":"gemini-3.8-flash","vi":[["cáng cứu thương","cáng"]]}
 {"key":"t:1629290","source":"134759a6e77abcc2","model":"gemini-3.8-flash","vi":[["ngày 14 (trong tháng)"],["mười bốn ngày","14 ngày"]]}
+{"key":"t:1214730","source":"550f2c40334f3258","model":"gemini-3.8-flash","vi":[["tàu chiến và thuyền bè"],["tàu quân sự","chiến hạm"]]}
+{"key":"t:1057190","source":"d382708a56f02cc5","model":"gemini-3.8-flash","vi":[["dự bị","phụ trợ","thay thế"],["phụ-","thứ-"]]}
+{"key":"t:1381830","source":"626c89142bc181c5","model":"gemini-3.8-flash","vi":[["sự yên tĩnh","sự tĩnh lặng","sự thanh bình"]]}
+{"key":"t:1303180","source":"c271993f591049b9","model":"gemini-3.8-flash","vi":[["sạt lở đất","lở núi"]]}
+{"key":"t:1289400","source":"bd700c9aa81d0bf6","model":"gemini-3.8-flash","vi":[["xin chào","chào buổi chiều"]]}
+{"key":"t:1473410","source":"81bd636360bb56a3","model":"gemini-3.8-flash","vi":[["làm mối","mai mối"]]}
+{"key":"t:1253650","source":"dfa6b1e4db4e3f3c","model":"gemini-3.8-flash","vi":[["giảm mạnh","giảm sút nghiêm trọng","sụt giảm đột ngột"]]}
+{"key":"t:2016410","source":"4851a06aa132ce68","model":"gemini-3.8-flash","vi":[["như","giống như"],["có vẻ như","hình như","dường như"]]}
+{"key":"t:1290640","source":"3346d67de9d39b4e","model":"gemini-3.8-flash","vi":[["dã tâm","ý đồ đen tối","mưu đồ"],["tình thế phức tạp","uẩn khúc"]]}
+{"key":"t:1524720","source":"c75f914583f69914","model":"gemini-3.8-flash","vi":[["mỗi ngày","hằng ngày"]]}
+{"key":"t:1454170","source":"a8ef1d961893b5fe","model":"gemini-3.8-flash","vi":[["đường đi","lộ trình","tuyến đường"],["trình tự","tiến trình","hướng phát triển"],["tính logic","mạch lạc"]]}
+{"key":"t:2016840","source":"f0315c6a408c675d","model":"gemini-3.8-flash","vi":[["hoan hô","tuyệt vời","làm được rồi"]]}
+{"key":"t:1436400","source":"92a36136bbcf4c64","model":"gemini-3.8-flash","vi":[["xuất trình (giấy tờ, hộ chiếu)"],["đưa ra","đề xuất (kế hoạch, phương án)"]]}
+{"key":"t:1391650","source":"10df3ae33974a849","model":"gemini-3.8-flash","vi":[["quay vòng","xoay vòng","lượn vòng"],["đổi hướng (máy bay, tàu thuyền)"]]}
+{"key":"t:1341240","source":"a890be711e27b90e","model":"gemini-3.8-flash","vi":[["khoảnh khoắc","chớp mắt","tức thì"]]}
+{"key":"t:1546150","source":"c74e8e7eb263e03a","model":"gemini-3.8-flash","vi":[["hàn"]]}
+{"key":"t:1313120","source":"96ba9f53560f17ce","model":"gemini-3.8-flash","vi":[["nha sĩ","bác sĩ nha khoa"]]}
+{"key":"t:1271370","source":"4701fe9e06aaea75","model":"gemini-3.8-flash","vi":[["lỗi in ấn","lỗi đánh máy"]]}
+{"key":"t:1134260","source":"5d107bcf2e54d83f","model":"gemini-3.8-flash","vi":[["(thuộc) tinh thần","(thuộc) tâm lý"],["tinh thần","tâm lý","sức khỏe tinh thần"]]}
+{"key":"t:1312400","source":"6b58ad715ba098c5","model":"gemini-3.8-flash","vi":[["thử nghiệm","làm thử","chạy thử"]]}
+{"key":"t:1556040","source":"f54b9359334a9ab4","model":"gemini-3.8-flash","vi":[["loại","thứ","hạng","chi (sinh học)"],["thứ tương tự","ví dụ tương tự"]]}
+{"key":"t:1087370","source":"8116eb22d8c09d9a","model":"gemini-3.8-flash","vi":[["lưới cào","lưới kéo"]]}
+{"key":"t:1596950","source":"b2d4d3529fe661b3","model":"gemini-3.8-flash","vi":[["trận chiến","cuộc chiến","chiến tranh"],["cuộc đấu tranh","sự vật lộn (với thời gian, bệnh tật...)"],["trận đấu","cuộc thi đấu"]]}
+{"key":"t:1402840","source":"df4fb8950c61dd79","model":"gemini-3.8-flash","vi":[["gửi đi","chuyển gửi (tài liệu, hàng hóa)"]]}
+{"key":"t:1425750","source":"5dc8805548aa6e91","model":"gemini-3.8-flash","vi":[["môi giới","làm trung gian"]]}
+{"key":"t:1030660","source":"97c23647e57a2013","model":"gemini-3.8-flash","vi":[["khiêu dâm","gợi dục","đồi trụy"],["dâm dục","hám gái","dâm đãng"]]}
+{"key":"t:1370480","source":"020cd60b6712cc0d","model":"gemini-3.8-flash","vi":[["hình minh họa","tranh minh họa (trong sách)"]]}
+{"key":"t:2142120","source":"986ceaf7f2adabbe","model":"gemini-3.8-flash","vi":[["phải là","bắt buộc phải là"]]}
+{"key":"t:1126140","source":"a3466aa1cc748d65","model":"gemini-3.8-flash","vi":[["dấu","ký hiệu","biểu tượng","logo"],["đánh dấu"],["nhãn hiệu thương mại"],["để mắt tới","theo dõi","kèm người (thể thao)"],["thiết lập (kỷ lục)","đạt được"]]}
+{"key":"t:1408990","source":"3fdc894d87e89173","model":"gemini-3.8-flash","vi":[["bánh lái","lá lái"]]}
+{"key":"t:1073380","source":"0bf8f3a5feb098fe","model":"gemini-3.8-flash","vi":[["báo thể thao"]]}
+{"key":"t:1609940","source":"66db9f4dd1ea29b6","model":"gemini-3.8-flash","vi":[["lộ trình quy định","tuyến đường theo hướng dẫn","lối đi tham quan"]]}
+{"key":"t:1433550","source":"d97ec8eca3bd8339","model":"gemini-3.8-flash","vi":[["lễ thức canh người chết","lễ viếng trước tang lễ"]]}
+{"key":"t:1516190","source":"b069df935bcaa6ef","model":"gemini-3.8-flash","vi":[["kho tàng","kho báu"],["nguồn dồi dào","mỏ (thông tin, tài nguyên)"]]}
+{"key":"t:1322880","source":"bdbc9071f04a786b","model":"gemini-3.8-flash","vi":[["trái phiếu công ty","trái phiếu doanh nghiệp"]]}
+{"key":"t:1411430","source":"ffe9b89897681031","model":"gemini-3.8-flash","vi":[["từ chức","rút lui (khỏi chức vụ, chính trường)"],["rút quân","rút lui"]]}
+{"key":"t:1258880","source":"2e70ef45893a9b1e","model":"gemini-3.8-flash","vi":[["ủy ban tỉnh","tòa thị chính tỉnh"]]}
+{"key":"t:1493640","source":"50adbf571417eefb","model":"gemini-3.8-flash","vi":[["không tương xứng","không phù hợp","quá sức"]]}
+{"key":"t:1625610","source":"82a86b9cc3b45f73","model":"gemini-3.8-flash","vi":[["đặt ống","lắp ráp đường ống","hệ thống đường ống"]]}
+{"key":"t:1480720","source":"96efa294d21b5d10","model":"gemini-3.8-flash","vi":[["phía đối diện","bên đối lập","bên phản đối"]]}
+{"key":"t:1539100","source":"aa4c90f3d7d5aa8e","model":"gemini-3.8-flash","vi":[["ưu thế","vị thế vượt trội"]]}
+{"key":"t:1142130","source":"4c89f9ff482a0ad3","model":"gemini-3.8-flash","vi":[["tuyến tính"],["tàu đệm từ","tàu tuyến tính"]]}
+{"key":"t:1562400","source":"22cfc1b9e9cfae92","model":"gemini-3.8-flash","vi":[["chủ đề","đề tài"],["được quan tâm","nổi bật","gây sốt"]]}
+{"key":"t:1537980","source":"a87be2cff2868f7d","model":"gemini-3.8-flash","vi":[["có ích","có ích lợi","giúp ích"]]}
+{"key":"t:1170210","source":"2a5d093f75c5e5e5","model":"gemini-3.8-flash","vi":[["viện trưởng","giám đốc (bệnh viện, học viện...)"]]}
+{"key":"t:1463310","source":"6e441f194a62d2d5","model":"gemini-3.8-flash","vi":[["chốt hai","gôn hai"]]}
+{"key":"t:1304410","source":"e8a6254a299110b1","model":"gemini-3.8-flash","vi":[["mới lạ","độc đáo","sáng tạo"]]}
+{"key":"t:1034270","source":"67e03d7377cfe5eb","model":"gemini-3.8-flash","vi":[["đậu bắp"]]}
+{"key":"t:1533220","source":"3974815b1fb7979b","model":"gemini-3.8-flash","vi":[["bãi chức","miễn nhiệm","sa thải"]]}
+{"key":"t:1497360","source":"09254cb1f95a3da2","model":"gemini-3.8-flash","vi":[["thả nổi","cho nổi"],["hiện lên (nụ cười, nét mặt...)","lộ ra"],["gợi nhớ","nghĩ ra","nhớ lại"]]}
+{"key":"t:1497870","source":"3e14b538fc0d1c1a","model":"gemini-3.8-flash","vi":[["thối rữa","mục nát","ôi thiu"],["tham nhũng","hủ bại","suy đồi"]]}
+{"key":"t:1514590","source":"a2f4235414bfe252","model":"gemini-3.8-flash","vi":[["hỗ trợ","bổ trợ","giúp đỡ"],["trợ cấp","bao cấp"],["đỡ tạ","hỗ trợ (trong tập tạ)"]]}
+{"key":"t:2846699","source":"ba5f8b5b5ecb6b26","model":"gemini-3.8-flash","vi":[["điệu nhảy parapara"]]}
+{"key":"t:1076400","source":"482c5d33f59ac2cd","model":"gemini-3.8-flash","vi":[["điều cấm kỵ","điều kiêng kỵ"]]}
+{"key":"t:1455670","source":"d68aa5c83606fa7d","model":"gemini-3.8-flash","vi":[["nói một mình","độc thoại"]]}
+{"key":"t:1020240","source":"22229fd7678859cb","model":"gemini-3.8-flash","vi":[["chống","phản"],["người ghét","antifan"]]}
+{"key":"t:1486200","source":"aaa5a1b8e5a56abb","model":"gemini-3.8-flash","vi":[["lượng cực nhỏ","lượng vi mô","vi lượng"]]}
+{"key":"t:1291180","source":"69ab66a018800bad","model":"gemini-3.8-flash","vi":[["cản trở","ảnh hưởng tiêu cực","gây trở ngại"]]}
+{"key":"t:1584790","source":"37798a1f0fa7d51b","model":"gemini-3.8-flash","vi":[["đại lý bán buôn","nhà bán buôn","cửa hàng bán buôn"]]}
+{"key":"t:1006550","source":"16cffcf8f8dc6f8a","model":"gemini-3.8-flash","vi":[["nóng vội","vội vàng","hấp tấp","thiếu kiên nhẫn"]]}
+{"key":"t:2836842","source":"6f06ea42e8636daf","model":"gemini-3.8-flash","vi":[["độ thiện cảm","mức độ được yêu thích"]]}
+{"key":"t:1367760","source":"dc3940342752f0fb","model":"gemini-3.8-flash","vi":[["nhân tài","người tài năng"],["nhân lực","nguồn nhân lực"]]}
+{"key":"t:1084700","source":"0c2f26f4070cb744","model":"gemini-3.8-flash","vi":[["giải đấu","vòng đấu"],["đấu loại trực tiếp"]]}
+{"key":"t:1558220","source":"b6c719135b835c85","model":"gemini-3.8-flash","vi":[["các đời","qua các thời kỳ","nhiều thế hệ"]]}
+{"key":"t:1053130","source":"dcc5be875a90d2e1","model":"gemini-3.8-flash","vi":[["com-pa"],["la bàn"],["sải chân","chiều dài chân"]]}
+{"key":"t:1211480","source":"214d9cdbd30ddede","model":"gemini-3.8-flash","vi":[["hoàn thành","làm trọn","thực hiện đến cùng"]]}
+{"key":"t:1202320","source":"48dfa00d83224f63","model":"gemini-3.8-flash","vi":[["cuộn tranh","tranh cuộn emakimono"]]}
+{"key":"t:1324940","source":"f1166cbf56c458c6","model":"gemini-3.8-flash","vi":[["chính","chủ yếu","quan trọng"],["vai phụ chính (trong kịch kyogen)"]]}
+{"key":"t:1792100","source":"aa4413dae8b1b629","model":"gemini-3.8-flash","vi":[["Cục Pháp chế Nội các"]]}
+{"key":"t:1074700","source":"dce7d847de9de9bf","model":"gemini-3.8-flash","vi":[["dấu chấm phẩy"]]}
+{"key":"t:1620220","source":"1d38faa1addfabfa","model":"gemini-3.8-flash","vi":[["tiếp tục tăng giá","tăng liên tục (giá thị trường)"]]}
+{"key":"t:2037270","source":"5b68a2ad33545305","model":"gemini-3.8-flash","vi":[["blog","nhật ký điện tử"]]}
+{"key":"t:1484930","source":"c218b3738e550956","model":"gemini-3.8-flash","vi":[["rất","vô cùng","cực kỳ"]]}
+{"key":"t:1333150","source":"68921366eafc06c7","model":"gemini-3.8-flash","vi":[["hôi","thối","có mùi khó chịu"],["đáng ngờ","khả nghi"],["khoa trương","làm quá (diễn xuất)"],["vụng về"],["nồng mùi thịt thú rừng"],["có mùi"],["mang vẻ","đậm mùi","có vẻ"]]}
+{"key":"t:1254790","source":"fdeedb3fb6eba6c5","model":"gemini-3.8-flash","vi":[["kết hôn","lấy vợ","lấy chồng"]]}
+{"key":"t:1479560","source":"3f548caec4b3ae57","model":"gemini-3.8-flash","vi":[["nửa đời người","nửa đời đã qua"]]}
+{"key":"t:1304390","source":"7c0eda86d82f26fa","model":"gemini-3.8-flash","vi":[["vị chua","độ chua"]]}
+{"key":"t:2274860","source":"55f1a20afb2cd4b7","model":"gemini-3.8-flash","vi":[["bán hàng","bán vật phẩm","kinh doanh hàng hóa"]]}
+{"key":"t:1138800","source":"7217bc92c5d7ebd8","model":"gemini-3.8-flash","vi":[["hướng tâm","xuyên tâm","lốp radian"]]}
+{"key":"t:1039890","source":"f803bdda94151de9","model":"gemini-3.8-flash","vi":[["sự hướng dẫn","buổi định hướng","chỉ dẫn"]]}
+{"key":"t:1499940","source":"7dfc973b27bd5a6e","model":"gemini-3.8-flash","vi":[["bong bóng","quả bóng bay"],["khinh khí cầu"]]}
+{"key":"t:1654850","source":"73787dac35f12a47","model":"gemini-3.8-flash","vi":[["tấn công nhanh","phản công nhanh"],["ngay lập tức","liền","ngay tức khắc"]]}
+{"key":"t:1550060","source":"6926ebdae2083cfc","model":"gemini-3.8-flash","vi":[["triết lý","quan niệm","lý tưởng","nguyên lý nền tảng"]]}
+{"key":"t:1221170","source":"f7c3814ad31249c4","model":"gemini-3.8-flash","vi":[["nhanh nhẹn","lanh lợi","nhạy bén","linh hoạt"]]}
+{"key":"t:1483960","source":"63b015331c6aaec5","model":"gemini-3.8-flash","vi":[["văn bia","bài minh"]]}
+{"key":"t:1460740","source":"2983131821e4aaf3","model":"gemini-3.8-flash","vi":[["làm mềm","mềm đi"],["dịu đi (thái độ)","mềm mỏng hơn"],["giảm giá","suy yếu (thị trường)"],["làm trắng rau củ (bằng cách che ánh sáng)"]]}
+{"key":"t:1763270","source":"f2913ecf703b8c8d","model":"gemini-3.8-flash","vi":[["phân quyền địa phương","phi tập trung hóa quyền lực"]]}
+{"key":"t:1378360","source":"fad9e2bd871267ca","model":"gemini-3.8-flash","vi":[["thanh bần","nghèo mà trong sạch"]]}
+{"key":"t:1610210","source":"71b943d6fe15b605","model":"gemini-3.8-flash","vi":[["giao phó","ủy thác","nhờ cậy"],["nhờ chuyển giúp (tin nhắn, đồ vật)","gửi gắm"],["mượn (vật gì) để bày tỏ (tâm tình, tình cảm)","gửi gắm (tâm tư vào vật gì)"],["lấy cớ","viện cớ"]]}
+{"key":"t:1009800","source":"2becdc6f7671e43a","model":"gemini-3.8-flash","vi":[["đối với","hướng về","trái ngược với","so với"]]}
+{"key":"t:1203380","source":"15e9af801b0fbff2","model":"gemini-3.8-flash","vi":[["ngoại khoa","khoa ngoại"],["khoa ngoại (trong bệnh viện)"]]}
+{"key":"t:1601320","source":"4f4968c88eadf1f6","model":"gemini-3.8-flash","vi":[["rải","gieo rắc (tin đồn, mầm bệnh)","tung vung vãi"],["phát tán (tờ rơi)","vung tiền","tiêu xài hoang phí"]]}
+{"key":"t:1256110","source":"847e9d222c91de23","model":"gemini-3.8-flash","vi":[["khỏe mạnh","tráng kiện","lành mạnh"]]}
+{"key":"t:1267600","source":"84665d5afcec3546","model":"gemini-3.8-flash","vi":[["hạt tiêu","tiêu"]]}
+{"key":"t:1418790","source":"5cc98fef67db3fc7","model":"gemini-3.8-flash","vi":[["điệu thứ"]]}
+{"key":"t:2000350","source":"1aa4c4d64d207ce8","model":"gemini-3.8-flash","vi":[["hiếp dâm phụ nữ","cưỡng dâm phụ nữ","xâm hại tình dục phụ nữ"]]}
+{"key":"t:1209220","source":"fc1d977301ffc4a7","model":"gemini-3.8-flash","vi":[["cắn","ngoạm"],["gắt gỏng","nạt nộ","chĩa mũi dùi vào"]]}
+{"key":"t:1320300","source":"3b4266cbe61de33e","model":"gemini-3.8-flash","vi":[["phòng","buồng"],["vợ (người quyền quý)"],["vỏ bao kiếm"],["sao Thất (trong nhị thập bát tú)"]]}
+{"key":"t:1090430","source":"91e0d05639e07aeb","model":"gemini-3.8-flash","vi":[["khớp ngón tay","nắm đấm"],["cú ném bóng knuckleball (bóng không xoáy)"]]}
+{"key":"t:1287150","source":"f06bcabdd0c76e42","model":"gemini-3.8-flash","vi":[["ngoại trưởng (Hoa Kỳ)"]]}
+{"key":"t:1129450","source":"1489b502a06ad78d","model":"gemini-3.8-flash","vi":[["đàn marimba","mộc cầm marimba"]]}
+{"key":"t:1473070","source":"975f1d9ad640c36b","model":"gemini-3.8-flash","vi":[["phối hợp","kết hợp","pha trộn","phối trộn"],["gả chồng","gả đi"]]}
+{"key":"t:1222250","source":"e44f23fb1770f97c","model":"gemini-3.8-flash","vi":[["khí chất","tính tình","tính cách","bản tính"]]}
+{"key":"t:1542190","source":"9a9151b406afa492","model":"gemini-3.8-flash","vi":[["trò chơi","hoạt động vui chơi"],["múa hát vui chơi (ở nhà trẻ, trường tiểu học)"]]}
+{"key":"t:1080200","source":"843091c07f094c26","model":"gemini-3.8-flash","vi":[["lãnh thổ","địa bàn","khu vực hoạt động"]]}
+{"key":"t:1154250","source":"293bee03efa31fbf","model":"gemini-3.8-flash","vi":[["hàng rẻ tiền","đồ rẻ tiền","hàng kém chất lượng"]]}
+{"key":"t:1162600","source":"b3cc4be4b8d12034","model":"gemini-3.8-flash","vi":[["toàn thể người có mặt","cả phòng","cả hội trường"],["sự tề tựu","sự có mặt"],["tiệc","bữa tiệc"],["đoàn kịch","gánh hát"],["(một) bức tượng"],["ghế trên","vị trí chủ tọa"]]}
+{"key":"t:2829587","source":"9f21bf7da4719aec","model":"gemini-3.8-flash","vi":[["đến","đi","ở","đang (kính ngữ)"]]}
+{"key":"t:1658800","source":"cd3d219d6f03b6d8","model":"gemini-3.8-flash","vi":[["vốn xã hội","cơ sở hạ tầng xã hội"]]}
+{"key":"t:1426090","source":"7e815ded98549b61","model":"gemini-3.8-flash","vi":[["thân thiết","hòa thuận","hòa thuận với nhau","tốt đẹp"]]}
+{"key":"t:1605560","source":"80cf3c7b184ecbf5","model":"gemini-3.8-flash","vi":[["người sử dụng lao động","chủ thuê","ông chủ"]]}
+{"key":"t:1257040","source":"78fe60ed8029fbdb","model":"gemini-3.8-flash","vi":[["cãi nhau","đánh nhau","ẩu đả","tranh chấp"]]}
+{"key":"t:1310410","source":"df0a5ac3ad1c3056","model":"gemini-3.8-flash","vi":[["cơ sở","cơ sở vật chất","trang thiết bị"],["viện dưỡng lão","trại trẻ mồ côi"]]}
+{"key":"t:1235390","source":"5597cf1afa32524b","model":"gemini-3.8-flash","vi":[["đảng Cộng hòa"]]}
+{"key":"t:1280490","source":"8f836e75fb44186e","model":"gemini-3.8-flash","vi":[["hoàng đế"]]}
+{"key":"t:1021640","source":"ef066222a03ba9e7","model":"gemini-3.8-flash","vi":[["đêm trước","đêm vọng (nhất là đêm Giáng sinh)"]]}
+{"key":"t:1312890","source":"ff7ede70613b91f1","model":"gemini-3.8-flash","vi":[["hoa cái"]]}
+{"key":"t:1322180","source":"afde2a84b4b7782a","model":"gemini-3.8-flash","vi":[["bắn (tên)"],["bắn trúng (mục tiêu)","nhắm bắn"],["chiếu vào (ánh sáng)","xuyên thấu (ánh mắt)"]]}
+{"key":"t:2749060","source":"5f131bf6e2afc56f","model":"gemini-3.8-flash","vi":[["mang tính tổng thể","toàn diện","nhìn chung"]]}
+{"key":"t:1112950","source":"d8ccbdd60238bcf7","model":"gemini-3.8-flash","vi":[["khí freon","khí CFC"]]}
+{"key":"t:1028700","source":"15549fa5bac89080","model":"gemini-3.8-flash","vi":[["bất động sản","khu đất","khu nhà ở"]]}
+{"key":"t:1019880","source":"78c36b238b615952","model":"gemini-3.8-flash","vi":[["ngầm (nghệ thuật)","phi truyền thống","độc lập"],["ngầm (kinh tế)","bất hợp pháp","chui"]]}
+{"key":"t:1602360","source":"a124170a614a2dcd","model":"gemini-3.8-flash","vi":[["lan ra","mở rộng","trải rộng","lan rộng"]]}
+{"key":"t:1536050","source":"c74a83e5fc9c7133","model":"gemini-3.8-flash","vi":[["vấn đề","điểm mấu chốt","điểm còn tồn đọng"]]}
+{"key":"t:1091710","source":"f55dc31ef73a996f","model":"gemini-3.8-flash","vi":[["khu đô thị mới","khu dân cư mới"]]}
+{"key":"t:1444340","source":"fadb4de9d7cbbdaa","model":"gemini-3.8-flash","vi":[["sơn","chất phủ","véc-ni"]]}
+{"key":"t:1529420","source":"c61650589756ed1b","model":"gemini-3.8-flash","vi":[["dù trong mơ cũng không","hoàn toàn không","chút nào cũng không"]]}
+{"key":"t:1356210","source":"3f38b765e9d67ad0","model":"gemini-3.8-flash","vi":[["tình cảm","cảm xúc"],["lòng trắc ẩn","tình thương","sự đồng cảm"],["tình yêu","tình ái"],["tình hình thực tế","chân tướng sự việc"]]}
+{"key":"t:1136560","source":"d01ae245ead3b05d","model":"gemini-3.8-flash","vi":[["Nam Tư"]]}
+{"key":"t:1251680","source":"958ddedf6da7d461","model":"gemini-3.8-flash","vi":[["kế toán","quản lý tài chính"]]}
+{"key":"t:1214980","source":"d14ff289577222f3","model":"gemini-3.8-flash","vi":[["quan trắc","quan sát","đo đạc"],["dự đoán","nhận định"]]}
+{"key":"t:1269320","source":"68bf265400e51306","model":"gemini-3.8-flash","vi":[["phía sau","đằng sau"],["sau","sau khi"],["phần còn lại","phần dư"],["thêm","nữa","còn lại"],["ngoài ra","hơn nữa"],["người thừa kế","hậu duệ","người kế tục"],["sau khi chết","hậu sự"],["trước đây","quá khứ"]]}
+{"key":"t:1441240","source":"fe0831b31554d5f4","model":"gemini-3.8-flash","vi":[["đầu thai","chuyển kiếp","luân hồi"]]}
+{"key":"t:1433280","source":"5e191395d3b20349","model":"gemini-3.8-flash","vi":[["thông thường","bình thường"]]}
+{"key":"t:1206030","source":"44ec3c1927f4da65","model":"gemini-3.8-flash","vi":[["xác lập","thiết lập"]]}
+{"key":"t:1207230","source":"a3901db61d5e3007","model":"gemini-3.8-flash","vi":[["nhàn nhã","thoải mái","an nhàn"],["dễ dàng","đơn giản","không tốn sức"],["khá giả","dư dả"],["đồ gốm Raku"],["lạc (hạnh phúc trong Phật giáo)"],["ngày bế mạc (giải đấu)","buổi diễn cuối cùng"]]}
+{"key":"t:1013140","source":"60f39c96ad58de03","model":"gemini-3.8-flash","vi":[["gửi tới","gửi cho"],["đưa cho","giao cho"],["làm cho (hành động hướng về người nói)"]]}
+{"key":"t:1027610","source":"0ef3b47fe39eb1fe","model":"gemini-3.8-flash","vi":[["bệnh AIDS","hội chứng suy giảm miễn dịch mắc phải"]]}
+{"key":"t:2154810","source":"498f87850dde98c6","model":"gemini-3.8-flash","vi":[["tạm biệt","chào tạm biệt"],["chia tay","từ biệt","chấm dứt"],["chia tay (tiệc, buổi diễn...)","cuối cùng","ấn định chiến thắng (thể thao)"]]}
+{"key":"t:1362950","source":"d150e6aa1903f7f3","model":"gemini-3.8-flash","vi":[["thưa","bày tỏ","nói"],["làm"]]}
+{"key":"t:1505420","source":"c94da4409f7e7c95","model":"gemini-3.8-flash","vi":[["theo đúng nghĩa đen"],["nghĩa đen"]]}
+{"key":"t:1628250","source":"c7380f9d048a2890","model":"gemini-3.8-flash","vi":[["vợ chồng già","cặp đôi cao tuổi"]]}
+{"key":"t:1418290","source":"acd0eb82b749a61c","model":"gemini-3.8-flash","vi":[["tìm tòi","nghiên cứu","khám phá"]]}
+{"key":"t:1068610","source":"8f838c79bc8f11e7","model":"gemini-3.8-flash","vi":[["thư ký trường quay","người ghi chép kịch bản"]]}
+{"key":"t:1107880","source":"86ea02c676f3ed07","model":"gemini-3.8-flash","vi":[["kính ngắm"]]}
+{"key":"t:1217850","source":"acedcbbfb6a39b85","model":"gemini-3.8-flash","vi":[["vẻ mặt","nét mặt","diện mạo"]]}
+{"key":"t:1392010","source":"da88b2b4c469bab5","model":"gemini-3.8-flash","vi":[["chủ tàu"]]}
+{"key":"t:1375900","source":"30cab66e2a893d62","model":"gemini-3.8-flash","vi":[["chính trường","giới chính trị"]]}
+{"key":"t:1449880","source":"cb4dd95627387bda","model":"gemini-3.8-flash","vi":[["hoàn toàn không thể","tuyệt đối không thể","dù thế nào cũng không thể"]]}
+{"key":"t:1396260","source":"6f64ca9533ba35d8","model":"gemini-3.8-flash","vi":[["toàn bộ bề mặt","toàn diện"]]}
+{"key":"t:1165580","source":"25e8614f3df2cbaa","model":"gemini-3.8-flash","vi":[["học sinh năm nhất","sinh viên năm nhất"],["người mới","tân binh"],["hằng năm","hằng niên"],["cây một năm"]]}
+{"key":"t:1135160","source":"11128748a3ec881a","model":"gemini-3.8-flash","vi":[["thợ làm mũ nữ","nhà thiết kế thời trang nữ"]]}
+{"key":"t:1042620","source":"8d2d44aba5e3c430","model":"gemini-3.8-flash","vi":[["ki-lô-gam","kg","cân"]]}
+{"key":"t:1170990","source":"570eb230b411a946","model":"gemini-3.8-flash","vi":[["âm luật","nhịp điệu","vần luật"],["ngữ điệu","ngữ âm học"]]}
+{"key":"t:1631110","source":"6e953cb0f9c898e0","model":"gemini-3.8-flash","vi":[["biệt thự hoàng gia"]]}
+{"key":"t:1556370","source":"9e0c620fa03e5421","model":"gemini-3.8-flash","vi":[["ví dụ","chẳng hạn"],["giả sử","ví như"]]}
+{"key":"t:1428210","source":"b9809ba94d06bb08","model":"gemini-3.8-flash","vi":[["trừng phạt","kỷ luật","xử phạt"]]}
+{"key":"t:1430760","source":"a0130936944f0ff3","model":"gemini-3.8-flash","vi":[["ngay bên dưới","ngay phía dưới"],["rơi thẳng đứng"]]}
+{"key":"t:1278760","source":"78a94745aa154a55","model":"gemini-3.8-flash","vi":[["thường xuyên","bất biến","liên tục"]]}
+{"key":"t:1022330","source":"31c6d76bd9e4aae3","model":"gemini-3.8-flash","vi":[["người trong cuộc","người nội bộ"]]}
+{"key":"t:1004140","source":"1323e6c363fece1b","model":"gemini-3.8-flash","vi":[["vòng quanh","xoay tròn"],["quấn quanh","quấn nhiều vòng"]]}
+{"key":"t:1219790","source":"88b3978d5ee25e68","model":"gemini-3.8-flash","vi":[["nhà hát tạp kỹ","sân khấu biểu diễn truyền thống"]]}
+{"key":"t:1071180","source":"43acdf1ec61bb4a0","model":"gemini-3.8-flash","vi":[["bãi công","đình công"]]}
+{"key":"t:1243210","source":"7bf384b9cbb9a98f","model":"gemini-3.8-flash","vi":[["mạch vàng"],["nguồn tiền","mối quan hệ tài chính"]]}
+{"key":"t:1033030","source":"c741511bb663543d","model":"gemini-3.8-flash","vi":[["xe mui trần"]]}
+{"key":"t:1018610","source":"f94aedc03ba888d7","model":"gemini-3.8-flash","vi":[["axit amin"]]}
+{"key":"t:1339620","source":"6f8abc62d69bc7da","model":"gemini-3.8-flash","vi":[["ra đề","đặt câu hỏi"],["ra đề thơ","cho đề thơ"]]}
+{"key":"t:1278970","source":"b75b0228ecd3cb1a","model":"gemini-3.8-flash","vi":[["kháng Nhật","chống Nhật"]]}
+{"key":"t:1658270","source":"65f81cced5947bc7","model":"gemini-3.8-flash","vi":[["kế hoạch cá nhân","ý kiến riêng","dự thảo riêng"]]}
+{"key":"t:1477700","source":"e3ba1a6db148a419","model":"gemini-3.8-flash","vi":[["đến và đi","khởi hành và cập bến"]]}
+{"key":"t:1282190","source":"c191da453266443e","model":"gemini-3.8-flash","vi":[["mất tích","không rõ tung tích"]]}
+{"key":"t:1789140","source":"75ebd46e4260acc5","model":"gemini-3.8-flash","vi":[["điều tra đặc biệt","ban chuyên án"]]}
+{"key":"t:1613380","source":"3c30a1599a6714ac","model":"gemini-3.8-flash","vi":[["nhận","tiếp nhận","thu hồi"],["rút lui","rời khỏi"]]}
+{"key":"t:1608725","source":"58a669e404d54813","model":"gemini-3.8-flash","vi":[["đuổi theo","truy đuổi","bám theo"]]}
+{"key":"t:1649250","source":"e20468769762d9b2","model":"gemini-3.8-flash","vi":[["quái thú","dã thú"]]}
+{"key":"t:1396450","source":"a7c8ad7ab6766a74","model":"gemini-3.8-flash","vi":[["thiền sư","nhà sư phái Thiền"]]}
+{"key":"t:1614000","source":"77189872094c35ab","model":"gemini-3.8-flash","vi":[["pháp nhân trường học","tổ chức giáo dục"]]}
+{"key":"t:1446920","source":"666ba170325f63e4","model":"gemini-3.8-flash","vi":[["trong đảo","nội bộ hòn đảo"]]}
+{"key":"t:1084320","source":"9ea34a73b8391997","model":"gemini-3.8-flash","vi":[["nhạy cảm","dễ tổn thương"],["tế nhị","phức tạp"],["mỏng manh","dễ vỡ","dễ kích ứng"],["tinh tế","nhẹ nhàng"]]}
+{"key":"t:1397090","source":"eaadff5eff4842ed","model":"gemini-3.8-flash","vi":[["thô bạo","cục cằn","hung hăng"]]}
+{"key":"t:1585150","source":"173051e58cbf0026","model":"gemini-3.8-flash","vi":[["hai bàn chân"],["hai chân"]]}
+{"key":"t:1749210","source":"034669979f3ee82a","model":"gemini-3.8-flash","vi":[["thuế thừa kế"]]}
+{"key":"t:2853262","source":"0933da3f17e60a55","model":"gemini-3.8-flash","vi":[["rãnh nước","cống rãnh","mương"],["khe hở","rãnh"]]}
+{"key":"t:2159850","source":"93e1f580c156f5cc","model":"gemini-3.8-flash","vi":[["tiếp thị liên kết","chi nhánh"]]}
+{"key":"t:1513820","source":"5c3eb976d68128fd","model":"gemini-3.8-flash","vi":[["người bảo lãnh"]]}
+{"key":"t:1247030","source":"b38c88cc220ee7a6","model":"gemini-3.8-flash","vi":[["lặp lại","làm lại"]]}
+{"key":"t:1576900","source":"0e24c83ce150517c","model":"gemini-3.8-flash","vi":[["tiếng động","âm thanh"],["nốt nhạc"],["danh tiếng","tiếng tăm"]]}
+{"key":"t:1306680","source":"1636682e0cd574fa","model":"gemini-3.8-flash","vi":[["tư pháp"]]}
+{"key":"t:1514430","source":"2829882a96bb7bfe","model":"gemini-3.8-flash","vi":[["cầu vượt đi bộ"]]}
+{"key":"t:1480400","source":"c6dbf6954e587c6c","model":"gemini-3.8-flash","vi":[["phản tác dụng","phản lực","phản ứng ngược"]]}
+{"key":"t:1304920","source":"64de41f4ee3796e4","model":"gemini-3.8-flash","vi":[["dạy bảo","rèn giũa","huấn luyện"],["nhập hàng","gom hàng"],["sơ chế","chuẩn bị nguyên liệu"],["nữ đồ đệ geisha"]]}
+{"key":"t:1583990","source":"5a19b59280a76339","model":"gemini-3.8-flash","vi":[["nhà trẻ","trung tâm chăm sóc trẻ"]]}
+{"key":"t:1611830","source":"6e0354af286b8dcf","model":"gemini-3.8-flash","vi":[["đáng mừng","đáng chú ý","hấp dẫn","có lợi"]]}
+{"key":"t:1591430","source":"33a1875eb0271a0e","model":"gemini-3.8-flash","vi":[["cảm giác","tâm trạng","cảm xúc"],["tâm lý chuẩn bị","thái độ"],["tấm lòng","thành ý"],["một chút","hơi hơi"],["chút lòng thành","món quà mọn"]]}
+{"key":"t:1507350","source":"a36b633e210d3e5c","model":"gemini-3.8-flash","vi":[["thời bình"],["thời bình thường","lúc bình thường"]]}
+{"key":"t:1307940","source":"754d58af823ebdf7","model":"gemini-3.8-flash","vi":[["trông trẻ","người giữ trẻ"]]}
+{"key":"t:1207060","source":"af4bf786ca2e22df","model":"gemini-3.8-flash","vi":[["học phí","chi phí học tập"]]}
+{"key":"t:1392550","source":"d8103402dc294423","model":"gemini-3.8-flash","vi":[["mãnh liệt","sâu sắc","chói lọi"]]}
+{"key":"t:2834138","source":"d065dddd2f3618a6","model":"gemini-3.8-flash","vi":[["hết mình","thỏa thích","hết sức","dứt khoát"],["sự dứt khoát","sự từ bỏ","sự cam chịu"]]}
+{"key":"t:1506460","source":"d9f9a871a034abf7","model":"gemini-3.8-flash","vi":[["doanh trại","doanh xá"]]}
+{"key":"t:1191720","source":"084eac603f91f196","model":"gemini-3.8-flash","vi":[["đi lấy chồng","về nhà chồng","làm dâu"],["lễ cưới","đám cưới"]]}
+{"key":"t:1279860","source":"fab09eda0a9fa940","model":"gemini-3.8-flash","vi":[["vụng biển","vịnh nhỏ","lạch sông"]]}
+{"key":"t:1633680","source":"7a6558d4bf9aab3d","model":"gemini-3.8-flash","vi":[["thùng gỗ","thùng tròn"]]}
+{"key":"t:1210410","source":"57dc2548224449ec","model":"gemini-3.8-flash","vi":[["cảm giác ớn lạnh","sốt gai người","cơn rét run"]]}
+{"key":"t:1258940","source":"3cecc5d463f1b588","model":"gemini-3.8-flash","vi":[["do tỉnh lập","thuộc tỉnh"]]}
+{"key":"t:1378780","source":"5672dc6d1ddc5cce","model":"gemini-3.8-flash","vi":[["bia tươi"]]}
+{"key":"t:1954240","source":"a539fcc35ef1d7fb","model":"gemini-3.8-flash","vi":[["doanh thu hàng năm","doanh số năm"]]}
+{"key":"t:1479400","source":"bb0627ad51ca65ac","model":"gemini-3.8-flash","vi":[["nửa chín nửa sống","lòng đào (trứng)"],["chưa chín hẳn","ương (quả)"]]}
+{"key":"t:1597270","source":"54412afb37a7df39","model":"gemini-3.8-flash","vi":[["bình thản","thản nhiên","lãnh đạm"],["thanh đạm","nhẹ nhàng","đơn giản"],["lững lờ","chảy êm ả"]]}
+{"key":"t:1200600","source":"57b26459267a984d","model":"gemini-3.8-flash","vi":[["đèn pin"]]}
+{"key":"t:1365100","source":"652ae096b8e83a32","model":"gemini-3.8-flash","vi":[["cận vệ","thân vệ","bảo vệ yếu nhân"]]}
+{"key":"t:1472650","source":"e85d7eea1b06886b","model":"gemini-3.8-flash","vi":[["chiều cao","vóc dáng"]]}
+{"key":"t:1129290","source":"c016947be17a56e2","model":"gemini-3.8-flash","vi":[["marathon","chạy việt dã"]]}
+{"key":"t:1318960","source":"3638c4b566c4a8d3","model":"gemini-3.8-flash","vi":[["ý định từ chức","ý muốn từ nhiệm"]]}
+{"key":"t:1385070","source":"c32a4d0264e1e5af","model":"gemini-3.8-flash","vi":[["tem thư"],["phiếu mua hàng","phiếu đổi quà"]]}
+{"key":"t:1114220","source":"d9f66ae905dc1795","model":"gemini-3.8-flash","vi":[["Brisbane"]]}
+{"key":"t:1103220","source":"4f4ce48ea24b8c0b","model":"gemini-3.8-flash","vi":[["cú đấm"],["kìm bấm lỗ","bấm lỗ"],["rượu punch","nước quả pha"],["sức hút","ấn tượng mạnh","sức lôi cuốn"]]}
+{"key":"t:1059740","source":"42424a831c93727a","model":"gemini-3.8-flash","vi":[["rạp hát","nhà hát","rạp chiếu phim"]]}
+{"key":"t:1949190","source":"34c4d2ec62b60357","model":"gemini-3.8-flash","vi":[["khác","người khác","việc khác"]]}
+{"key":"t:1260260","source":"7075182ecc5d6511","model":"gemini-3.8-flash","vi":[["thông minh","khôn ngoan","lanh lợi"],["ngoan ngoãn","biết nghe lời (trẻ con, thú cưng)"]]}
+{"key":"t:1095330","source":"6e776d134cc209bf","model":"gemini-3.8-flash","vi":[["siêu","cực độ"]]}
+{"key":"t:1125070","source":"ca7ff989dfd269d9","model":"gemini-3.8-flash","vi":[["tích cực","lạc quan"],["ảnh dương bản"],["cực dương"]]}
+{"key":"t:1463280","source":"e079df1acbf436b2","model":"gemini-3.8-flash","vi":[["hạng hai","hạng xoàng","kém chất lượng"]]}
+{"key":"t:1205280","source":"b9b9a9ba55a65957","model":"gemini-3.8-flash","vi":[["rất rẻ","giá hời","giá bình dân"]]}
+{"key":"t:1194660","source":"102d00c6078c3ed9","model":"gemini-3.8-flash","vi":[["ngắm hoa (đặc biệt là hoa anh đào)"]]}
+{"key":"t:1552120","source":"2df677962ece351e","model":"gemini-3.8-flash","vi":[["cho chảy","xả (nước)","làm trôi","chảy (nước mắt, máu)"],["thả trôi","cho trôi dạt"],["cuốn trôi","rửa sạch"],["phát (nhạc, tin tức)","truyền (điện)"],["lan truyền (tin đồn)","phát tán"],["chạy rảo tìm khách (taxi)","đi lang thang biểu diễn"],["hủy bỏ (kế hoạch, dự luật)"],["mất quyền chuộc (đồ cầm đồ)"],["làm tà tà","chạy/bơi dưỡng sức"],["đày đi biệt xứ","lưu đày"],["đánh bóng ngược hướng"],["làm qua loa","làm cho xong chuyện"],["phá thai","sẩy thai"]]}
+{"key":"t:1085420","source":"acafdc47b26bc7c7","model":"gemini-3.8-flash","vi":[["cà chua"]]}
+{"key":"t:1399430","source":"d735dd84ea3edfb5","model":"gemini-3.8-flash","vi":[["hùng vĩ","hoành tráng","quy mô lớn"]]}
+{"key":"t:1163570","source":"cba3e3a6e66f9a09","model":"gemini-3.8-flash","vi":[["sơ thẩm","phiên tòa thứ nhất"]]}
+{"key":"t:1188730","source":"417dd8a40324ba7e","model":"gemini-3.8-flash","vi":[["mấy tuổi","bao nhiêu tuổi"]]}
+{"key":"k:肥","source":"712f8baad23a4bc3","model":"gemini-3.8-flash","vi":[["béo","phì nhiêu","màu mỡ","phân bón"]]}
+{"key":"k:廻","source":"768380782c16dd0f","model":"gemini-3.8-flash","vi":[["xoay","quay quanh","vòng quanh"]]}
+{"key":"k:紛","source":"b7eec366a80aec70","model":"gemini-3.8-flash","vi":[["nhầm lẫn","rối loạn","bối rối","phân tâm"]]}
+{"key":"k:拔","source":"e5918d35e18ea046","model":"gemini-3.8-flash","vi":[["nhổ","rút ra","vượt qua","trích dẫn","bỏ qua"]]}
+{"key":"k:始","source":"b939a24b9f62df4d","model":"gemini-3.8-flash","vi":[["bắt đầu","khởi đầu"]]}
+{"key":"k:萄","source":"6c7b610558f1c24e","model":"gemini-3.8-flash","vi":[["cây nho"]]}
+{"key":"k:碓","source":"9c8c555553460c0a","model":"gemini-3.8-flash","vi":[["cối giã gạo","cối đập"]]}
+{"key":"k:播","source":"563adb6d9500d76f","model":"gemini-3.8-flash","vi":[["gieo hạt","gieo rắc","phát tán"]]}
+{"key":"k:奄","source":"77caffb2d61f8960","model":"gemini-3.8-flash","vi":[["che phủ","nghẹt thở","bỗng nhiên"]]}
+{"key":"k:朗","source":"77e0bfb96e73157b","model":"gemini-3.8-flash","vi":[["rõ ràng","sáng sủa","vui tươi","thanh thoát"]]}
+{"key":"k:援","source":"9cc6e4c8fd21e034","model":"gemini-3.8-flash","vi":[["giúp đỡ","cứu viện","hỗ trợ"]]}
+{"key":"k:堀","source":"73602c6903da0d2d","model":"gemini-3.8-flash","vi":[["hào nước","mương đào","kênh"]]}
+{"key":"k:立","source":"6cf75dc83887b7d9","model":"gemini-3.8-flash","vi":[["đứng","thành lập","dựng lên","đứng dậy"]]}
+{"key":"k:畿","source":"a710adbcfdf38f23","model":"gemini-3.8-flash","vi":[["kinh kỳ","vùng phụ cận kinh đô"]]}
+{"key":"k:七","source":"4b881277a369e0ae","model":"gemini-3.8-flash","vi":[["bảy","số bảy"]]}
+{"key":"k:蛮","source":"fa8c10372aa812f6","model":"gemini-3.8-flash","vi":[["man rợ","dã man"]]}
+{"key":"k:臥","source":"0cb4a6e388a64023","model":"gemini-3.8-flash","vi":[["nằm","ngả lưng","cúi phục"]]}
+{"key":"k:絢","source":"ff681c1ae366dd7a","model":"gemini-3.8-flash","vi":[["rực rỡ","gấm vóc sặc sỡ"]]}
+{"key":"k:槽","source":"660aca6b96a81879","model":"gemini-3.8-flash","vi":[["máng","bể chứa","thùng chứa"]]}
+{"key":"k:甚","source":"c075093f65f60f2f","model":"gemini-3.8-flash","vi":[["rất","lắm","quá đỗi","dữ dội"]]}
+{"key":"k:汀","source":"ecfb6f6e012b366f","model":"gemini-3.8-flash","vi":[["bãi biển","bờ nước","mép nước"]]}
+{"key":"k:我","source":"d03a5c7a73d959fc","model":"gemini-3.8-flash","vi":[["tôi","bản thân","chúng ta","ích kỷ"]]}
+{"key":"k:塗","source":"05bba0591a4c8dbf","model":"gemini-3.8-flash","vi":[["sơn","quết","trát","bôi"]]}
+{"key":"k:俵","source":"f6f8e41f9e609f1f","model":"gemini-3.8-flash","vi":[["bao tải","túi rơm"]]}
+{"key":"k:語","source":"f59258408fe507d9","model":"gemini-3.8-flash","vi":[["ngôn ngữ","từ ngữ","kể lại","nói"]]}
+{"key":"k:捲","source":"4d27319c4d5e407e","model":"gemini-3.8-flash","vi":[["cuộn lại","vén lên","lật (trang sách)"]]}
+{"key":"k:桐","source":"3319892d7bf76da5","model":"gemini-3.8-flash","vi":[["cây hông","cây ngô đồng"]]}
+{"key":"k:級","source":"be0c7dc04d5e07d5","model":"gemini-3.8-flash","vi":[["cấp bậc","thứ bậc","lớp học"]]}
+{"key":"k:噌","source":"35af6252242493a9","model":"gemini-3.8-flash","vi":[["ồn ào","huyên náo"]]}
+{"key":"k:勧","source":"75ac2b4f7a86c7a1","model":"gemini-3.8-flash","vi":[["khuyên bảo","khuyến khích","mời mọc"]]}
