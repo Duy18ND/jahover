@@ -29,8 +29,8 @@ import {
 } from '../../core/settings.ts';
 import { subscribeJapaneseVoice } from '../content/speech.ts';
 import {
-  OLLAMA_CORS_COMMAND,
   OptionsView,
+  ollamaCorsCommand,
   type ConfirmActionKind,
   type ConnectionUiState,
   type OptionsTab,
@@ -38,6 +38,7 @@ import {
 } from './OptionsView.tsx';
 
 const db = createDb();
+const isWindows = navigator.userAgent.includes('Windows');
 
 const INITIAL_STATS: StorageStats = {
   dictVersion: null,
@@ -279,7 +280,7 @@ export function OptionsApp() {
 
   const handleCopyOllamaCommand = async () => {
     try {
-      await navigator.clipboard.writeText(OLLAMA_CORS_COMMAND);
+      await navigator.clipboard.writeText(ollamaCorsCommand(browser.runtime.id, isWindows));
       setCopiedOllamaCmd(true);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopiedOllamaCmd(false), 2000);
@@ -335,6 +336,8 @@ export function OptionsApp() {
       dataNotice={dataNotice}
       pendingConfirm={pendingConfirm}
       notebookUrl={notebookUrl}
+      extensionId={browser.runtime.id}
+      isWindows={isWindows}
       onSelectTab={handleSelectTab}
       onToggleEnabled={handleToggleEnabled}
       onChangeModifier={handleChangeModifier}

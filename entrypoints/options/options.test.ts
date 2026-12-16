@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AI_CONFIG, normalizeAIConfig } from '../../core/aiConfig.ts';
 import { DEFAULT_SETTINGS } from '../../core/settings.ts';
-import { OLLAMA_CORS_COMMAND, OptionsView, type OptionsViewProps } from './OptionsView.tsx';
+import { OptionsView, ollamaCorsCommand, type OptionsViewProps } from './OptionsView.tsx';
 
 function renderOptions(overrides: Partial<OptionsViewProps> = {}): string {
   const props: OptionsViewProps = {
@@ -34,6 +34,8 @@ function renderOptions(overrides: Partial<OptionsViewProps> = {}): string {
     dataNotice: null,
     pendingConfirm: null,
     notebookUrl: 'chrome-extension://test/notebook.html',
+    extensionId: 'abcdefgh',
+    isWindows: true,
     onSelectTab: () => {},
     onToggleEnabled: () => {},
     onChangeModifier: () => {},
@@ -143,7 +145,9 @@ describe('OptionsView', () => {
       aiDraft: normalizeAIConfig({ provider: 'ollama' }),
     });
     expect(ollamaHtml).toContain('Địa chỉ Endpoint Ollama');
-    expect(ollamaHtml).toContain(OLLAMA_CORS_COMMAND.replace(/"/g, '&quot;'));
+    expect(ollamaHtml).toContain('setx OLLAMA_ORIGINS &quot;chrome-extension://abcdefgh&quot;');
+    expect(ollamaHtml).not.toContain('chrome-extension://*');
+    expect(ollamaCorsCommand('abcdefgh', false)).toBe('OLLAMA_ORIGINS="chrome-extension://abcdefgh" ollama serve');
     expect(ollamaHtml).not.toContain('id="inp-apikey"');
   });
 

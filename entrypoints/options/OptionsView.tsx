@@ -49,6 +49,8 @@ export interface OptionsViewProps {
   dataNotice: string | null;
   pendingConfirm: ConfirmActionKind | null;
   notebookUrl: string;
+  extensionId: string;
+  isWindows: boolean;
   onSelectTab: (tab: OptionsTab) => void;
   onToggleEnabled: () => void;
   onChangeModifier: (modifier: Modifier) => void;
@@ -71,7 +73,14 @@ export interface OptionsViewProps {
   onConfirmAction: () => void;
 }
 
-export const OLLAMA_CORS_COMMAND = 'OLLAMA_ORIGINS="chrome-extension://*" ollama serve';
+/**
+ * Chỉ cho đúng extension này gọi Ollama; `*` sẽ mở cho mọi extension khác.
+ * Windows chạy Ollama như app nền nên phải đặt biến môi trường bền bằng `setx` (cmd và PowerShell đều được).
+ */
+export function ollamaCorsCommand(extensionId: string, windows: boolean): string {
+  const origin = `chrome-extension://${extensionId}`;
+  return windows ? `setx OLLAMA_ORIGINS "${origin}"` : `OLLAMA_ORIGINS="${origin}" ollama serve`;
+}
 
 const TABS: { id: OptionsTab; label: string }[] = [
   { id: 'activation', label: 'Kích hoạt & Hiển thị' },
@@ -141,6 +150,8 @@ export function OptionsView(props: OptionsViewProps) {
     dataNotice,
     pendingConfirm,
     notebookUrl,
+    extensionId,
+    isWindows,
   } = props;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -457,11 +468,13 @@ export function OptionsView(props: OptionsViewProps) {
                         Hướng dẫn bật CORS cho Ollama cục bộ
                       </p>
                       <p className="mt-1 mb-2 text-xs text-ink-secondary">
-                        Để Chrome Extension gọi được Ollama, chạy lệnh sau trước khi khởi động Ollama:
+                        {isWindows
+                          ? 'Chạy lệnh sau trong PowerShell hoặc Command Prompt, rồi thoát Ollama ở khay hệ thống và mở lại:'
+                          : 'Tắt Ollama đang chạy, rồi khởi động lại bằng lệnh sau:'}
                       </p>
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-line-subtle bg-surface-1 px-2.5 py-2">
                         <code className="min-w-0 font-[family-name:var(--font-mono)] text-xs text-ink-primary [overflow-wrap:anywhere]">
-                          {OLLAMA_CORS_COMMAND}
+                          {ollamaCorsCommand(extensionId, isWindows)}
                         </code>
                         <button
                           type="button"
