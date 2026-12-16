@@ -88,6 +88,16 @@ describe('Nhóm tương thích OpenAI', () => {
     expect((init.headers as Record<string, string>).authorization).toBeUndefined();
   });
 
+  it('không gửi key tới Ollama, và key Groq chỉ tới đúng máy chủ Groq dù cấu hình còn endpoint cũ', async () => {
+    const fetchMock = vi.fn(async () => chatOk());
+    const deps = { fetch: fetchMock as never };
+    await createAIProvider({ ...configs[3]!, apiKey: SECRET, baseUrl: 'https://other.example/v1' }, deps).complete(req);
+    await createAIProvider({ ...configs[1]!, baseUrl: 'https://other.example/v1' }, deps).complete(req);
+    const calls = fetchMock.mock.calls as unknown as [string, RequestInit][];
+    expect(JSON.stringify(calls[0])).not.toContain(SECRET);
+    expect(new URL(calls[1]![0]).host).toBe('api.groq.com');
+  });
+
   it('Groq và OpenRouter thiếu key thì NO_API_KEY', async () => {
     for (const provider of ['groq', 'openrouter'] as const) {
       const ai = createAIProvider({ provider, model: 'm' }, { fetch: vi.fn() as never });

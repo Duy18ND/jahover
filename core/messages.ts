@@ -1,5 +1,6 @@
 import type { KanjiRecord } from '../tools/data-pipeline/types.ts';
 import type { LookupResult } from './japanese/lookup.ts';
+import type { DictionaryStatus } from './db/import.ts';
 import type { PageSettings } from './settings.ts';
 
 /** Các mã lỗi chuẩn theo SRS Chương 7, cộng thêm INVALID_INPUT cho kiểm đầu vào. */
@@ -61,7 +62,7 @@ export interface MessageResultMap {
   GRAMMAR_CANCEL: { cancelled: boolean };
   WORD_SAVE: SaveWordResult;
   SETTINGS_GET: PageSettings;
-  DICT_ENSURE: { started: true };
+  DICT_ENSURE: { started: true; status: DictionaryStatus | null };
 }
 
 export const MAX_LOOKUP_INPUT = 200;

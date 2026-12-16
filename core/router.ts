@@ -1,4 +1,5 @@
 import type { JahoverDb } from './db/schema.ts';
+import type { DictionaryStatus } from './db/import.ts';
 import { findTerms, getKanji, isDictionaryReady, saveWord } from './db/query.ts';
 import { lookup } from './japanese/lookup.ts';
 import { fail, ok, parseRuntimeMessage, type MessageResponse } from './messages.ts';
@@ -14,6 +15,8 @@ export interface RouterDeps {
   db: JahoverDb;
   ensureDictionary: () => Promise<void>;
   getSettings: () => Promise<Partial<Settings> | undefined>;
+  /** Tiến trình nạp; content script không tự đọc được storage.local nên phải hỏi qua DICT_ENSURE. */
+  getDictionaryStatus?: () => Promise<DictionaryStatus | null>;
   /** Các hook cho M2 (T022 — Side Panel ngữ pháp). */
   onGrammarOpen?: (sentence: string, sender: MessageSenderLike) => Promise<MessageResponse<{ requestId: string }>>;
   onGrammarCancel?: (requestId: string) => Promise<MessageResponse<{ cancelled: boolean }>>;
@@ -52,7 +55,7 @@ export function createMessageRouter(deps: RouterDeps): MessageRouter {
       switch (msg.type) {
         case 'DICT_ENSURE': {
           void deps.ensureDictionary();
-          return ok({ started: true as const });
+          return ok({ started: true as const, status: (await deps.getDictionaryStatus?.()) ?? null });
         }
 
         case 'SETTINGS_GET': {

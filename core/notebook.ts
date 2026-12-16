@@ -15,10 +15,10 @@ export const CSV_COLUMNS = ['Term', 'Reading', 'Meaning', 'Sentence', 'Source', 
 
 /**
  * Vô hiệu hóa ô có thể bị bảng tính hiểu là công thức (FR-21): bắt đầu bằng = + - @,
- * hoặc tab/CR (dùng để lách kiểm tra). Thêm dấu nháy đơn phía trước theo khuyến nghị OWASP.
+ * bản toàn độ rộng ＝＋－＠ (Excel tiếng Nhật cũng hiểu), hoặc tab/CR/LF (dùng để lách kiểm tra). Thêm dấu nháy đơn phía trước theo khuyến nghị OWASP.
  */
 export function neutralizeCell(value: string): string {
-  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /^[=+\-@＝＋－＠\t\r\n]/.test(value) ? `'${value}` : value;
 }
 
 function csvCell(value: string): string {

@@ -62,6 +62,11 @@ describe('toCsv', () => {
     expect(csv).toContain('"\'=HYPERLINK(""http://x"")"');
   });
 
+  it('vô hiệu hóa cả dấu công thức toàn độ rộng và ký tự xuống dòng đứng đầu', () => {
+    for (const cell of ['＝1+1', '＋1', '－1', '＠SUM(A1)', '\n=1+1']) expect(neutralizeCell(cell)).toBe(`'${cell}`);
+    expect(neutralizeCell('ー')).toBe('ー');
+  });
+
   it('danh sách rỗng chỉ có dòng tiêu đề', () => {
     expect(toCsv([])).toBe(`\uFEFF${CSV_COLUMNS.join(',')}\r\n`);
   });

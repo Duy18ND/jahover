@@ -32,13 +32,15 @@ export function createOpenAICompatProvider(
 ): AIProvider {
   const request = deps.fetch ?? fetch;
   const label = LABELS[config.id];
-  const baseUrl = (config.baseUrl?.trim() || DEFAULT_BASE_URLS[config.id]).replace(/\/+$/, '');
+  // Chỉ Ollama được đổi địa chỉ: key của Groq, OpenRouter không bao giờ đi nơi khác.
+  const customUrl = config.id === 'ollama' ? config.baseUrl?.trim() : undefined;
+  const baseUrl = (customUrl || DEFAULT_BASE_URLS[config.id]).replace(/\/+$/, '');
 
   return {
     id: config.id,
     async complete({ system, user, schema, signal }: CompletionRequest): Promise<CompletionResult> {
-      const apiKey = config.apiKey?.trim();
-      // Ollama chạy trên máy nên không cần key; hai nguồn còn lại bắt buộc.
+      // Ollama không cần key nên cũng không gửi key; hai nguồn còn lại bắt buộc.
+      const apiKey = config.id === 'ollama' ? undefined : config.apiKey?.trim();
       if (config.id !== 'ollama' && !apiKey) {
         throw new ProviderError('NO_API_KEY', `Chưa nhập khóa API ${label}. Mở Cài đặt để thêm khóa.`);
       }

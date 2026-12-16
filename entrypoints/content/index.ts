@@ -4,7 +4,7 @@ import { browser } from 'wxt/browser';
 import tokensCss from '../../assets/tokens.css?inline';
 import type { DictionaryStatus } from '../../core/db/import.ts';
 import type { LookupResult } from '../../core/japanese/lookup.ts';
-import type { MessageResponse, SaveWordPayload, SaveWordResult } from '../../core/messages.ts';
+import type { MessageResponse, MessageResultMap, SaveWordPayload, SaveWordResult } from '../../core/messages.ts';
 import { DEFAULT_SETTINGS, settingsForHost, type PageSettings } from '../../core/settings.ts';
 import { HoverPopup, type PopupViewState } from './HoverPopup.tsx';
 import type { KanjiRecordWithMeta, KanjiViewState } from './KanjiDrawer.tsx';
@@ -56,6 +56,7 @@ export default defineContentScript({
     let lookupSeq = 0;
     let kanjiSeq = 0;
     let translateAbort: AbortController | null = null;
+    let dictionaryTimer: number | undefined;
 
     // Shadow DOM cô lập 2 chiều tuyệt đối: tạo lười khi lần đầu cần hiển thị popup.
     let host: HTMLDivElement | null = null;
@@ -66,6 +67,15 @@ export default defineContentScript({
       host = document.createElement('div');
       host.setAttribute('data-jahover-root', '');
       const shadow = host.attachShadow({ mode: 'open' });
+      // Script của trang chạm được vào shadow root mở. Chặn cú bấm giả trước khi tới React, nếu không
+      // trang có thể tự lưu từ hoặc tự gửi câu tới AI bằng key của người dùng (NFR-06, NFR-07).
+      shadow.addEventListener(
+        'click',
+        (event) => {
+          if (!event.isTrusted) event.stopImmediatePropagation();
+        },
+        { capture: true },
+      );
 
       const style = document.createElement('style');
       style.textContent = `${tokensCss}\n${popupCss}`;
@@ -268,6 +278,38 @@ export default defineContentScript({
       );
     };
 
+    const readDictionaryStatus = async (): Promise<DictionaryStatus | null> => {
+      try {
+        const reply = (await browser.runtime.sendMessage({ type: 'DICT_ENSURE' })) as
+          | MessageResponse<MessageResultMap['DICT_ENSURE']>
+          | undefined;
+        return reply?.success ? reply.data.status : null;
+      } catch {
+        return null;
+      }
+    };
+
+    /** Cập nhật tiến trình khi popup "đang nạp" còn mở; nạp xong thì tra lại đúng chỗ đang trỏ. */
+    const watchDictionary = (scan: ScanResult) => {
+      clearInterval(dictionaryTimer);
+      dictionaryTimer = ctx.setInterval(async () => {
+        const status = view.kind === 'not-ready' ? await readDictionaryStatus() : null;
+        if (view.kind !== 'not-ready') {
+          clearInterval(dictionaryTimer);
+          return;
+        }
+        if (!status) return;
+        if (status.state !== 'importing') clearInterval(dictionaryTimer);
+        if (status.state === 'ready') {
+          pinned = false;
+          void handleScan(scan);
+          return;
+        }
+        view = { ...view, status };
+        render();
+      }, 1000);
+    };
+
     const handleScan = async (scan: ScanResult | null) => {
       if (pinned) return;
       if (!scan) {
@@ -293,13 +335,7 @@ export default defineContentScript({
       if (!reply) return;
       if (!reply.success) {
         if (reply.errorCode === 'DICT_NOT_READY') {
-          let dictStatus: DictionaryStatus | null = null;
-          try {
-            const stored = await browser.storage.local.get('dictionaryStatus');
-            dictStatus = (stored.dictionaryStatus as DictionaryStatus | undefined) ?? null;
-          } catch {
-            // Không đọc được tiến trình thì vẫn hiện thông báo chung.
-          }
+          const dictStatus = await readDictionaryStatus();
           if (seq !== lookupSeq || pinned) return;
           const fallbackRanges = scan.ranges(Math.min(2, scan.text.length));
           const anchor = unionRects(collectRects(fallbackRanges)) ?? pointRect(lastPointer.x, lastPointer.y);
@@ -310,6 +346,7 @@ export default defineContentScript({
             vertical: isVerticalRange(fallbackRanges[0]),
           };
           render();
+          watchDictionary(scan);
         }
         return;
       }
@@ -367,18 +404,12 @@ export default defineContentScript({
       if (view.kind !== 'hidden' || selectionBar) render();
     });
 
-    const onStorageChanged = (changes: Record<string, { newValue?: unknown }>) => {
-      if (view.kind === 'not-ready' && changes.dictionaryStatus) {
-        view = { ...view, status: changes.dictionaryStatus.newValue as DictionaryStatus };
-        render();
-      }
-    };
-    browser.storage.local.onChanged.addListener(onStorageChanged);
-
+    // Bốn listener dưới bỏ qua sự kiện do script của trang tự phát (isTrusted = false).
     ctx.addEventListener(
       document,
       'mousemove',
       (event: MouseEvent) => {
+        if (!event.isTrusted) return;
         lastPointer = { x: event.clientX, y: event.clientY };
         trigger.onMouseMove(event);
       },
@@ -389,6 +420,7 @@ export default defineContentScript({
       document,
       'keydown',
       (event: KeyboardEvent) => {
+        if (!event.isTrusted) return;
         if (event.key === 'Escape' && (view.kind !== 'hidden' || selectionBar)) {
           closePopup();
           closeSelectionBar();
@@ -403,6 +435,7 @@ export default defineContentScript({
       document,
       'mouseup',
       (event: MouseEvent) => {
+        if (!event.isTrusted) return;
         if (host && event.composedPath().includes(host)) return;
         // Chờ trình duyệt hoàn tất cập nhật Selection sau mouseup.
         setTimeout(syncSelection, 0);
@@ -414,6 +447,7 @@ export default defineContentScript({
       document,
       'keyup',
       (event: KeyboardEvent) => {
+        if (!event.isTrusted) return;
         if (event.key === 'Escape') return;
         if (host && event.composedPath().includes(host)) return;
         if (event.shiftKey || event.key.startsWith('Arrow')) syncSelection();
@@ -458,7 +492,6 @@ export default defineContentScript({
       trigger.stop();
       stopVoiceWatch();
       translateAbort?.abort();
-      browser.storage.local.onChanged.removeListener(onStorageChanged);
       reactRoot?.unmount();
       reactRoot = null;
       host?.remove();
