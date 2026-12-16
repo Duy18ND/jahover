@@ -1,7 +1,8 @@
 import { browser } from 'wxt/browser';
 import { createDictionaryLoader, type DictionarySource } from '../core/db/import.ts';
 import { createDb } from '../core/db/schema.ts';
-import { settingsForHost, type Settings } from '../core/settings.ts';
+import { createMessageRouter } from '../core/router.ts';
+import type { Settings } from '../core/settings.ts';
 
 async function readBundled<T>(file: string): Promise<T> {
   const response = await fetch(browser.runtime.getURL(`/data/${file}` as '/data/meta.json'));
@@ -16,25 +17,33 @@ const source: DictionarySource = {
 
 export default defineBackground(() => {
   const db = createDb();
+  let router: ReturnType<typeof createMessageRouter>;
+
   // Gọi API của extension sau mỗi lô cũng giữ Service Worker không bị tắt vì rảnh.
-  const ensureDictionary = createDictionaryLoader(db, source, (status) =>
-    browser.storage.local.set({ dictionaryStatus: status }),
-  );
+  const ensureDictionary = createDictionaryLoader(db, source, (status) => {
+    router?.setDictionaryReady(status.state === 'ready');
+    return browser.storage.local.set({ dictionaryStatus: status });
+  });
+
+  router = createMessageRouter({
+    runtimeId: browser.runtime.id,
+    db,
+    ensureDictionary,
+    getSettings: async () => {
+      const { settings } = await browser.storage.local.get('settings');
+      return settings as Partial<Settings> | undefined;
+    },
+  });
 
   // Có listener thì Chrome mới đánh thức SW khi mở trình duyệt hoặc cài/cập nhật.
   browser.runtime.onStartup.addListener(() => void ensureDictionary());
   browser.runtime.onInstalled.addListener(() => void ensureDictionary());
-  // Định tuyến các thông điệp còn lại: T016.
-  browser.runtime.onMessage.addListener((message: { type?: unknown; host?: unknown } | null, sender, sendResponse) => {
-    if (sender.id !== browser.runtime.id) return;
-    if (message?.type === 'DICT_ENSURE') void ensureDictionary();
-    if (message?.type === 'SETTINGS_GET' && typeof message.host === 'string') {
-      const { host } = message;
-      void browser.storage.local.get('settings').then(({ settings }) =>
-        sendResponse({ success: true, data: settingsForHost(settings as Partial<Settings> | undefined, host), message: '' }),
-      );
-      return true;
-    }
+
+  browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    const reply = router.handle(message, sender);
+    if (!reply) return;
+    void reply.then(sendResponse);
+    return true;
   });
 
   // Mỗi lần SW thức dậy: nạp tiếp nếu lần trước bị ngắt.
