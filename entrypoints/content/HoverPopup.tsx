@@ -3,6 +3,7 @@ import type { DictionaryStatus } from '../../core/db/import.ts';
 import type { LookupEntry } from '../../core/japanese/lookup.ts';
 import type { SaveWordPayload } from '../../core/messages.ts';
 import type { Sense, TermRecord } from '../../tools/data-pipeline/types.ts';
+import { KanjiDrawer, type KanjiViewState } from './KanjiDrawer.tsx';
 import { formatPos, isKanjiChar } from './posLabels.ts';
 import { computePopupPosition, type RectLike } from './position.ts';
 
@@ -30,6 +31,7 @@ export type PopupViewState =
 
 export interface HoverPopupProps {
   view: PopupViewState;
+  kanji: KanjiViewState | null;
   pinned: boolean;
   hasJaVoice: boolean;
   savedIds: ReadonlySet<number>;
@@ -37,7 +39,9 @@ export interface HoverPopupProps {
   onClose: () => void;
   onSpeak: (text: string) => void;
   onSaveWord: (termId: number, payload: SaveWordPayload) => void;
-  onSelectKanji?: (literal: string) => void;
+  onSelectKanji: (literal: string) => void;
+  onBackFromKanji: () => void;
+  onLookupCompound: (word: string) => void;
 }
 
 function primaryMeaning(term: TermRecord): string {
@@ -65,6 +69,7 @@ function uniquePosLabels(term: TermRecord): string[] {
 
 export function HoverPopup({
   view,
+  kanji,
   pinned,
   hasJaVoice,
   savedIds,
@@ -73,6 +78,8 @@ export function HoverPopup({
   onSpeak,
   onSaveWord,
   onSelectKanji,
+  onBackFromKanji,
+  onLookupCompound,
 }: HoverPopupProps) {
   const popupRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
@@ -103,7 +110,7 @@ export function HoverPopup({
       { vertical: view.vertical },
     );
     setCoords({ left: next.left, top: next.top });
-  }, [view, expandedEn, pinned]);
+  }, [view, kanji, expandedEn, pinned]);
 
   if (view.kind === 'hidden') return null;
 
@@ -157,7 +164,11 @@ export function HoverPopup({
         <div className="jh-header">
           <div className="jh-header-meta">
             <span className="tabular">
-              {view.kind === 'results' ? `${view.entries.length} kết quả khớp` : 'Đang nạp từ điển'}
+              {kanji
+                ? `Chi tiết Kanji · ${kanji.literal}`
+                : view.kind === 'results'
+                  ? `${view.entries.length} kết quả khớp`
+                  : 'Đang nạp từ điển'}
             </span>
             <span className="jh-badge jh-badge-info" hidden={!pinned}>
               Đã ghim
@@ -194,7 +205,9 @@ export function HoverPopup({
         </div>
 
         <div className="jh-body">
-          {view.kind === 'not-ready' ? (
+          {kanji ? (
+            <KanjiDrawer state={kanji} onBack={onBackFromKanji} onLookupCompound={onLookupCompound} />
+          ) : view.kind === 'not-ready' ? (
             <DictNotReadyBanner status={view.status} />
           ) : (
             view.entries.map((entry) => {

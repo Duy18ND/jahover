@@ -7,6 +7,7 @@ import type { LookupResult } from '../../core/japanese/lookup.ts';
 import type { MessageResponse, SaveWordPayload, SaveWordResult } from '../../core/messages.ts';
 import { DEFAULT_SETTINGS, settingsForHost, type PageSettings } from '../../core/settings.ts';
 import { HoverPopup, type PopupViewState } from './HoverPopup.tsx';
+import type { KanjiRecordWithMeta, KanjiViewState } from './KanjiDrawer.tsx';
 import popupCss from './popup.css?inline';
 import { unionRects, type RectLike } from './position.ts';
 import type { ScanResult } from './scan.ts';
@@ -43,11 +44,13 @@ export default defineContentScript({
   main(ctx) {
     let settings = settingsForHost(DEFAULT_SETTINGS, location.hostname);
     let view: PopupViewState = { kind: 'hidden' };
+    let kanjiView: KanjiViewState | null = null;
     let pinned = false;
     let hasJaVoice = false;
     let savedIds = new Set<number>();
     let lastPointer = { x: 0, y: 0 };
     let lookupSeq = 0;
+    let kanjiSeq = 0;
 
     // Shadow DOM cô lập 2 chiều tuyệt đối: tạo lười khi lần đầu cần hiển thị popup.
     let host: HTMLDivElement | null = null;
@@ -71,10 +74,62 @@ export default defineContentScript({
 
     const closePopup = () => {
       lookupSeq++;
+      kanjiSeq++;
       pinned = false;
+      kanjiView = null;
       if (view.kind === 'hidden') return;
       view = { kind: 'hidden' };
       render();
+    };
+
+    const handleSelectKanji = async (literal: string) => {
+      pinned = true;
+      const seq = ++kanjiSeq;
+      kanjiView = { kind: 'loading', literal };
+      render();
+
+      try {
+        const reply = (await browser.runtime.sendMessage({
+          type: 'KANJI_GET',
+          literal,
+        })) as MessageResponse<KanjiRecordWithMeta | null> | undefined;
+        if (seq !== kanjiSeq || view.kind === 'hidden') return;
+        if (!reply) {
+          kanjiView = { kind: 'error', literal, message: 'Không nhận được phản hồi từ từ điển.' };
+        } else if (!reply.success) {
+          kanjiView = { kind: 'error', literal, message: reply.message || 'Từ điển chưa sẵn sàng.' };
+        } else {
+          kanjiView = { kind: 'ready', literal, record: reply.data };
+        }
+        render();
+      } catch {
+        if (seq !== kanjiSeq || view.kind === 'hidden') return;
+        kanjiView = { kind: 'error', literal, message: 'Không thể kết nối nền mở rộng.' };
+        render();
+      }
+    };
+
+    const handleLookupCompound = async (word: string) => {
+      if (view.kind !== 'results') return;
+      const seq = ++lookupSeq;
+      try {
+        const reply = (await browser.runtime.sendMessage({
+          type: 'LOOKUP',
+          text: word,
+        })) as MessageResponse<LookupResult> | undefined;
+        if (seq !== lookupSeq || !reply?.success || !reply.data.entries.length || view.kind !== 'results') return;
+        kanjiSeq++;
+        kanjiView = null;
+        savedIds = new Set();
+        view = {
+          ...view,
+          matchedText: word,
+          entries: reply.data.entries,
+        };
+        render();
+      } catch {
+        // Giữ nguyên ngăn Kanji nếu không tra được từ ghép.
+      }
     };
 
     const handleSaveWord = async (termId: number, payload: SaveWordPayload) => {
@@ -98,6 +153,7 @@ export default defineContentScript({
       reactRoot?.render(
         createElement(HoverPopup, {
           view,
+          kanji: kanjiView,
           pinned,
           hasJaVoice,
           savedIds,
@@ -108,11 +164,13 @@ export default defineContentScript({
           onClose: closePopup,
           onSpeak: (text) => void speakJapanese(text),
           onSaveWord: (termId, payload) => void handleSaveWord(termId, payload),
-          onSelectKanji: () => {
-            // Mở ngăn chi tiết Kanji ở T017; giữ ghim để không mất popup khi bấm.
-            pinned = true;
+          onSelectKanji: (literal) => void handleSelectKanji(literal),
+          onBackFromKanji: () => {
+            kanjiSeq++;
+            kanjiView = null;
             render();
           },
+          onLookupCompound: (word) => void handleLookupCompound(word),
         }),
       );
     };

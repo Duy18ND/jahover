@@ -121,6 +121,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-surface-3) transparent;
 }
 
 /* Buttons */
@@ -346,6 +348,227 @@
   height: 100%;
   background: var(--accent-primary);
   border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Ngăn chi tiết Kanji (T017 — FR-10, FR-11, DESIGN.md 8.2)
+   ========================================================================== */
+.jh-badge-seal {
+  background: var(--seal-subtle);
+  color: var(--seal-fg);
+  border-color: var(--seal-border);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jh-kanji-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: jhKanjiSlide 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes jhKanjiSlide {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.jh-back-btn {
+  padding-left: 4px;
+  color: var(--accent-primary);
+}
+
+.jh-kanji-hero {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.jh-kanji-box {
+  width: 72px;
+  height: 72px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-popover);
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ja-serif);
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.jh-kanji-box::before,
+.jh-kanji-box::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.jh-kanji-box::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--border-subtle);
+}
+
+.jh-kanji-box::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.jh-kanji-box span {
+  position: relative;
+  z-index: 1;
+}
+
+.jh-kanji-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jh-kanji-seals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.jh-kanji-meta-line {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.jh-muted {
+  color: var(--text-muted);
+}
+
+.jh-kanji-empty {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding-top: 4px;
+}
+
+.jh-kanji-section {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.jh-kanji-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.jh-reading-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.jh-meaning-row {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.jh-meaning-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jh-reading-key {
+  width: 36px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.jh-kanji-en-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.jh-compound-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jh-compound-item {
+  border: 1px solid transparent;
+  background: var(--bg-surface-2);
+  border-radius: 6px;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jh-compound-item:hover {
+  background: var(--bg-surface-3);
+  border-color: var(--border-popover);
+}
+
+.jh-compound-item:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.jh-compound-word {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jh-compound-reading {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes jhPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.jh-skeleton {
+  background: var(--bg-surface-3);
+  border-radius: 4px;
+  animation: jhPulse 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
