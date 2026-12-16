@@ -7,6 +7,8 @@ export default defineConfig({
     name: 'JAHOVER · Từ điển & Ngữ pháp Nhật–Việt',
     description: 'Tra từ, Kanji và giải thích ngữ pháp tiếng Nhật ngay trên trang web.',
     permissions: ['storage', 'unlimitedStorage'],
+    // caretPositionFromPoint có từ Chrome 128.
+    minimum_chrome_version: '128',
   },
   vite: () => ({
     plugins: [tailwindcss()],

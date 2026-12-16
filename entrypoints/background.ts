@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { createDictionaryLoader, type DictionarySource } from '../core/db/import.ts';
 import { createDb } from '../core/db/schema.ts';
+import { settingsForHost, type Settings } from '../core/settings.ts';
 
 async function readBundled<T>(file: string): Promise<T> {
   const response = await fetch(browser.runtime.getURL(`/data/${file}` as '/data/meta.json'));
@@ -24,9 +25,15 @@ export default defineBackground(() => {
   browser.runtime.onStartup.addListener(() => void ensureDictionary());
   browser.runtime.onInstalled.addListener(() => void ensureDictionary());
   // Định tuyến các thông điệp còn lại: T016.
-  browser.runtime.onMessage.addListener((message, sender) => {
-    if (sender.id === browser.runtime.id && (message as { type?: unknown })?.type === 'DICT_ENSURE') {
-      void ensureDictionary();
+  browser.runtime.onMessage.addListener((message: { type?: unknown; host?: unknown } | null, sender, sendResponse) => {
+    if (sender.id !== browser.runtime.id) return;
+    if (message?.type === 'DICT_ENSURE') void ensureDictionary();
+    if (message?.type === 'SETTINGS_GET' && typeof message.host === 'string') {
+      const { host } = message;
+      void browser.storage.local.get('settings').then(({ settings }) =>
+        sendResponse({ success: true, data: settingsForHost(settings as Partial<Settings> | undefined, host), message: '' }),
+      );
+      return true;
     }
   });
 
