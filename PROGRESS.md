@@ -15,6 +15,7 @@
 - Excel: T029, T030 đã Done; T007, T021, T022, T023, T025, T028 chưa cập nhật. Đã commit hết (không có remote, chưa push).
 
 ## Việc tiếp
+- **T010 đang chạy:** `npm run translate -- --all --batch 100` (chạy lại mỗi ngày sau 15:00 tới khi xong, ~13 ngày), rồi `npm run data` để ghép vào từ điển (`translate/merge.ts`). Chưa commit. T008 **chưa chấm**; rà soát của Claude ở `docs/Ra_soat_T008_Claude.md`.
 1. Thử tay: Ollama thật với lệnh `OLLAMA_ORIGINS` mới ở tab Nguồn AI.
 2. Thủ công khác: T008 chấm dịch; T021 xem `data/grammar-eval/*.md`; T018 thử hover 10 trang thật; thử end-to-end Options + Side Panel trên Chrome.
 3. Còn lại: T006, T009–T011, T031–T032.
