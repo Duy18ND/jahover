@@ -1,0 +1,357 @@
+/* ==========================================================================
+   JAHOVER Shadow DOM Popup Stylesheet (T015 — Sumi & Washi Lexicon)
+   - Cô lập 2 chiều tuyệt đối: :host { all: initial !important }
+   - Dùng hoàn toàn đơn vị px để miễn nhiễm với html { font-size: 62.5% } của trang ngoài
+   - Dùng 100% biến ngữ nghĩa từ assets/theme.css (Sáng/Tối đạt WCAG 2.1 AA)
+   ========================================================================== */
+
+:host {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+[lang="ja"] {
+  font-family: var(--font-ja);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lớp tô sáng vùng chữ khớp bên trong Shadow DOM (không rò CSS ra trang ngoài) */
+.jh-highlight-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.jh-highlight-rect {
+  position: fixed;
+  background: var(--accent-subtle);
+  outline: 1px solid var(--accent-border);
+  border-radius: 2px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Khung Popup Hover */
+.jh-popup {
+  position: fixed;
+  width: 352px;
+  max-width: calc(100vw - 16px);
+  max-height: min(420px, calc(100vh - 16px));
+  background: var(--bg-surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-popover);
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  text-align: left;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.jh-popup.is-entering {
+  animation: jhReveal 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes jhReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jh-header {
+  height: 34px;
+  padding: 0 8px 0 12px;
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jh-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.jh-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.jh-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Buttons */
+.jh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0 6px;
+  height: 24px;
+  transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 80ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jh-btn:hover {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.jh-btn:active {
+  transform: scale(0.98);
+}
+
+.jh-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.jh-btn-icon {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+
+.jh-btn.is-active {
+  background: var(--accent-subtle);
+  color: var(--accent-subtle-fg);
+}
+
+.jh-btn.is-saved {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+/* Badges */
+.jh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.jh-badge-neutral {
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.jh-badge-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+  border-color: var(--status-warning-border);
+}
+
+.jh-badge-info {
+  background: var(--status-info-bg);
+  color: var(--status-info-fg);
+  border-color: var(--status-info-border);
+}
+
+/* Entry item */
+.jh-entry + .jh-entry {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.jh-entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jh-word-group {
+  min-width: 0;
+}
+
+.jh-headword {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  overflow-wrap: anywhere;
+}
+
+.jh-kanji-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-bottom: 1px dotted var(--seal-fg);
+  border-radius: 2px;
+  line-height: 1.15;
+}
+
+.jh-kanji-link:hover {
+  background: var(--seal-subtle);
+  color: var(--seal-fg);
+}
+
+.jh-kanji-link:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.jh-reading {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.jh-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.jh-chain {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: var(--bg-surface-2);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.jh-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.jh-senses {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.jh-senses li + li {
+  margin-top: 4px;
+}
+
+.jh-en-box {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: var(--bg-surface-2);
+  border-left: 2px solid var(--status-info-fg);
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Status banner (DICT_NOT_READY / error) */
+.jh-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--status-warning-border);
+  border-left: 3px solid var(--status-warning-fg);
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+  font-size: 12px;
+}
+
+.jh-banner-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.jh-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-surface-3);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.jh-progress-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

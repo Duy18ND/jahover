@@ -1,36 +1,287 @@
+import { createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
 import { browser } from 'wxt/browser';
+import tokensCss from '../../assets/tokens.css?inline';
+import type { DictionaryStatus } from '../../core/db/import.ts';
+import type { LookupResult } from '../../core/japanese/lookup.ts';
+import type { MessageResponse, SaveWordPayload, SaveWordResult } from '../../core/messages.ts';
 import { DEFAULT_SETTINGS, settingsForHost, type PageSettings } from '../../core/settings.ts';
+import { HoverPopup, type PopupViewState } from './HoverPopup.tsx';
+import popupCss from './popup.css?inline';
+import { unionRects, type RectLike } from './position.ts';
+import type { ScanResult } from './scan.ts';
+import { speakJapanese, subscribeJapaneseVoice } from './speech.ts';
 import { createHoverTrigger } from './trigger.ts';
+
+function isVerticalRange(range: Range | undefined): boolean {
+  const el =
+    range?.startContainer instanceof Element
+      ? range.startContainer
+      : range?.startContainer.parentElement;
+  if (!el) return false;
+  return getComputedStyle(el).writingMode.startsWith('vertical');
+}
+
+function pointRect(x: number, y: number): RectLike {
+  return { left: x, top: y, right: x + 1, bottom: y + 18, width: 1, height: 18 };
+}
+
+function collectRects(ranges: Range[]): RectLike[] {
+  const rects: RectLike[] = [];
+  for (const range of ranges) {
+    for (const r of range.getClientRects()) {
+      if (r.width > 0 || r.height > 0) {
+        rects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height });
+      }
+    }
+  }
+  return rects;
+}
 
 export default defineContentScript({
   matches: ['<all_urls>'],
   main(ctx) {
     let settings = settingsForHost(DEFAULT_SETTINGS, location.hostname);
+    let view: PopupViewState = { kind: 'hidden' };
+    let pinned = false;
+    let hasJaVoice = false;
+    let savedIds = new Set<number>();
+    let lastPointer = { x: 0, y: 0 };
+    let lookupSeq = 0;
+
+    // Shadow DOM cô lập 2 chiều tuyệt đối: tạo lười khi lần đầu cần hiển thị popup.
+    let host: HTMLDivElement | null = null;
+    let reactRoot: Root | null = null;
+
+    const ensureShadowUi = () => {
+      if (reactRoot) return;
+      host = document.createElement('div');
+      host.setAttribute('data-jahover-root', '');
+      const shadow = host.attachShadow({ mode: 'open' });
+
+      const style = document.createElement('style');
+      style.textContent = `${tokensCss}\n${popupCss}`;
+      shadow.appendChild(style);
+
+      const mount = document.createElement('div');
+      shadow.appendChild(mount);
+      document.documentElement.appendChild(host);
+      reactRoot = createRoot(mount);
+    };
+
+    const closePopup = () => {
+      lookupSeq++;
+      pinned = false;
+      if (view.kind === 'hidden') return;
+      view = { kind: 'hidden' };
+      render();
+    };
+
+    const handleSaveWord = async (termId: number, payload: SaveWordPayload) => {
+      try {
+        const res = (await browser.runtime.sendMessage({
+          type: 'WORD_SAVE',
+          ...payload,
+        })) as MessageResponse<SaveWordResult> | undefined;
+        if (res?.success) {
+          savedIds = new Set(savedIds).add(termId);
+          render();
+        }
+      } catch {
+        // Bỏ qua khi extension vừa tải lại.
+      }
+    };
+
+    const render = () => {
+      if (view.kind === 'hidden' && !reactRoot) return;
+      ensureShadowUi();
+      reactRoot?.render(
+        createElement(HoverPopup, {
+          view,
+          pinned,
+          hasJaVoice,
+          savedIds,
+          onTogglePin: () => {
+            pinned = !pinned;
+            render();
+          },
+          onClose: closePopup,
+          onSpeak: (text) => void speakJapanese(text),
+          onSaveWord: (termId, payload) => void handleSaveWord(termId, payload),
+          onSelectKanji: () => {
+            // Mở ngăn chi tiết Kanji ở T017; giữ ghim để không mất popup khi bấm.
+            pinned = true;
+            render();
+          },
+        }),
+      );
+    };
+
+    const handleScan = async (scan: ScanResult | null) => {
+      if (pinned) return;
+      if (!scan) {
+        if (view.kind !== 'hidden') {
+          view = { kind: 'hidden' };
+          render();
+        }
+        return;
+      }
+
+      const seq = ++lookupSeq;
+      let reply: MessageResponse<LookupResult> | undefined;
+      try {
+        reply = (await browser.runtime.sendMessage({
+          type: 'LOOKUP',
+          text: scan.text,
+        })) as MessageResponse<LookupResult> | undefined;
+      } catch {
+        return;
+      }
+      if (seq !== lookupSeq || pinned) return;
+
+      if (!reply) return;
+      if (!reply.success) {
+        if (reply.errorCode === 'DICT_NOT_READY') {
+          let dictStatus: DictionaryStatus | null = null;
+          try {
+            const stored = await browser.storage.local.get('dictionaryStatus');
+            dictStatus = (stored.dictionaryStatus as DictionaryStatus | undefined) ?? null;
+          } catch {
+            // Không đọc được tiến trình thì vẫn hiện thông báo chung.
+          }
+          if (seq !== lookupSeq || pinned) return;
+          const fallbackRanges = scan.ranges(Math.min(2, scan.text.length));
+          const anchor = unionRects(collectRects(fallbackRanges)) ?? pointRect(lastPointer.x, lastPointer.y);
+          view = {
+            kind: 'not-ready',
+            status: dictStatus,
+            anchor,
+            vertical: isVerticalRange(fallbackRanges[0]),
+          };
+          render();
+        }
+        return;
+      }
+
+      const { entries, matchedLength } = reply.data;
+      if (!entries.length || matchedLength <= 0) {
+        if (view.kind !== 'hidden') {
+          view = { kind: 'hidden' };
+          render();
+        }
+        return;
+      }
+
+      const ranges = scan.ranges(matchedLength);
+      const highlights = collectRects(ranges);
+      const anchor = unionRects(highlights) ?? pointRect(lastPointer.x, lastPointer.y);
+      savedIds = new Set();
+      view = {
+        kind: 'results',
+        matchedText: scan.text.slice(0, matchedLength),
+        sentence: scan.text,
+        entries,
+        anchor,
+        highlights,
+        vertical: isVerticalRange(ranges[0]),
+      };
+      render();
+    };
+
     const refreshSettings = async () => {
       try {
-        const reply = await browser.runtime.sendMessage({ type: 'SETTINGS_GET', host: location.hostname });
-        if (reply?.success) settings = reply.data as PageSettings;
+        const reply = (await browser.runtime.sendMessage({
+          type: 'SETTINGS_GET',
+          host: location.hostname,
+        })) as MessageResponse<PageSettings> | undefined;
+        if (reply?.success) settings = reply.data;
       } catch {
         // Extension vừa được cập nhật: giữ cài đặt đang có.
       }
-      if (!settings.enabled) trigger.stop();
+      if (!settings.enabled) {
+        trigger.stop();
+        closePopup();
+      }
     };
 
     const trigger = createHoverTrigger(
       () => settings,
-      () => {
-        // Tra từ điển (T016) và hiện popup (T015).
-      },
+      (result) => void handleScan(result),
     );
 
-    ctx.addEventListener(document, 'mousemove', trigger.onMouseMove, { passive: true, capture: true });
-    ctx.addEventListener(document, 'keydown', trigger.onKeyDown, { passive: true, capture: true });
+    const stopVoiceWatch = subscribeJapaneseVoice((available) => {
+      if (hasJaVoice === available) return;
+      hasJaVoice = available;
+      if (view.kind !== 'hidden') render();
+    });
+
+    const onStorageChanged = (changes: Record<string, { newValue?: unknown }>) => {
+      if (view.kind === 'not-ready' && changes.dictionaryStatus) {
+        view = { ...view, status: changes.dictionaryStatus.newValue as DictionaryStatus };
+        render();
+      }
+    };
+    browser.storage.local.onChanged.addListener(onStorageChanged);
+
+    ctx.addEventListener(
+      document,
+      'mousemove',
+      (event: MouseEvent) => {
+        lastPointer = { x: event.clientX, y: event.clientY };
+        trigger.onMouseMove(event);
+      },
+      { passive: true, capture: true },
+    );
+
+    ctx.addEventListener(
+      document,
+      'keydown',
+      (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && view.kind !== 'hidden') {
+          closePopup();
+          return;
+        }
+        trigger.onKeyDown(event);
+      },
+      { passive: true, capture: true },
+    );
+
+    // Bấm ra ngoài Shadow DOM host thì đóng popup (FR-08).
+    ctx.addEventListener(
+      document,
+      'pointerdown',
+      (event: PointerEvent) => {
+        if (view.kind === 'hidden') return;
+        if (host && event.composedPath().includes(host)) return;
+        closePopup();
+      },
+      { passive: true, capture: true },
+    );
+
     ctx.addEventListener(document.documentElement, 'mouseleave', trigger.onMouseLeave);
-    // Đổi cài đặt ở tab khác rồi quay lại thì có hiệu lực ngay.
+    ctx.addEventListener(
+      window,
+      'scroll',
+      () => {
+        if (!pinned && view.kind !== 'hidden') closePopup();
+      },
+      { passive: true, capture: true },
+    );
+
     ctx.addEventListener(document, 'visibilitychange', () => {
       if (!document.hidden) void refreshSettings();
     });
-    ctx.onInvalidated(() => trigger.stop());
+
+    ctx.onInvalidated(() => {
+      trigger.stop();
+      stopVoiceWatch();
+      browser.storage.local.onChanged.removeListener(onStorageChanged);
+      reactRoot?.unmount();
+      reactRoot = null;
+      host?.remove();
+      host = null;
+    });
+
     void refreshSettings();
   },
 });
