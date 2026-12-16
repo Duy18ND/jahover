@@ -4,6 +4,14 @@
  * để UI hỏi người dùng — tuyệt đối không tự gửi câu ra dịch vụ bên ngoài.
  */
 
+interface DownloadProgressEvent {
+  loaded?: number;
+}
+
+interface TranslatorMonitor {
+  addEventListener(type: 'downloadprogress', listener: (event: DownloadProgressEvent) => void): void;
+}
+
 interface ChromeTranslatorInstance {
   translate(input: string, options?: { signal?: AbortSignal }): Promise<string>;
   destroy?: () => void;
@@ -15,6 +23,7 @@ interface ChromeTranslatorStatic {
     sourceLanguage: string;
     targetLanguage: string;
     signal?: AbortSignal;
+    monitor?: (monitor: TranslatorMonitor) => void;
   }): Promise<ChromeTranslatorInstance>;
 }
 
@@ -30,7 +39,19 @@ function getTranslatorApi(): ChromeTranslatorStatic | null {
   return api;
 }
 
-export async function translateLocally(text: string, signal?: AbortSignal): Promise<QuickTranslateResult> {
+export async function translateLocally(
+  text: string,
+  signal?: AbortSignal,
+  onProgress?: (percent: number) => void,
+): Promise<QuickTranslateResult> {
+  if (typeof globalThis.isSecureContext === 'boolean' && !globalThis.isSecureContext) {
+    return {
+      ok: false,
+      reason: 'unavailable',
+      message: 'Chrome Translator API chỉ hoạt động trên trang HTTPS (hoặc localhost); trang hiện tại đang dùng HTTP.',
+    };
+  }
+
   const api = getTranslatorApi();
   if (!api) {
     return {
@@ -51,7 +72,20 @@ export async function translateLocally(text: string, signal?: AbortSignal): Prom
       };
     }
 
-    translator = await api.create({ sourceLanguage: 'ja', targetLanguage: 'vi', signal });
+    translator = await api.create({
+      sourceLanguage: 'ja',
+      targetLanguage: 'vi',
+      signal,
+      monitor(monitor) {
+        if (!onProgress) return;
+        monitor.addEventListener('downloadprogress', (event) => {
+          if (typeof event.loaded === 'number' && Number.isFinite(event.loaded)) {
+            const pct = Math.max(0, Math.min(100, Math.round(event.loaded * 100)));
+            onProgress(pct);
+          }
+        });
+      },
+    });
     const translated = (await translator.translate(text, { signal })).trim();
     if (!translated) {
       return { ok: false, reason: 'error', message: 'Không nhận được bản dịch từ Chrome Translator.' };

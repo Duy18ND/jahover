@@ -179,7 +179,11 @@ export default defineContentScript({
       selectionBar = { ...selectionBar, translate: { kind: 'loading' } };
       render();
 
-      const res = await translateLocally(text, controller.signal);
+      const res = await translateLocally(text, controller.signal, (downloadPercent) => {
+        if (controller.signal.aborted || !selectionBar) return;
+        selectionBar = { ...selectionBar, translate: { kind: 'loading', downloadPercent } };
+        render();
+      });
       if (controller.signal.aborted || !selectionBar) return;
 
       if (res.ok) {

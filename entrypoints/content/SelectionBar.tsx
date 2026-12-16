@@ -4,7 +4,7 @@ import type { SelectionEvaluation } from './selection.ts';
 
 export type QuickTranslateUiState =
   | { kind: 'idle' }
-  | { kind: 'loading' }
+  | { kind: 'loading'; downloadPercent?: number }
   | { kind: 'ready'; text: string; source: string }
   | { kind: 'unavailable'; message: string }
   | { kind: 'notice'; message: string };
@@ -131,7 +131,11 @@ export function SelectionBar({
           {translate.kind === 'loading' && (
             <>
               <div className="jh-translate-head">
-                <span className="jh-badge jh-badge-neutral">Đang dịch cục bộ…</span>
+                <span className="jh-badge jh-badge-neutral tabular">
+                  {typeof translate.downloadPercent === 'number'
+                    ? `Đang tải model dịch (${translate.downloadPercent}%)…`
+                    : 'Đang dịch cục bộ…'}
+                </span>
                 <span className="tabular jh-muted" style={{ fontSize: 11 }}>
                   {evaluation.charCount}/{evaluation.limit} ký tự
                 </span>
@@ -146,6 +150,7 @@ export function SelectionBar({
               <div className="jh-translate-head">
                 <div className="jh-translate-meta">
                   <span className="jh-badge jh-badge-info">{translate.source}</span>
+                  <span className="jh-badge jh-badge-warning">dịch máy</span>
                   <span className="tabular jh-muted" style={{ fontSize: 11 }}>
                     {evaluation.charCount}/{evaluation.limit} ký tự
                   </span>

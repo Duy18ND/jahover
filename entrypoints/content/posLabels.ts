@@ -18,10 +18,13 @@ const POS_MAP: Record<string, string> = {
   'adj-na': 'Tính từ -na',
   'adj-no': 'Tính từ の',
   'adj-pn': 'Định từ',
+  'adj-f': 'Định ngữ danh từ',
+  'adj-t': 'Tính từ たる',
   adv: 'Phó từ',
   'adv-to': 'Phó từ と',
   prt: 'Trợ từ',
   conj: 'Liên từ',
+  cop: 'Hệ từ',
   int: 'Thán từ',
   exp: 'Cụm diễn đạt',
   pref: 'Tiền tố',
@@ -31,6 +34,8 @@ const POS_MAP: Record<string, string> = {
   aux: 'Trợ động từ',
   'aux-v': 'Trợ động từ',
   'aux-adj': 'Trợ tính từ',
+  vt: 'Tha động từ',
+  vi: 'Tự động từ',
 };
 
 export function formatPos(code: string): string {
