@@ -12,7 +12,8 @@
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "data": "node tools/data-pipeline/build.ts",
-    "translate": "node tools/data-pipeline/translate/cli.ts"
+    "translate": "node tools/data-pipeline/translate/cli.ts",
+    "eval:grammar": "node tools/grammar-eval/cli.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",
