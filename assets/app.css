@@ -6,4 +6,55 @@
 body {
   margin: 0;
   background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quy tắc Ruby / Furigana (DESIGN.md 4.3) */
+ruby {
+  ruby-align: center;
+}
+
+rt {
+  font-family: var(--font-ja);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  font-weight: 400;
+  user-select: none;
+}
+
+.jh-chunk-jp rt {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* Skeleton pulse nhẹ theo DESIGN.md 6.2 (opacity 0.45 ↔ 0.85, 1.4s) */
+@keyframes jh-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.jh-skeleton {
+  background: var(--bg-surface-3);
+  animation: jh-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Tôn trọng prefers-reduced-motion (DESIGN.md 6.3, NFR-09) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

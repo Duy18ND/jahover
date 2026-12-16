@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
-import { createDictionaryLoader, type DictionarySource } from '../core/db/import.ts';
+import { createDictionaryLoader, type DictionarySource, type DictionaryStatus } from '../core/db/import.ts';
 import { createDb } from '../core/db/schema.ts';
+import { createGrammarHandlers } from '../core/grammar/requests.ts';
 import { createMessageRouter } from '../core/router.ts';
 import type { Settings } from '../core/settings.ts';
 
@@ -16,6 +17,9 @@ const source: DictionarySource = {
 };
 
 export default defineBackground(() => {
+  // Khóa storage.local ở TRUSTED_CONTEXTS để content script không bao giờ đọc được khóa API (FR-23, NFR-06).
+  void browser.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' }).catch(() => {});
+
   const db = createDb();
   let router: ReturnType<typeof createMessageRouter>;
 
@@ -23,6 +27,11 @@ export default defineBackground(() => {
   const ensureDictionary = createDictionaryLoader(db, source, (status) => {
     router?.setDictionaryReady(status.state === 'ready');
     return browser.storage.local.set({ dictionaryStatus: status });
+  });
+
+  const grammar = createGrammarHandlers({
+    openPanel: (windowId) => browser.sidePanel.open({ windowId }),
+    store: browser.storage.session,
   });
 
   router = createMessageRouter({
@@ -33,6 +42,11 @@ export default defineBackground(() => {
       const { settings } = await browser.storage.local.get('settings');
       return settings as Partial<Settings> | undefined;
     },
+    getDictionaryStatus: async () => {
+      const { dictionaryStatus } = await browser.storage.local.get('dictionaryStatus');
+      return (dictionaryStatus as DictionaryStatus | undefined) ?? null;
+    },
+    ...grammar,
   });
 
   // Có listener thì Chrome mới đánh thức SW khi mở trình duyệt hoặc cài/cập nhật.
