@@ -1,7 +1,7 @@
 // Dịch nghĩa từ điển sang tiếng Việt. Chạy lại lệnh cũ để làm tiếp chỗ dở.
 //   npm run translate -- --pilot   mẫu 300 mục (T007) và xuất data/vi/pilot.json để chấm
-//   npm run translate -- --all     toàn bộ từ thông dụng và Kanji (T010)
-// Tùy chọn: --model <tên> --batch <số>. Key đặt ở dòng GEMINI_API_KEY trong file .env.
+//   npm run translate -- --all     toàn bộ từ thông dụng và Kanji (T010); xong thì `npm run data` để ghép vào từ điển
+// Tùy chọn: --model <tên> --batch <số> --limit <số mục tối đa lần này>. Key đặt ở dòng GEMINI_API_KEY trong file .env.
 import { existsSync } from 'node:fs';
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -10,6 +10,7 @@ import { parseArgs, parseEnv } from 'node:util';
 import type { DataMeta, KanjiRecord, TermRecord } from '../types.ts';
 import { createGemini, FatalError } from './gemini.ts';
 import { sample, selectItems, type Translation } from './items.ts';
+import { parseTranslations } from './merge.ts';
 import { sourceHash } from './prompt.ts';
 import { translateItems } from './run.ts';
 import { checkTranslation } from './validate.ts';
@@ -26,11 +27,13 @@ const { values } = parseArgs({
     all: { type: 'boolean' },
     model: { type: 'string', default: 'gemini-flash-latest' },
     batch: { type: 'string', default: '20' },
+    limit: { type: 'string' },
   },
 });
 const batchSize = Number(values.batch);
-if (values.pilot === values.all || !Number.isInteger(batchSize) || batchSize < 1) {
-  console.error('Dùng: npm run translate -- --pilot | --all [--model <tên>] [--batch <số>]');
+const limit = values.limit === undefined ? Infinity : Number(values.limit);
+if (values.pilot === values.all || !Number.isInteger(batchSize) || batchSize < 1 || !(limit >= 1)) {
+  console.error('Dùng: npm run translate -- --pilot | --all [--model <tên>] [--batch <số>] [--limit <số>]');
   process.exit(2);
 }
 if (!existsSync(join(DATA, 'meta.json'))) {
@@ -44,17 +47,11 @@ const load = async <T>(files: string[]) => (await Promise.all(files.map((f) => r
 const pool = selectItems(await load<TermRecord>(meta.files.terms), await load<KanjiRecord>(meta.files.kanji));
 const items = values.pilot
   ? [...sample(pool.terms, PILOT.terms, PILOT.seed), ...sample(pool.kanji, PILOT.kanji, PILOT.seed)]
-  : [...pool.terms, ...pool.kanji];
+  : // Kanji ít và được xem nhiều nên dịch trước; từ vựng đã xếp sẵn theo độ thông dụng.
+    [...pool.kanji, ...pool.terms];
 
 await mkdir(OUT, { recursive: true });
-const store = new Map<string, Translation>();
-if (existsSync(STORE)) {
-  for (const line of (await readFile(STORE, 'utf8')).split('\n')) {
-    if (!line) continue;
-    const row = JSON.parse(line) as Translation;
-    store.set(row.key, row);
-  }
-}
+const store: Map<string, Translation> = existsSync(STORE) ? parseTranslations(await readFile(STORE, 'utf8')) : new Map();
 const isDone = (item: (typeof items)[number]) => store.get(item.key)?.source === sourceHash(item);
 const todo = items.filter((item) => !isDone(item));
 console.log(`${items.length} mục, đã có ${items.length - todo.length}, cần dịch ${todo.length} (${values.model})`);
@@ -71,7 +68,7 @@ if (todo.length) {
   }
   try {
     ({ failed } = await translateItems({
-      items: todo,
+      items: todo.slice(0, limit),
       batchSize,
       translate: createGemini({ apiKey, model: values.model }),
       save: async (rows) => {

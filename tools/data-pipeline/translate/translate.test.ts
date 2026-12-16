@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createGemini, FatalError } from './gemini.ts';
 import { sample, selectItems, type Item, type Translation } from './items.ts';
+import { applyTranslations, parseTranslations } from './merge.ts';
+import { sourceHash } from './prompt.ts';
 import { translateItems } from './run.ts';
 import { checkTranslation } from './validate.ts';
 
@@ -23,6 +25,30 @@ describe('chọn mục', () => {
   it('mẫu lặp lại được, không phụ thuộc thứ tự đầu vào', () => {
     const items = Array.from({ length: 50 }, (_, i) => item(`t:${i}`));
     expect(sample([...items].reverse(), 10, 's')).toEqual(sample(items, 10, 's'));
+  });
+});
+
+describe('ghép bản dịch vào từ điển', () => {
+  const term = () => ({ id: 1, kanji: ['食べる'], kana: ['たべる'], priority: 9, senses: [{ pos: ['v1'], en: ['to eat'] }] });
+  const kanji = () => ({
+    literal: '食', hanViet: [], on: [], kun: [], meaningsEn: ['eat'], strokes: 9, radical: 1, components: [], compounds: [], grade: 2,
+  });
+
+  it('ghi vi vào sense và meaningsVi; bỏ bản dịch của dữ liệu nguồn đã đổi', () => {
+    const items = selectItems([term()], [kanji()]);
+    const jsonl = [
+      { key: 't:1', source: sourceHash(items.terms[0]!), model: 'm', vi: [['ăn']] },
+      { key: 'k:食', source: 'cũ', model: 'm', vi: [['ăn']] },
+    ]
+      .map((row) => JSON.stringify(row))
+      .join('\n');
+    const terms = [term()];
+    const chars = [kanji()];
+    expect(applyTranslations(terms, chars, parseTranslations(`${jsonl}\n`))).toBe(1);
+    expect(terms[0]!.senses[0]).toMatchObject({ vi: ['ăn'] });
+    expect(chars[0]).not.toHaveProperty('meaningsVi');
+    // Ghép xong không làm đổi hash nguồn, nên lần chạy dịch sau không dịch lại.
+    expect(sourceHash(selectItems(terms, chars).terms[0]!)).toBe(sourceHash(items.terms[0]!));
   });
 });
 

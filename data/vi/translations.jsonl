@@ -298,3 +298,103 @@
 {"key":"k:級","source":"be0c7dc04d5e07d5","model":"gemini-3.8-flash","vi":[["cấp bậc","thứ bậc","lớp học"]]}
 {"key":"k:噌","source":"35af6252242493a9","model":"gemini-3.8-flash","vi":[["ồn ào","huyên náo"]]}
 {"key":"k:勧","source":"75ac2b4f7a86c7a1","model":"gemini-3.8-flash","vi":[["khuyên bảo","khuyến khích","mời mọc"]]}
+{"key":"k:亜","source":"44ec03ed2e70e316","model":"gemini-3.8-flash","vi":[["châu Á","thứ nhì","tiếp theo","kém"]]}
+{"key":"k:娃","source":"def470651cabdb74","model":"gemini-3.8-flash","vi":[["xinh đẹp","mỹ lệ"]]}
+{"key":"k:阿","source":"be83e9b8745ab3f5","model":"gemini-3.8-flash","vi":[["nịnh hót","a dua","châu Phi","góc khuất"]]}
+{"key":"k:哀","source":"5e8e4e6b5667a2bb","model":"gemini-3.8-flash","vi":[["bi thương","đau buồn","xót thương","than khóc"]]}
+{"key":"k:愛","source":"9d2fd0eff0642098","model":"gemini-3.8-flash","vi":[["yêu thương","ái tình","quý trọng"]]}
+{"key":"k:挨","source":"cc92b68749fa1a95","model":"gemini-3.8-flash","vi":[["đến gần","chen lấn","mở ra"]]}
+{"key":"k:逢","source":"fb9ba2ca8d3c77b8","model":"gemini-3.8-flash","vi":[["gặp gỡ","hẹn hò","đón rước"]]}
+{"key":"k:葵","source":"486d957c6709be47","model":"gemini-3.8-flash","vi":[["cây quỳ","cây thục quỳ"]]}
+{"key":"k:茜","source":"7ffef7b9d8b6f004","model":"gemini-3.8-flash","vi":[["cây thiến thảo","màu đỏ thắm"]]}
+{"key":"k:悪","source":"5107d7f68e17c684","model":"gemini-3.8-flash","vi":[["xấu","ác","sai trái","ghét"]]}
+{"key":"k:握","source":"8e149329ccf7ba1d","model":"gemini-3.8-flash","vi":[["nắm","cầm","bắt tay"]]}
+{"key":"k:渥","source":"b6de0416eef4fe87","model":"gemini-3.8-flash","vi":[["dày dặn","thấm nhuần","ưu ái"]]}
+{"key":"k:旭","source":"6778405d4b1a42a5","model":"gemini-3.8-flash","vi":[["mặt trời mọc","nắng sớm"]]}
+{"key":"k:葦","source":"7c747695237a5f78","model":"gemini-3.8-flash","vi":[["cây sậy","cây lau"]]}
+{"key":"k:芦","source":"ba41e475226e0caf","model":"gemini-3.8-flash","vi":[["cây sậy","cây lau"]]}
+{"key":"k:梓","source":"c5464502547a88e1","model":"gemini-3.8-flash","vi":[["cây tử","bản in gỗ"]]}
+{"key":"k:圧","source":"a1e41de6510dd7b6","model":"gemini-3.8-flash","vi":[["áp lực","đè nén","áp chế","thống trị"]]}
+{"key":"k:斡","source":"9ffe233efe1802e0","model":"gemini-3.8-flash","vi":[["xoay chuyển","môi giới","quản trị"]]}
+{"key":"k:扱","source":"4e2275e70dfacdeb","model":"gemini-3.8-flash","vi":[["xử lý","đối xử","thao tác","tuốt (lúa)"]]}
+{"key":"k:宛","source":"991d450017712176","model":"gemini-3.8-flash","vi":[["gửi đến","dành cho","như thể"]]}
+{"key":"k:綾","source":"5a47d273406e0493","model":"gemini-3.8-flash","vi":[["vải lụa hoa","hoa văn","nghệ thuật từ ngữ"]]}
+{"key":"k:鮎","source":"7d9112e44156ad4f","model":"gemini-3.8-flash","vi":[["cá kẹo ngọt","cá ayu"]]}
+{"key":"k:或","source":"4df622c8486634e9","model":"gemini-3.8-flash","vi":[["hoặc","hoặc là","có người","nào đó"]]}
+{"key":"k:粟","source":"23e774f292e353f5","model":"gemini-3.8-flash","vi":[["cây kê","hạt kê"]]}
+{"key":"k:安","source":"9e431575258f7940","model":"gemini-3.8-flash","vi":[["yên bình","an toàn","rẻ","an tâm"]]}
+{"key":"k:庵","source":"0b1134173143399d","model":"gemini-3.8-flash","vi":[["am","nhà tranh","chòi cỏ"]]}
+{"key":"k:按","source":"21d93ff4afa651a9","model":"gemini-3.8-flash","vi":[["xét nghĩ","ấn","xoa bóp","kiểm tra"]]}
+{"key":"k:暗","source":"1807db56f9b4f777","model":"gemini-3.8-flash","vi":[["tối","mờ ám","ngầm","u ám"]]}
+{"key":"k:案","source":"e6c16ef2fe9d62e6","model":"gemini-3.8-flash","vi":[["đề án","kế hoạch","ý tưởng","dự đoán","cái bàn"]]}
+{"key":"k:闇","source":"08f097f20ae69230","model":"gemini-3.8-flash","vi":[["bóng tối","chốn u ám","ngầm"]]}
+{"key":"k:鞍","source":"3088ba29ce6e87f4","model":"gemini-3.8-flash","vi":[["yên ngựa"]]}
+{"key":"k:杏","source":"c438996b17cff286","model":"gemini-3.8-flash","vi":[["cây mơ","quả mơ rừng"]]}
+{"key":"k:以","source":"177b0ab5c652345f","model":"gemini-3.8-flash","vi":[["lấy làm","dùng","bởi vì","so với"]]}
+{"key":"k:伊","source":"ab89674e7c6222b7","model":"gemini-3.8-flash","vi":[["nước Ý","người ấy"]]}
+{"key":"k:位","source":"0ebcba5c0294f42d","model":"gemini-3.8-flash","vi":[["vị trí","địa vị","ngôi","khoảng"]]}
+{"key":"k:依","source":"a9e5ae10cb94f501","model":"gemini-3.8-flash","vi":[["dựa vào","phụ thuộc","theo"]]}
+{"key":"k:偉","source":"619ef4ccfbe65aba","model":"gemini-3.8-flash","vi":[["vĩ đại","to lớn","xuất chúng"]]}
+{"key":"k:囲","source":"14b095603b400efd","model":"gemini-3.8-flash","vi":[["bao quanh","vây quanh","vây bọc"]]}
+{"key":"k:夷","source":"8db8d76d169f0cd2","model":"gemini-3.8-flash","vi":[["man di","rợ","dẹp yên"]]}
+{"key":"k:委","source":"f7de4acb37cf45de","model":"gemini-3.8-flash","vi":[["ủy thác","giao phó","chi tiết"]]}
+{"key":"k:威","source":"07ef9316587566de","model":"gemini-3.8-flash","vi":[["uy quyền","oai vệ","đe dọa"]]}
+{"key":"k:尉","source":"c971c3b182e58cd9","model":"gemini-3.8-flash","vi":[["sĩ quan cấp úy","quan coi ngục"]]}
+{"key":"k:惟","source":"88619efed1b4216e","model":"gemini-3.8-flash","vi":[["ngẫm nghĩ","suy xét"]]}
+{"key":"k:意","source":"e6f5b9fda18409af","model":"gemini-3.8-flash","vi":[["ý nghĩ","ý muốn","tâm tư","ý tứ"]]}
+{"key":"k:慰","source":"e0798a1e01d4f05d","model":"gemini-3.8-flash","vi":[["an ủi","làm khuây khỏa","giải sầu"]]}
+{"key":"k:易","source":"bfbb791efb32de1f","model":"gemini-3.8-flash","vi":[["dễ","đơn giản","kinh Dịch","bói toán"]]}
+{"key":"k:椅","source":"e0582aa00d6297f7","model":"gemini-3.8-flash","vi":[["cái ghế"]]}
+{"key":"k:為","source":"768d9f8aa6e0aab0","model":"gemini-3.8-flash","vi":[["làm","hành động","vì","để"]]}
+{"key":"k:畏","source":"4586d245b0857298","model":"gemini-3.8-flash","vi":[["sợ hãi","kính sợ","e ngại"]]}
+{"key":"k:異","source":"a949709d4356eb1c","model":"gemini-3.8-flash","vi":[["khác lạ","kỳ dị","sai khác"]]}
+{"key":"k:移","source":"ab37cb29905ec525","model":"gemini-3.8-flash","vi":[["di chuyển","dời","chuyển biến","lây lan"]]}
+{"key":"k:維","source":"1d9703cb8fac62e6","model":"gemini-3.8-flash","vi":[["sợi dây","buộc","duy trì"]]}
+{"key":"k:緯","source":"778c8d366824993c","model":"gemini-3.8-flash","vi":[["vĩ độ","đường ngang","sợi ngang"]]}
+{"key":"k:胃","source":"919d9886e8644faf","model":"gemini-3.8-flash","vi":[["dạ dày","bao tử"]]}
+{"key":"k:萎","source":"9e0f76da99079151","model":"gemini-3.8-flash","vi":[["héo tàn","rụi","teo tóp"]]}
+{"key":"k:衣","source":"8df7a3d4b4c4ab0c","model":"gemini-3.8-flash","vi":[["áo quần","trang phục","lớp phủ"]]}
+{"key":"k:謂","source":"3b19536b85379add","model":"gemini-3.8-flash","vi":[["nói","lý do","nguồn gốc"]]}
+{"key":"k:違","source":"d1de6548c4afb4b8","model":"gemini-3.8-flash","vi":[["khác","sai khác","vi phạm"]]}
+{"key":"k:遺","source":"174daa4e508640dc","model":"gemini-3.8-flash","vi":[["để lại","di lưu","bỏ sót"]]}
+{"key":"k:医","source":"141fb11260e81112","model":"gemini-3.8-flash","vi":[["thầy thuốc","y học","chữa bệnh"]]}
+{"key":"k:井","source":"8b7c94900f69f9e6","model":"gemini-3.8-flash","vi":[["cái giếng","thành giếng"]]}
+{"key":"k:亥","source":"430ecb94eee35eec","model":"gemini-3.8-flash","vi":[["Hợi (con giáp)","giờ Hợi"]]}
+{"key":"k:域","source":"482767b4250b6af4","model":"gemini-3.8-flash","vi":[["khu vực","ranh giới","phạm vi"]]}
+{"key":"k:育","source":"4e28e3863781600f","model":"gemini-3.8-flash","vi":[["nuôi nấng","dạy dỗ","lớn lên","phát triển"]]}
+{"key":"k:郁","source":"26ef8be9d4c64966","model":"gemini-3.8-flash","vi":[["thơm tho","rực rỡ","văn minh"]]}
+{"key":"k:磯","source":"9f8c7f173c10c020","model":"gemini-3.8-flash","vi":[["bờ đá ven biển","ghềnh đá"]]}
+{"key":"k:一","source":"dba889e39fc72283","model":"gemini-3.8-flash","vi":[["một","đầu tiên","toàn bộ"]]}
+{"key":"k:壱","source":"b0a00c15f0a626a1","model":"gemini-3.8-flash","vi":[["một (chữ số dùng trong văn bản)"]]}
+{"key":"k:溢","source":"ed091563e29766e6","model":"gemini-3.8-flash","vi":[["tràn ngập","tràn ra"]]}
+{"key":"k:逸","source":"f0e798fa4caaa2c9","model":"gemini-3.8-flash","vi":[["chệch","lạc lối","nhàn tản","vượt trội"]]}
+{"key":"k:稲","source":"7b8f85afa94c6511","model":"gemini-3.8-flash","vi":[["cây lúa"]]}
+{"key":"k:茨","source":"e9201b02401895b3","model":"gemini-3.8-flash","vi":[["gai góc","cây bụi gai"]]}
+{"key":"k:芋","source":"bbcf563389050d85","model":"gemini-3.8-flash","vi":[["khoai","củ dong"]]}
+{"key":"k:鰯","source":"c5897d7aac372f90","model":"gemini-3.8-flash","vi":[["cá mòi"]]}
+{"key":"k:允","source":"88ed40b0a2be4256","model":"gemini-3.8-flash","vi":[["chấp thuận","cho phép","thực sự"]]}
+{"key":"k:印","source":"5f4f951498b2bc39","model":"gemini-3.8-flash","vi":[["con dấu","dấu vết","ký hiệu","Ấn Độ"]]}
+{"key":"k:咽","source":"0ec9bd3a1a19a4f8","model":"gemini-3.8-flash","vi":[["cổ họng","nghẹn ngào","nghẹt thở"]]}
+{"key":"k:員","source":"ace2f53769e0cba4","model":"gemini-3.8-flash","vi":[["thành viên","nhân viên","số lượng"]]}
+{"key":"k:因","source":"475b061d10e2a096","model":"gemini-3.8-flash","vi":[["nguyên nhân","dựa vào","bởi vì"]]}
+{"key":"k:姻","source":"f6f8f0fc8acfa59c","model":"gemini-3.8-flash","vi":[["hôn nhân","thông gia"]]}
+{"key":"k:引","source":"adf400b01027209d","model":"gemini-3.8-flash","vi":[["kéo","dẫn dắt","trích dẫn","rút lui"]]}
+{"key":"k:飲","source":"6cf5e93f8b60caeb","model":"gemini-3.8-flash","vi":[["uống","hút (thuốc)","nuốt"]]}
+{"key":"k:淫","source":"fbcae7871aa4fa20","model":"gemini-3.8-flash","vi":[["dâm dật","phóng túng","quá đà"]]}
+{"key":"k:胤","source":"c49605f4d0dbd56a","model":"gemini-3.8-flash","vi":[["dòng dõi","con cháu"]]}
+{"key":"k:蔭","source":"9615ab79dbdf3df4","model":"gemini-3.8-flash","vi":[["bóng râm","sự che chở","ơn huệ"]]}
+{"key":"k:院","source":"1d7fc27eb0b35d50","model":"gemini-3.8-flash","vi":[["viện","cơ quan","chùa viện"]]}
+{"key":"k:陰","source":"0831188e8ec6b0aa","model":"gemini-3.8-flash","vi":[["bóng râm","âm tính","kín đáo","bộ phận sinh dục"]]}
+{"key":"k:隠","source":"b795b4f39083f5a0","model":"gemini-3.8-flash","vi":[["giấu","ẩn nấp","che giấu"]]}
+{"key":"k:韻","source":"e03ad58041df4a1c","model":"gemini-3.8-flash","vi":[["vần điệu","âm hưởng","nhã nhặn"]]}
+{"key":"k:右","source":"c93d9c2a9bfc9e86","model":"gemini-3.8-flash","vi":[["bên phải","phía hữu"]]}
+{"key":"k:宇","source":"127e3e4a2047c36c","model":"gemini-3.8-flash","vi":[["mái nhà","bầu trời","vũ trụ"]]}
+{"key":"k:烏","source":"7a01ec65e4ef8b50","model":"gemini-3.8-flash","vi":[["con quạ","đen"]]}
+{"key":"k:羽","source":"7e621489fd49901b","model":"gemini-3.8-flash","vi":[["lông vũ","cánh","(từ đếm chim, thỏ)"]]}
+{"key":"k:迂","source":"7e84c125a97eedeb","model":"gemini-3.8-flash","vi":[["quanh co","vòng vèo","xa xôi"]]}
+{"key":"k:雨","source":"73fe6320a5e261a0","model":"gemini-3.8-flash","vi":[["mưa"]]}
+{"key":"k:卯","source":"2a6816e9070ffb83","model":"gemini-3.8-flash","vi":[["Mão (con giáp)","giờ Mão","hướng đông"]]}
+{"key":"k:鵜","source":"3e391ef1c848dca9","model":"gemini-3.8-flash","vi":[["chim cốc"]]}
+{"key":"k:窺","source":"68a03f408a20abfb","model":"gemini-3.8-flash","vi":[["nhìn trộm","ngó trộm","thăm dò"]]}
+{"key":"k:丑","source":"2771958eedd9f353","model":"gemini-3.8-flash","vi":[["Sửu (con giáp)","giờ Sửu"]]}
+{"key":"k:臼","source":"96d67d0192b797f3","model":"gemini-3.8-flash","vi":[["cái cối"]]}

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createGunzip, gunzipSync, gzipSync } from 'node:zlib';
 import { createJmdictParser } from './jmdict.ts';
 import { buildCompounds, parseKanjidic, parseKradfile } from './kanji.ts';
+import { applyTranslations, parseTranslations } from './translate/merge.ts';
 import type { DataMeta, TermRecord } from './types.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -75,6 +76,11 @@ requireAtLeast('Mục từ', terms.length, MINIMUM.terms);
 requireAtLeast('Kanji', kanji.length, MINIMUM.kanji);
 requireAtLeast('Kanji có thành phần', components.size, MINIMUM.decomposed);
 
+const translations = join(ROOT, 'data', 'vi', 'translations.jsonl');
+const translated = existsSync(translations)
+  ? applyTranslations(terms, kanji, parseTranslations(await readFile(translations, 'utf8')))
+  : 0;
+
 console.log('Đang ghi dữ liệu');
 const staging = `${OUT}.tmp`;
 await rm(staging, { recursive: true, force: true });
@@ -119,6 +125,7 @@ const meta: DataMeta = {
     joyo: joyo.length,
     joyoWithHanViet: joyo.filter((record) => record.hanViet.length).length,
     kanjiWithComponents: kanji.filter((record) => record.components.length).length,
+    translated,
   },
   files,
 };
@@ -126,7 +133,8 @@ await writeFile(join(staging, 'meta.json'), JSON.stringify(meta, null, 2));
 await writeFile(
   join(staging, 'LICENSE.txt'),
   `Dữ liệu trong thư mục này lấy từ JMdict, KANJIDIC2 và KRADFILE, thuộc Electronic Dictionary\n` +
-    `Research and Development Group (EDRDG), đã được lọc và chuyển sang JSON.\nGiấy phép: ${LICENSE}\n`,
+    `Research and Development Group (EDRDG), đã được lọc và chuyển sang JSON. Nghĩa tiếng Việt do máy dịch từ các dữ liệu này, phát hành cùng giấy phép.\n` +
+    `Giấy phép: ${LICENSE}\n`,
 );
 await rm(OUT, { recursive: true, force: true });
 await rename(staging, OUT);

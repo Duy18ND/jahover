@@ -4,6 +4,8 @@ export interface Sense {
   misc?: string[];
   field?: string[];
   info?: string[];
+  /** Nghĩa tiếng Việt do máy dịch (T010). */
+  vi?: string[];
   /** Nghĩa chỉ áp dụng cho các cách viết này. */
   onlyKanji?: string[];
   onlyKana?: string[];
@@ -37,6 +39,7 @@ export interface KanjiRecord {
   on: string[];
   kun: string[];
   meaningsEn: string[];
+  meaningsVi?: string[];
   strokes: number;
   /** Số bộ thủ Khang Hy (1–214). */
   radical: number;
