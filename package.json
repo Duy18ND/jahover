@@ -1,0 +1,35 @@
+{
+  "name": "jahover",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Từ điển và ngữ pháp Nhật–Việt trên mọi trang web",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare",
+    "data": "node tools/data-pipeline/build.ts",
+    "translate": "node tools/data-pipeline/translate/cli.ts"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "fake-indexeddb": "^6.2.9",
+    "saxes": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

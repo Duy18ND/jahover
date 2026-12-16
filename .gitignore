@@ -1,0 +1,13 @@
+node_modules/
+.output/
+.wxt/
+coverage/
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+web-ext.config.ts
+data/raw/
+public/data/
+public/data.tmp/
