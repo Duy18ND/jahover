@@ -571,6 +571,143 @@
   animation: jhPulse 1.4s ease-in-out infinite;
 }
 
+/* ==========================================================================
+   Thanh bôi đen & Popup dịch nhanh (T019 — FR-12, FR-13, DESIGN.md 8.3)
+   ========================================================================== */
+.jh-selection-wrap {
+  position: fixed;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  animation: jhBarReveal 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes jhBarReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jh-floating-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-popover);
+  border-radius: 10px;
+  box-shadow: var(--shadow-floating-bar);
+  width: fit-content;
+}
+
+.jh-bar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 2px;
+}
+
+.jh-btn-primary {
+  height: 28px;
+  padding: 0 10px;
+  background: var(--accent-primary);
+  color: var(--accent-fg);
+  border-radius: 6px;
+}
+
+.jh-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--accent-fg);
+}
+
+.jh-btn-secondary {
+  height: 28px;
+  padding: 0 10px;
+  background: var(--bg-surface-1);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+  border-radius: 6px;
+}
+
+.jh-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-2);
+}
+
+.jh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jh-too-long-banner {
+  max-width: 360px;
+  box-shadow: var(--shadow-floating-bar);
+}
+
+.jh-too-long-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jh-translate-card {
+  width: 348px;
+  max-width: calc(100vw - 16px);
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-popover);
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.jh-translate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jh-translate-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jh-translate-result {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.jh-translate-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+}
+
+.jh-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

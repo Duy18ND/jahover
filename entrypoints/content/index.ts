@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { browser } from 'wxt/browser';
 import tokensCss from '../../assets/tokens.css?inline';
@@ -10,7 +10,10 @@ import { HoverPopup, type PopupViewState } from './HoverPopup.tsx';
 import type { KanjiRecordWithMeta, KanjiViewState } from './KanjiDrawer.tsx';
 import popupCss from './popup.css?inline';
 import { unionRects, type RectLike } from './position.ts';
+import { translateLocally } from './quickTranslate.ts';
 import type { ScanResult } from './scan.ts';
+import { readPageSelection } from './selection.ts';
+import { SelectionBar, type SelectionBarState } from './SelectionBar.tsx';
 import { speakJapanese, subscribeJapaneseVoice } from './speech.ts';
 import { createHoverTrigger } from './trigger.ts';
 
@@ -45,12 +48,14 @@ export default defineContentScript({
     let settings = settingsForHost(DEFAULT_SETTINGS, location.hostname);
     let view: PopupViewState = { kind: 'hidden' };
     let kanjiView: KanjiViewState | null = null;
+    let selectionBar: SelectionBarState | null = null;
     let pinned = false;
     let hasJaVoice = false;
     let savedIds = new Set<number>();
     let lastPointer = { x: 0, y: 0 };
     let lookupSeq = 0;
     let kanjiSeq = 0;
+    let translateAbort: AbortController | null = null;
 
     // Shadow DOM cô lập 2 chiều tuyệt đối: tạo lười khi lần đầu cần hiển thị popup.
     let host: HTMLDivElement | null = null;
@@ -147,31 +152,119 @@ export default defineContentScript({
       }
     };
 
+    const closeSelectionBar = () => {
+      translateAbort?.abort();
+      translateAbort = null;
+      if (!selectionBar) return;
+      selectionBar = null;
+      render();
+    };
+
+    const handleQuickTranslate = async () => {
+      if (!selectionBar || selectionBar.evaluation.kind !== 'valid') return;
+      translateAbort?.abort();
+      const controller = new AbortController();
+      translateAbort = controller;
+      const text = selectionBar.evaluation.text;
+      selectionBar = { ...selectionBar, translate: { kind: 'loading' } };
+      render();
+
+      const res = await translateLocally(text, controller.signal);
+      if (controller.signal.aborted || !selectionBar) return;
+
+      if (res.ok) {
+        selectionBar = { ...selectionBar, translate: { kind: 'ready', text: res.text, source: res.source } };
+      } else if (res.reason === 'unavailable') {
+        selectionBar = { ...selectionBar, translate: { kind: 'unavailable', message: res.message } };
+      } else if (res.reason !== 'aborted') {
+        selectionBar = { ...selectionBar, translate: { kind: 'notice', message: res.message } };
+      }
+      render();
+    };
+
+    const handleAnalyzeGrammar = () => {
+      if (!selectionBar || selectionBar.evaluation.kind !== 'valid') return;
+      const sentence = selectionBar.evaluation.text;
+      // Gửi ngay trong thao tác bấm để background gọi sidePanel.open() đồng bộ (FR-14).
+      void browser.runtime
+        .sendMessage({ type: 'GRAMMAR_OPEN', sentence })
+        .then((reply) => {
+          const res = reply as MessageResponse<{ requestId: string }> | undefined;
+          if (!selectionBar) return;
+          if (res?.success) {
+            closeSelectionBar();
+          } else {
+            selectionBar = {
+              ...selectionBar,
+              translate: { kind: 'notice', message: res?.message || 'Không mở được Side Panel ngữ pháp.' },
+            };
+            render();
+          }
+        })
+        .catch(() => {
+          // Extension vừa tải lại.
+        });
+    };
+
+    const syncSelection = () => {
+      if (!settings.enabled) {
+        closeSelectionBar();
+        return;
+      }
+      const next = readPageSelection(host);
+      if (!next) {
+        closeSelectionBar();
+        return;
+      }
+      // Không chồng chéo với popup hover đang mở.
+      if (!pinned && view.kind !== 'hidden') closePopup();
+      translateAbort?.abort();
+      translateAbort = null;
+      selectionBar = {
+        evaluation: next.evaluation,
+        anchor: next.anchor,
+        translate: { kind: 'idle' },
+      };
+      render();
+    };
+
     const render = () => {
-      if (view.kind === 'hidden' && !reactRoot) return;
+      if (view.kind === 'hidden' && !selectionBar && !reactRoot) return;
       ensureShadowUi();
       reactRoot?.render(
-        createElement(HoverPopup, {
-          view,
-          kanji: kanjiView,
-          pinned,
-          hasJaVoice,
-          savedIds,
-          onTogglePin: () => {
-            pinned = !pinned;
-            render();
-          },
-          onClose: closePopup,
-          onSpeak: (text) => void speakJapanese(text),
-          onSaveWord: (termId, payload) => void handleSaveWord(termId, payload),
-          onSelectKanji: (literal) => void handleSelectKanji(literal),
-          onBackFromKanji: () => {
-            kanjiSeq++;
-            kanjiView = null;
-            render();
-          },
-          onLookupCompound: (word) => void handleLookupCompound(word),
-        }),
+        createElement(
+          Fragment,
+          null,
+          createElement(HoverPopup, {
+            view,
+            kanji: kanjiView,
+            pinned,
+            hasJaVoice,
+            savedIds,
+            onTogglePin: () => {
+              pinned = !pinned;
+              render();
+            },
+            onClose: closePopup,
+            onSpeak: (text) => void speakJapanese(text),
+            onSaveWord: (termId, payload) => void handleSaveWord(termId, payload),
+            onSelectKanji: (literal) => void handleSelectKanji(literal),
+            onBackFromKanji: () => {
+              kanjiSeq++;
+              kanjiView = null;
+              render();
+            },
+            onLookupCompound: (word) => void handleLookupCompound(word),
+          }),
+          createElement(SelectionBar, {
+            state: selectionBar,
+            hasJaVoice,
+            onQuickTranslate: () => void handleQuickTranslate(),
+            onAnalyzeGrammar: handleAnalyzeGrammar,
+            onSpeak: (text) => void speakJapanese(text),
+            onClose: closeSelectionBar,
+          }),
+        ),
       );
     };
 
@@ -259,6 +352,7 @@ export default defineContentScript({
       if (!settings.enabled) {
         trigger.stop();
         closePopup();
+        closeSelectionBar();
       }
     };
 
@@ -270,7 +364,7 @@ export default defineContentScript({
     const stopVoiceWatch = subscribeJapaneseVoice((available) => {
       if (hasJaVoice === available) return;
       hasJaVoice = available;
-      if (view.kind !== 'hidden') render();
+      if (view.kind !== 'hidden' || selectionBar) render();
     });
 
     const onStorageChanged = (changes: Record<string, { newValue?: unknown }>) => {
@@ -295,8 +389,9 @@ export default defineContentScript({
       document,
       'keydown',
       (event: KeyboardEvent) => {
-        if (event.key === 'Escape' && view.kind !== 'hidden') {
+        if (event.key === 'Escape' && (view.kind !== 'hidden' || selectionBar)) {
           closePopup();
+          closeSelectionBar();
           return;
         }
         trigger.onKeyDown(event);
@@ -304,14 +399,43 @@ export default defineContentScript({
       { passive: true, capture: true },
     );
 
-    // Bấm ra ngoài Shadow DOM host thì đóng popup (FR-08).
+    ctx.addEventListener(
+      document,
+      'mouseup',
+      (event: MouseEvent) => {
+        if (host && event.composedPath().includes(host)) return;
+        // Chờ trình duyệt hoàn tất cập nhật Selection sau mouseup.
+        setTimeout(syncSelection, 0);
+      },
+      { passive: true, capture: true },
+    );
+
+    ctx.addEventListener(
+      document,
+      'keyup',
+      (event: KeyboardEvent) => {
+        if (event.key === 'Escape') return;
+        if (host && event.composedPath().includes(host)) return;
+        if (event.shiftKey || event.key.startsWith('Arrow')) syncSelection();
+      },
+      { passive: true, capture: true },
+    );
+
+    ctx.addEventListener(document, 'selectionchange', () => {
+      if (!selectionBar) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) closeSelectionBar();
+    });
+
+    // Bấm ra ngoài Shadow DOM host thì đóng popup và thanh bôi đen (FR-08, FR-12).
     ctx.addEventListener(
       document,
       'pointerdown',
       (event: PointerEvent) => {
-        if (view.kind === 'hidden') return;
+        if (view.kind === 'hidden' && !selectionBar) return;
         if (host && event.composedPath().includes(host)) return;
         closePopup();
+        closeSelectionBar();
       },
       { passive: true, capture: true },
     );
@@ -333,6 +457,7 @@ export default defineContentScript({
     ctx.onInvalidated(() => {
       trigger.stop();
       stopVoiceWatch();
+      translateAbort?.abort();
       browser.storage.local.onChanged.removeListener(onStorageChanged);
       reactRoot?.unmount();
       reactRoot = null;
