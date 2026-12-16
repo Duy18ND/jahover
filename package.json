@@ -10,6 +10,7 @@
     "zip": "wxt zip",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "wxt build && playwright test",
     "postinstall": "wxt prepare",
     "data": "node tools/data-pipeline/build.ts",
     "translate": "node tools/data-pipeline/translate/cli.ts",
@@ -21,6 +22,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",

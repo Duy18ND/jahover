@@ -1,0 +1,150 @@
+import { readFile } from 'node:fs/promises';
+import { expect, hoverFirstChar, openPanelTab, queueSentence, readStore, selectText, setAIConfig, test } from './fixtures.ts';
+
+const SENTENCE = '東京へ行くつもりです。';
+
+test.describe('Hover và Kanji offline', () => {
+  test('tra được từ đã chia khi ngắt mạng, mở ngăn Kanji, Esc để đóng', async ({ web, context }) => {
+    await context.setOffline(true);
+    try {
+      await hoverFirstChar(web, '#verb');
+      const popup = web.locator('.jh-popup');
+      await expect(popup.locator('.jh-headword').first()).toHaveText('食べる');
+      await expect(popup.locator('.jh-reading').first()).toHaveText('たべる');
+      await expect(popup.locator('.jh-chain').first()).toContainText('食べられなかった');
+
+      await popup.getByTitle('Xem chi tiết Kanji 食').first().click();
+      await expect(popup).toContainText('Chi tiết Kanji · 食');
+      await expect(popup).toContainText(/thực/i);
+
+      await web.keyboard.press('Escape');
+      await expect(popup).toHaveCount(0);
+    } finally {
+      await context.setOffline(false);
+    }
+  });
+
+  test('không hiện gì với chữ Latinh, hoặc khi trang nằm trong danh sách tắt', async ({ web, ext }) => {
+    await hoverFirstChar(web, '#latin');
+    await web.waitForTimeout(300);
+    await expect(web.locator('.jh-popup')).toHaveCount(0);
+
+    await ext.evaluate(() => chrome.storage.local.set({ settings: { disabledHosts: ['fixture.test'] } }));
+    await web.reload();
+    await web.waitForTimeout(300);
+    await hoverFirstChar(web, '#verb');
+    await web.waitForTimeout(300);
+    await expect(web.locator('.jh-popup')).toHaveCount(0);
+  });
+});
+
+test.describe('Sổ từ và CSV', () => {
+  test('lưu từ ở popup, lưu trùng không nhân đôi, tìm và xuất CSV', async ({ web, ext, context, id }) => {
+    for (let round = 0; round < 2; round++) {
+      await hoverFirstChar(web, '#verb');
+      await web.getByRole('button', { name: 'Lưu từ 食べる' }).click();
+      await expect(web.getByRole('button', { name: 'Đã lưu 食べる' })).toBeVisible();
+      await web.keyboard.press('Escape');
+    }
+    const words = await readStore(ext, 'saved_words');
+    expect(words).toHaveLength(1);
+    expect(words[0]).toMatchObject({ term: '食べる', url: 'http://fixture.test/bai-doc' });
+
+    const notebook = await context.newPage();
+    await notebook.goto(`chrome-extension://${id}/notebook.html`);
+    await expect(notebook.getByText('食べる', { exact: true })).toBeVisible();
+    await notebook.getByLabel('Tìm kiếm từ vựng').fill('khong-co-tu-nay');
+    await expect(notebook.getByText(/Không tìm thấy kết quả/)).toBeVisible();
+
+    const download = notebook.waitForEvent('download');
+    await notebook.getByRole('button', { name: 'Xuất CSV cho Anki' }).click();
+    const csv = await readFile(await (await download).path(), 'utf8');
+    expect(csv).toMatch(/^﻿Term,Reading,Meaning,Sentence,Source,SavedAt\r\n"食べる","たべる",/);
+  });
+
+  test('xóa nhiều mục phải xác nhận', async ({ ext, context, id }) => {
+    for (const term of ['一', '二', '三']) {
+      await ext.evaluate(
+        (value) =>
+          chrome.runtime.sendMessage({ type: 'WORD_SAVE', term: value, reading: '', meaning: '', sentence: '', url: '' }),
+        term,
+      );
+    }
+    const notebook = await context.newPage();
+    await notebook.goto(`chrome-extension://${id}/notebook.html`);
+    await notebook.getByLabel('Chọn 一').check();
+    await notebook.getByLabel('Chọn 二').check();
+    await notebook.getByRole('button', { name: 'Xóa 2 mục' }).click();
+    expect(await readStore(ext, 'saved_words')).toHaveLength(3);
+    await notebook.getByRole('button', { name: 'Xóa ngay' }).click();
+    await expect.poll(async () => (await readStore(ext, 'saved_words')).length).toBe(1);
+  });
+});
+
+test.describe('Bôi đen và ngữ pháp', () => {
+  test('bấm phân tích mở Side Panel thật; câu lặp lấy từ cache, không gọi AI lần hai', async ({ web, ext, ai, context, id }) => {
+    await setAIConfig(ext, { provider: 'ollama', model: 'mock', baseUrl: ai.baseUrl });
+    await selectText(web, '#sentence');
+    await web.getByRole('button', { name: 'Phân tích ngữ pháp ↗' }).click();
+
+    // Panel thật (không phải tab) đã nhận câu, gọi AI và ghi cache.
+    await expect.poll(async () => (await readStore(ext, 'grammar_cache')).length).toBe(1);
+    expect(ai.requests).toHaveLength(1);
+    expect(ai.requests[0]).toContain(SENTENCE);
+
+    const panel = await openPanelTab(context, id);
+    await expect(panel.getByText('Tôi định đi Tokyo.')).toBeVisible();
+    await expect(panel.getByText('Từ cache')).toBeVisible();
+    await expect(panel.getByText('～つもりだ')).toBeVisible();
+    expect(ai.requests).toHaveLength(1);
+
+    // T023: đọc được ở 320px, không cuộn ngang.
+    expect(await panel.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('đoạn trên 500 ký tự báo TEXT_TOO_LONG, không có nút phân tích', async ({ web }) => {
+    await selectText(web, '#long');
+    await expect(web.getByText(/Quá giới hạn 500 ký tự/)).toBeVisible();
+    await expect(web.getByRole('button', { name: 'Phân tích ngữ pháp ↗' })).toHaveCount(0);
+  });
+
+  test('thiếu key, hết hạn mức và hủy đều có thông báo', async ({ ext, ai, context, id }) => {
+    await queueSentence(ext, SENTENCE);
+    const panel = await openPanelTab(context, id);
+    await expect(panel.getByText('Chưa cấu hình khóa API')).toBeVisible();
+
+    ai.status = 429;
+    await setAIConfig(ext, { provider: 'ollama', model: 'mock', baseUrl: ai.baseUrl });
+    await panel.getByRole('button', { name: 'Thử lại' }).click();
+    await expect(panel.getByText(/tạm hết hạn mức \(429\)/)).toBeVisible();
+
+    ai.reply = null;
+    await panel.getByRole('button', { name: 'Thử lại' }).click();
+    await panel.getByRole('button', { name: 'Hủy yêu cầu' }).click();
+    await expect(panel.getByText('Đã hủy yêu cầu phân tích')).toBeVisible();
+  });
+
+  test('Gemini: hỏi xác nhận trước lần gửi đầu, key chỉ đi trong header', async ({ ext, context, id }) => {
+    const sent: { url: string; key: string | undefined }[] = [];
+    await context.route('https://generativelanguage.googleapis.com/**', async (route) => {
+      sent.push({ url: route.request().url(), key: route.request().headers()['x-goog-api-key'] });
+      await route.fulfill({
+        json: { candidates: [{ finishReason: 'STOP', content: { parts: [{ text: 'không phải JSON' }] } }] },
+      });
+    });
+    await setAIConfig(ext, { provider: 'gemini', model: 'gemini-2.5-flash', apiKey: 'test-key' });
+    const panel = await openPanelTab(context, id);
+    await queueSentence(ext, SENTENCE);
+    await expect(panel.getByText('Xác nhận gửi dữ liệu lần đầu')).toBeVisible();
+    expect(sent).toHaveLength(0);
+
+    await panel.getByRole('button', { name: 'Đồng ý & Tiếp tục' }).click();
+    // JSON sai: thử lại đúng một lần rồi hiện văn bản thô (FR-18).
+    await expect(panel.getByText('không phải JSON')).toBeVisible();
+    expect(sent).toHaveLength(2);
+    for (const { url, key } of sent) {
+      expect(key).toBe('test-key');
+      expect(url).not.toContain('test-key');
+    }
+  });
+});

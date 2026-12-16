@@ -11,3 +11,5 @@ web-ext.config.ts
 data/raw/
 public/data/
 public/data.tmp/
+test-results/
+perf-results/
