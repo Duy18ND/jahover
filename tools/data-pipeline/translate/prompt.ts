@@ -33,7 +33,7 @@ export const RESPONSE_SCHEMA = {
     type: 'OBJECT',
     properties: {
       key: { type: 'STRING' },
-      senses: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'STRING' } } },
+      senses: { type: 'ARRAY', items: { type: 'ARRAY', maxItems: 6, items: { type: 'STRING' } } },
     },
     required: ['key', 'senses'],
     propertyOrdering: ['key', 'senses'],

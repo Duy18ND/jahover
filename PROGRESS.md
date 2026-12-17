@@ -1,7 +1,7 @@
 # PROGRESS · JAHOVER (file bàn giao, đọc file này trước; cập nhật 17/12/2026, giữ ≤ 30 dòng)
 
 **Dự án:** Chrome Extension MV3 đọc tiếng Nhật cho người Việt: rê chuột tra từ/Kanji offline, bôi đen dịch nhanh, Side Panel giải thích ngữ pháp bằng AI, lưu từ + xuất CSV Anki.
-**Stack:** WXT, React 19, TypeScript, Tailwind v4, Dexie, Vitest. **Kiểm tra:** `npm test` (497 qua; chạy từ PowerShell, Git Bash sẽ lỗi) · `npm run typecheck` · `npm run test:e2e` (17 qua, tự build) · `npm run zip` (10.38 MB).
+**Stack:** WXT, React 19, TypeScript, Tailwind v4, Dexie, Vitest. **Kiểm tra:** `npm test` (497 qua; chạy từ PowerShell, Git Bash sẽ lỗi) · `npm run typecheck` · `npm run test:e2e` (17 qua, tự build; NFR-01 p95 20,6ms, NFR-03 27,3s) · `npm run zip` (11.02 MB).
 **Đọc thêm khi cần:** `docs/SRS_JAHOVER.docx` (yêu cầu FR), `DESIGN.md` (UI; Side Panel 8.4, Cài đặt 8.5), `docs/Phan_Cong_Team.xlsx` (việc T001–T032). Không đọc `data/`, `public/data/`, `.output/`, `node_modules/`, `.env`.
 
 ## Đã xong
@@ -15,12 +15,12 @@
 - T018: đã thử hover thực tế `.output/chrome-mv3` trên **10 trang tiếng Nhật thật** (Wikipedia JP, Qiita, Zenn, Aozora Bunko, Yahoo! Japan, Hatena, Jisho, MDN JP, Livedoor News, note.com): 10/10 đạt, 0 lỗi chặn.
 - T029 (Playwright ở `e2e/`, đạt NFR-01..04) và T030 (rà soát bảo mật, đã sửa 2 lỗi mức cao): xem `docs/Bao_cao_T029_T030.md`.
 - T006 + T024: chốt bỏ nhãn JLPT offline MVP (`OptionsView.tsx`, `README.md`, `DESIGN.md`); đã thử thật **Ollama (`qwen2.5:3b` + `OLLAMA_ORIGINS`)** & **Gemini** trên `.output/chrome-mv3`, vá 2 lỗi thực tế ở `core/aiConfig.ts` (timeout Ollama `60s` cho cold-load, đổi mặc định Gemini `gemini-2.5-flash` 404 → `gemini-flash-latest`). Biên bản `docs/Nghiem_thu_T031.md` đạt 5/6 tiêu chí DoD (còn bước nhập CSV vào Anki Desktop do máy chưa cài Anki).
-- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (10.38 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **T021 → Done** (còn T010 `In Progress`, T011 `Not Started`, T031 `In Review`). Thay đổi T021/T024/T031 **chưa commit**.
+- T010 + T011: dịch đủ **25.657/25.657 mục (100%)** (`0` lỗi, `dictVersion 0792156d2e91`), kiểm mẫu 200 mục (`docs/Cham_Mau_Dich_T011.xlsx`, `docs/Ra_soat_T011.md`): **178 Đúng · 19 Gượng · 3 Sai = 98,5% ĐẠT**, đã sửa cả 3 lỗi + `Manchester`, ghép `npm run data` + vá ổn định nạp IndexedDB (`schema.ts` relaxed, `background.ts` retry + keepAlive).
+- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.02 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **31/32 việc Done** (chỉ còn **T031 `In Review`** chờ bước nhập CSV vào Anki Desktop). Các thay đổi T010/T011/T021/T024/T031 đã commit cục bộ (chưa push).
 
 ## Việc tiếp
-- **T010 đang chạy nền (~14.567+/25.657 mục trên `gemini-3.5-flash-lite`):** `npm run translate -- --all --batch 100 --model gemini-3.5-flash-lite` (đạt ~57%, tiếp tục chạy nền; xong thì `npm run data` để ghép vào từ điển `translate/merge.ts`).
-1. Còn lại: hoàn tất **T010** → kiểm mẫu 200 mục **T011** → chạy lại `npm test`, `npm run test:e2e`, `npm run zip`; cài/mở Anki Desktop nhập thử 1 file CSV chốt hẳn **T031**.
-2. Chưa xong hẳn: T010 (`In Progress`), T011 (`Not Started`), T031 (`In Review`).
+1. **Duy nhất còn lại để chốt 32/32:** Cài/mở **Anki Desktop** nhập thử 1 file CSV từ JAHOVER (`docs/Nghiem_thu_T031.md` mục 4) để đóng **T031 → Done**.
+2. Sau khi chốt **T031 → Done** (32/32), commit nốt biên bản và quyết định `git push` / phát hành.
 
 ## Lưu ý
 - Chỉ lưu một API key mỗi lúc: đổi nhà cung cấp rồi lưu thì phải dán key mới (cố ý, để key không gửi nhầm nơi).

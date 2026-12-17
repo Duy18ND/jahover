@@ -6,9 +6,19 @@ import { createMessageRouter } from '../core/router.ts';
 import type { Settings } from '../core/settings.ts';
 
 async function readBundled<T>(file: string): Promise<T> {
-  const response = await fetch(browser.runtime.getURL(`/data/${file}` as '/data/meta.json'));
-  if (!response.ok) throw new Error(`Không đọc được data/${file}. Chạy "npm run data" rồi build lại.`);
-  return (await response.json()) as T;
+  const url = browser.runtime.getURL(`/data/${file}` as '/data/meta.json');
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Không đọc được data/${file}. Chạy "npm run data" rồi build lại.`);
+      return (await response.json()) as T;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  throw lastError;
 }
 
 const source: DictionarySource = {
@@ -23,11 +33,15 @@ export default defineBackground(() => {
   const db = createDb();
   let router: ReturnType<typeof createMessageRouter>;
 
-  // Gọi API của extension sau mỗi lô cũng giữ Service Worker không bị tắt vì rảnh.
-  const ensureDictionary = createDictionaryLoader(db, source, (status) => {
+  // Gọi API của extension sau mỗi lô và giữ nhịp 20 giây để Service Worker không bị tắt khi đĩa bận.
+  const loadDictionary = createDictionaryLoader(db, source, (status) => {
     router?.setDictionaryReady(status.state === 'ready');
     return browser.storage.local.set({ dictionaryStatus: status });
   });
+  const ensureDictionary = () => {
+    const keepAlive = setInterval(() => void browser.runtime.getPlatformInfo?.().catch(() => {}), 20_000);
+    return loadDictionary().finally(() => clearInterval(keepAlive));
+  };
 
   const grammar = createGrammarHandlers({
     openPanel: (windowId) => browser.sidePanel.open({ windowId }),

@@ -36,7 +36,7 @@ export type JahoverDb = Dexie & {
 
 /** Lược đồ theo SRS 6.1. Đổi chỉ mục thì thêm version mới, không sửa version cũ. */
 export function createDb(name = 'jahover'): JahoverDb {
-  const db = new Dexie(name) as JahoverDb;
+  const db = new Dexie(name, { chromeTransactionDurability: 'relaxed' }) as JahoverDb;
   db.version(1).stores({
     terms: 'id, *kanji, *kana',
     kanji: 'literal',

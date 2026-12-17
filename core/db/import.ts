@@ -46,7 +46,7 @@ export async function importDictionary(db: JahoverDb, source: DictionarySource, 
     const { file, table } = chunks[next]!;
     // Đọc file trước khi mở transaction: chờ fetch bên trong sẽ làm transaction tự đóng.
     const records = await source.chunk(file);
-    await db.transaction('rw', db.terms, db.kanji, db.meta, async () => {
+    await db.transaction('rw', table === 'terms' ? db.terms : db.kanji, db.meta, async () => {
       if (table === 'terms') await db.terms.bulkPut(records as TermRecord[]);
       else await db.kanji.bulkPut(records as KanjiRecord[]);
       await db.meta.put({ key: 'importCursor', value: { version, next: next + 1 } });
