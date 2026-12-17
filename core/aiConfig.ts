@@ -10,9 +10,9 @@ export const AI_CONFIG_STORAGE_KEY = 'aiConfig';
 
 export const PROVIDER_IDS = ['gemini', 'groq', 'openrouter', 'ollama'] as const satisfies readonly ProviderId[];
 
-/** Model mặc định theo từng nhà cung cấp; Gemini dùng Flash, không dùng Flash-Lite. */
+/** Model mặc định theo từng nhà cung cấp; Gemini dùng alias Flash mới nhất (không dùng Flash-Lite). */
 export const DEFAULT_AI_MODELS: Record<ProviderId, string> = {
-  gemini: 'gemini-2.5-flash',
+  gemini: 'gemini-flash-latest',
   groq: 'llama-3.3-70b-versatile',
   openrouter: 'google/gemini-2.5-flash',
   ollama: 'qwen2.5:7b',
@@ -197,6 +197,8 @@ export interface ConnectionTestDeps {
 }
 
 const DEFAULT_CONNECTION_TIMEOUT_MS = 15_000;
+/** Ollama cục bộ cần thời gian nạp model lần đầu từ đĩa vào RAM/VRAM (cold load). */
+const OLLAMA_CONNECTION_TIMEOUT_MS = 60_000;
 
 /**
  * Gửi một yêu cầu rất ngắn tới nhà cung cấp AI đã chọn để kiểm tra key/model/CORS (FR-23).
@@ -213,7 +215,8 @@ export async function testAIConnection(
 
   const provider = (deps.createProvider ?? createAIProvider)(config);
   const controller = new AbortController();
-  const timeoutMs = deps.timeoutMs ?? DEFAULT_CONNECTION_TIMEOUT_MS;
+  const defaultTimeout = config.provider === 'ollama' ? OLLAMA_CONNECTION_TIMEOUT_MS : DEFAULT_CONNECTION_TIMEOUT_MS;
+  const timeoutMs = deps.timeoutMs ?? defaultTimeout;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const startedAt = Date.now();
 

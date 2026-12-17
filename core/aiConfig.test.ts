@@ -21,7 +21,7 @@ import { ProviderError, type AIProvider } from './providers/types.ts';
 describe('aiConfig', () => {
   it('mặc định dùng Gemini Flash (không dùng Flash-Lite) và chưa xác nhận riêng tư', () => {
     expect(DEFAULT_AI_CONFIG.provider).toBe('gemini');
-    expect(DEFAULT_AI_CONFIG.model).toBe('gemini-2.5-flash');
+    expect(DEFAULT_AI_CONFIG.model).toBe('gemini-flash-latest');
     expect(DEFAULT_AI_CONFIG.model).not.toMatch(/lite/i);
     expect(normalizeAIConfig(undefined)).toEqual(DEFAULT_AI_CONFIG);
   });
@@ -29,7 +29,7 @@ describe('aiConfig', () => {
   it('chuẩn hóa giá trị rỗng hoặc provider không hợp lệ về mặc định an toàn', () => {
     expect(normalizeAIConfig({ provider: 'unknown', model: '  ', apiKey: '  sk-1  ' })).toEqual({
       provider: 'gemini',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-flash-latest',
       apiKey: 'sk-1',
       privacyAcceptedProviders: [],
     });
@@ -182,8 +182,41 @@ describe('aiConfig', () => {
     if (!failResult.ok) expect(failResult.message).not.toContain(secret);
   });
 
+  it('testAIConnection dùng timeout dài hơn (60s) cho Ollama để đủ thời gian nạp model lần đầu', async () => {
+    vi.useFakeTimers();
+    try {
+      const slowOllama: AIProvider = {
+        id: 'ollama',
+        complete: vi.fn<AIProvider['complete']>(
+          ({ signal }) =>
+            new Promise((_resolve, reject) => {
+              signal?.addEventListener('abort', () => reject(new ProviderError('ABORTED', 'Đã hủy yêu cầu.')));
+            }),
+        ),
+      };
+      const promise = testAIConnection(normalizeAIConfig({ provider: 'ollama', model: 'qwen2.5:3b' }), {
+        createProvider: () => slowOllama,
+      });
+      // Sau 20s chưa bị cắt (khác mức 15s của nguồn đám mây).
+      await vi.advanceTimersByTimeAsync(20_000);
+      let settled = false;
+      void promise.then(() => {
+        settled = true;
+      });
+      await Promise.resolve();
+      expect(settled).toBe(false);
+
+      // Tới 60s mới hủy và trả về lỗi NETWORK có hướng dẫn.
+      await vi.advanceTimersByTimeAsync(40_000);
+      const result = await promise;
+      expect(result).toMatchObject({ ok: false, errorCode: 'NETWORK' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('tạo nhãn badge ngắn gọn cho header 320px', () => {
-    expect(providerBadgeLabel(normalizeAIConfig({ provider: 'gemini', model: 'gemini-2.5-flash' }))).toBe(
+    expect(providerBadgeLabel(normalizeAIConfig({ provider: 'gemini', model: 'gemini-flash-latest' }))).toBe(
       'Gemini Flash',
     );
     expect(providerBadgeLabel(normalizeAIConfig({ provider: 'gemini', model: 'gemini-2.5-pro' }))).toBe('Gemini');
