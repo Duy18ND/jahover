@@ -20,7 +20,7 @@
 - T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.02 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **32/32 việc Done (100%)**.
 
 ## Việc tiếp
-- **Hoàn thành 100% (32/32 WBS).** Đã chốt T031/T032 cục bộ; sẵn sàng `git push` / tạo release kèm `.output/jahover-0.1.0-chrome.zip` khi người dùng duyệt.
+- **Hoàn thành 100% (32/32 WBS).** Đã push `origin/master` (`e207e25`) và phát hành GitHub Release `v0.1.0` (kèm `.output/jahover-0.1.0-chrome.zip`): https://github.com/Duy18ND/jahover/releases/tag/v0.1.0.
 
 ## Lưu ý
 - Chỉ lưu một API key mỗi lúc: đổi nhà cung cấp rồi lưu thì phải dán key mới (cố ý, để key không gửi nhầm nơi).
