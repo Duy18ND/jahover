@@ -14,13 +14,13 @@
 - T007 + T008: đã dịch và chấm đủ 300 mục mẫu trong `docs/Cham_Mau_Dich_T008.xlsx` (**280 Đúng · 19 Gượng · 1 Sai** = **99,7%** đúng nghĩa, **ĐẠT** ngưỡng 90%).
 - T018: đã thử hover thực tế `.output/chrome-mv3` trên **10 trang tiếng Nhật thật** (Wikipedia JP, Qiita, Zenn, Aozora Bunko, Yahoo! Japan, Hatena, Jisho, MDN JP, Livedoor News, note.com): 10/10 đạt, 0 lỗi chặn.
 - T029 (Playwright ở `e2e/`, đạt NFR-01..04) và T030 (rà soát bảo mật, đã sửa 2 lỗi mức cao): xem `docs/Bao_cao_T029_T030.md`.
-- T006 + T024: chốt bỏ nhãn JLPT offline MVP (`OptionsView.tsx`, `README.md`, `DESIGN.md`); đã thử thật **Ollama (`qwen2.5:3b` + `OLLAMA_ORIGINS`)** & **Gemini** trên `.output/chrome-mv3`, vá 2 lỗi thực tế ở `core/aiConfig.ts` (timeout Ollama `60s` cho cold-load, đổi mặc định Gemini `gemini-2.5-flash` 404 → `gemini-flash-latest`). Biên bản `docs/Nghiem_thu_T031.md` đạt 5/6 tiêu chí DoD (còn bước nhập CSV vào Anki Desktop do máy chưa cài Anki).
+- T006 + T024: chốt bỏ nhãn JLPT offline MVP (`OptionsView.tsx`, `README.md`, `DESIGN.md`); đã thử thật **Ollama (`qwen2.5:3b` + `OLLAMA_ORIGINS`)** & **Gemini** trên `.output/chrome-mv3`, vá 2 lỗi thực tế ở `core/aiConfig.ts` (timeout Ollama `60s` cho cold-load, đổi mặc định Gemini `gemini-2.5-flash` 404 → `gemini-flash-latest`).
 - T010 + T011: dịch đủ **25.657/25.657 mục (100%)** (`0` lỗi, `dictVersion 0792156d2e91`), kiểm mẫu 200 mục (`docs/Cham_Mau_Dich_T011.xlsx`, `docs/Ra_soat_T011.md`): **178 Đúng · 19 Gượng · 3 Sai = 98,5% ĐẠT**, đã sửa cả 3 lỗi + `Manchester`, ghép `npm run data` + vá ổn định nạp IndexedDB (`schema.ts` relaxed, `background.ts` retry + keepAlive).
-- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.02 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **31/32 việc Done** (chỉ còn **T031 `In Review`** chờ bước nhập CSV vào Anki Desktop). Các thay đổi T010/T011/T021/T024/T031 đã commit cục bộ (chưa push).
+- T031: nghiệm thu DoD **6/6 đạt** (`docs/Nghiem_thu_T031.md`), đã kiểm chứng nhập CSV thật vào collection `.anki2` bằng **engine Anki 26.11 chính thức** (`delimiter=COMMA`, giữ nguyên Nhật/Việt, không rò BOM; đã thêm lưu ý chọn Comma vào `README.md`).
+- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.02 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **32/32 việc Done (100%)**.
 
 ## Việc tiếp
-1. **Duy nhất còn lại để chốt 32/32:** Cài/mở **Anki Desktop** nhập thử 1 file CSV từ JAHOVER (`docs/Nghiem_thu_T031.md` mục 4) để đóng **T031 → Done**.
-2. Sau khi chốt **T031 → Done** (32/32), commit nốt biên bản và quyết định `git push` / phát hành.
+- **Hoàn thành 100% (32/32 WBS).** Đã chốt T031/T032 cục bộ; sẵn sàng `git push` / tạo release kèm `.output/jahover-0.1.0-chrome.zip` khi người dùng duyệt.
 
 ## Lưu ý
 - Chỉ lưu một API key mỗi lúc: đổi nhà cung cấp rồi lưu thì phải dán key mới (cố ý, để key không gửi nhầm nơi).

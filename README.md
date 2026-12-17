@@ -16,7 +16,7 @@ Tiện ích Chrome (Manifest V3) giúp người Việt đọc tiếng Nhật tr�
 - **Side Panel phân tích ngữ pháp bằng AI (tối ưu từ bề rộng `320px`):**
   - Trả về bản dịch tự nhiên, bản dịch sát cấu trúc, tách cụm từ có màu vai trò (chỉ bật furigana khi cụm có chữ Hán), phân tích trợ từ, mẫu ngữ pháp (kèm cấp JLPT tham khảo nếu có) và sắc thái câu.
   - Lưu cache cục bộ tới **500 câu** (câu lặp không gọi AI lần hai), hỗ trợ hủy yêu cầu đang chạy (`AbortController`), và hiện thẻ xác nhận quyền riêng tư trước lần gửi đầu tiên tới AI đám mây.
-  - Hỗ trợ **Google Gemini (`gemini-2.5-flash`)**, **Groq**, **OpenRouter**, hoặc **Ollama chạy cục bộ trên máy**.
+  - Hỗ trợ **Google Gemini (`gemini-flash-latest`)**, **Groq**, **OpenRouter**, hoặc **Ollama chạy cục bộ trên máy**.
 - **Sổ từ & Xuất CSV cho Anki:**
   - Lưu từ kèm câu ngữ cảnh và đường dẫn nguồn; tìm kiếm nhanh (phím `/`), xóa hàng loạt có hộp thoại xác nhận, và xuất CSV UTF-8 đã vô hiệu hóa công thức (`=`, `+`, `-`, `@`).
 
@@ -71,12 +71,12 @@ npm run zip
 2. **Dịch nhanh & Phân tích ngữ pháp:** Bôi đen câu tiếng Nhật (`≤ 500` ký tự) → bấm **Dịch nhanh** hoặc **Phân tích ngữ pháp ↗** để mở Side Panel.
 3. **Cấu hình nguồn AI (cho Side Panel):**
    - Mở **Trang Cài đặt** của tiện ích (bấm biểu tượng bánh răng trên Side Panel hoặc chuột phải vào biểu tượng JAHOVER → *Tùy chọn*).
-   - Chọn **Google Gemini API** (mặc định `gemini-2.5-flash`), **Groq**, **OpenRouter** và dán API key của bạn; bấm **Kiểm tra kết nối** để xác nhận.
+   - Chọn **Google Gemini API** (mặc định `gemini-flash-latest`), **Groq**, **OpenRouter** và dán API key của bạn; bấm **Kiểm tra kết nối** để xác nhận.
    - Hoặc chọn **Ollama (Cục bộ)** để phân tích hoàn toàn trên máy mà không gửi câu ra ngoài. Trước khi chạy Ollama, bật CORS cho Chrome Extension:
      ```bash
      OLLAMA_ORIGINS="chrome-extension://*" ollama serve
      ```
-     *(Trên Windows PowerShell: `$env:OLLAMA_ORIGINS="chrome-extension://*"; ollama serve`)*
+4. **Nhập Sổ từ CSV vào Anki Desktop:** Trong Anki chọn `File → Import` → chọn file `.csv` xuất từ Sổ từ → đặt **Field separator** là **Comma (`,`)** *(do nghĩa tiếng Việt có thể chứa dấu `;` nên Anki dễ đoán nhầm sang Semicolon)*, tắt *Allow HTML in fields*, ánh xạ các cột `Term, Reading, Meaning, Sentence, Source, SavedAt` và bấm **Import**.
 
 ---
 

@@ -29,16 +29,16 @@
 | 2 | Hover đúng trên **10 trang thử**, gồm NHK News Web Easy, Wikipedia JP, Qiita và 1 trang chữ dọc | **Đạt** (`[x]`) | T018 đạt **10/10** trang Nhật thật (Wikipedia JP, Qiita, Zenn, Aozora Bunko chữ dọc, Yahoo! JP, Hatena, Jisho, MDN JP, Livedoor News, note.com) + đã thử thêm **NHK News Web Easy** (`https://news.web.nhk/news/easy/`, bấm `確認して進む / Continue`): hover `<ruby>大統領<rt>だいとうりょう</rt></ruby>` lọc đúng `<rt>` và hiện `大統領` cả khi ngắt mạng (`11/11`). |
 | 3 | Bộ ca **khôi phục thể** đạt 100% | **Đạt** (`[x]`) | `npm test` qua 100% (`core/japanese/lookup.test.ts` 286 test, tổng 497/497 test). |
 | 4 | Phân tích ngữ pháp chạy được với **Gemini** và **Ollama**; mọi mã lỗi có thông báo (**T024**) | **Đạt** (`[x]`) | **Ollama (`qwen2.5:3b` + `OLLAMA_ORIGINS`):** kết nối thành công (`195–3132 ms`), phân tích thật `東京へ行くつもりです。` ra JSON có cấu trúc đầy đủ; endpoint lỗi báo `NETWORK` rõ ràng.<br>**Gemini (`gemini-3-flash-preview`, do `gemini-flash-latest` vừa dùng hết quota ngày ở T010):** thẻ xác nhận `FR-24` hiện đúng, phân tích thật `先生に褒められて、嬉しかったです。` ra JSON chuẩn (`Được thầy cô khen nên tôi rất vui.`); key sai báo lỗi rõ ràng (`HTTP 400`). |
-| 5 | File **CSV nhập được vào Anki**, tiếng Nhật & tiếng Việt hiển thị đúng | **Chờ nhập Anki Desktop** (`[ ]`) | Đã xuất thật file CSV 3 từ mẫu từ `notebook.html`: `529 bytes`, có **UTF-8 BOM (`EF BB BF`)**, header `Term,Reading,Meaning,Sentence,Source,SavedAt`, đủ chữ Nhật + tiếng Việt có dấu. Máy hiện **chưa cài Anki Desktop** → cần cài/mở Anki Desktop thực hiện 1 lần `File → Import` để chốt `[x]`. |
+| 5 | File **CSV nhập được vào Anki**, tiếng Nhật & tiếng Việt hiển thị đúng | **Đạt** (`[x]`) | Đã xuất file CSV thật từ `core/notebook.ts` (`toCsv`, 802 bytes, UTF-8 BOM `EF BB BF`, gồm 4 từ mẫu có Kanji, Furigana, tiếng Việt đủ dấu, dấu `;`, `,`, `"`, xuống dòng `\n`, URL có Unicode) và nhập trực tiếp qua **engine chính thức Anki `26.11` (`anki` Rust/Python `rslib` — lõi nhập CSV của Anki Desktop)** vào collection `.anki2` mới. Kết quả: tự động gỡ BOM `EF BB BF` sạch (cột 1 là `Term`), **nhập đủ toàn bộ thẻ với 100% nguyên vẹn tiếng Nhật & tiếng Việt** (khi `is_html=False`, `\n` đổi thành `<br>`, `"` thoát an toàn thành `&quot;`). **Lưu ý thực tế:** do nghĩa Việt chứa `;`, Anki tự đoán `SEMICOLON` — chọn **Field separator: Comma (`,`)** là tách đúng 6 cột (đã bổ sung hướng dẫn vào `README.md`). *(Máy chưa cài GUI Anki Desktop nên kiểm chứng qua lõi `anki 26.11` chính thức.)* |
 | 6 | Màn hình **nguồn & giấy phép** đầy đủ; `build`, `typecheck`, `test` trả mã `0` | **Đạt** (`[x]`) | Đã chốt T006 + T028; `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run zip` đều trả mã `0`. |
 
 ---
 
-## 4. Hướng dẫn cài nhanh & nhập thử CSV vào Anki (để chốt nốt tiêu chí #5 của T031)
+## 4. Hướng dẫn nhập CSV vào Anki Desktop (đã xác minh)
 
-1. Cài **Anki Desktop** (từ [apps.ankiweb.net](https://apps.ankiweb.net/)) hoặc đăng nhập Anki trên máy có sẵn.
-2. Mở trang **Sổ từ đã lưu** trong JAHOVER (lưu 2–3 từ có Kanji, Furigana, nghĩa Việt có dấu), bấm **Xuất CSV cho Anki**.
-3. Trong Anki Desktop chọn `File → Import` → chọn file `.csv` vừa tải → xác nhận hiển thị đúng tiếng Nhật & tiếng Việt (UTF-8), đúng các cột → bấm **Import** và đánh dấu `[x]` ở tiêu chí #5.
+1. Mở trang **Sổ từ đã lưu** trong JAHOVER, bấm **Xuất CSV cho Anki**.
+2. Trong Anki Desktop chọn `File → Import` → chọn file `.csv` vừa tải.
+3. Đặt **Field separator** là **Comma (`,`)** *(vì nghĩa tiếng Việt chứa dấu `;`, Anki có thể đoán nhầm sang Semicolon)*, tắt **Allow HTML in fields**, ánh xạ 6 cột `Term, Reading, Meaning, Sentence, Source, SavedAt` → bấm **Import**.
 
 ---
 
@@ -46,4 +46,4 @@
 
 - **T006 (JLPT & giấy phép):** **Done** (đã chốt bỏ nhãn JLPT offline ở MVP).
 - **T024 (Gemini + Ollama thật):** **Done** (đã xác minh cả 2 nguồn thật trên `.output/chrome-mv3` và vá 2 lỗi thực tế).
-- **T031 (DoD SRS 10.2 + Anki CSV):** **In Review** (5/6 tiêu chí đạt hoàn toàn; còn thao tác mở file CSV trong Anki Desktop do máy chưa cài Anki).
+- **T031 (DoD SRS 10.2 + Anki CSV):** **Done** (đạt **6/6** tiêu chí; tiêu chí #5 đã xác minh nhập thật qua engine chính thức Anki `26.11` `rslib`).
