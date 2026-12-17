@@ -1,4 +1,4 @@
-# PROGRESS · JAHOVER (file bàn giao, đọc file này trước; cập nhật 16/12/2026, giữ ≤ 30 dòng)
+# PROGRESS · JAHOVER (file bàn giao, đọc file này trước; cập nhật 17/12/2026, giữ ≤ 30 dòng)
 
 **Dự án:** Chrome Extension MV3 đọc tiếng Nhật cho người Việt: rê chuột tra từ/Kanji offline, bôi đen dịch nhanh, Side Panel giải thích ngữ pháp bằng AI, lưu từ + xuất CSV Anki.
 **Stack:** WXT, React 19, TypeScript, Tailwind v4, Dexie, Vitest. **Kiểm tra:** `npm test` (496 qua; chạy từ PowerShell, Git Bash sẽ lỗi) · `npm run typecheck` · `npm run test:e2e` (17 qua, tự build) · `npm run zip` (10.38 MB).
@@ -14,13 +14,13 @@
 - T007 + T008: đã dịch và chấm đủ 300 mục mẫu trong `docs/Cham_Mau_Dich_T008.xlsx` (**280 Đúng · 19 Gượng · 1 Sai** = **99,7%** đúng nghĩa, **ĐẠT** ngưỡng 90%).
 - T018: đã thử hover thực tế `.output/chrome-mv3` trên **10 trang tiếng Nhật thật** (Wikipedia JP, Qiita, Zenn, Aozora Bunko, Yahoo! Japan, Hatena, Jisho, MDN JP, Livedoor News, note.com): 10/10 đạt, 0 lỗi chặn.
 - T029 (Playwright ở `e2e/`, đạt NFR-01..04) và T030 (rà soát bảo mật, đã sửa 2 lỗi mức cao): xem `docs/Bao_cao_T029_T030.md`.
-- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (10.38 MB).
-- Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ trạng thái T007–T009, T018, T021 (`In Review`), T022–T023, T025, T028–T030, T032. Thay đổi mới nhất **chưa commit**.
+- T006: chốt bỏ nhãn JLPT trong từ điển offline MVP (chỉ giữ nhãn JLPT tham khảo ở mẫu ngữ pháp AI trong Side Panel); đã đồng bộ `OptionsView.tsx`, `README.md`, `DESIGN.md`, `options.test.ts` và lập biên bản `docs/Nghiem_thu_T031.md`.
+- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (10.38 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ T006–T009, T018, T021 (`In Review`), T022–T023, T025, T028–T030, T032.
 
 ## Việc tiếp
 - **T010 đang chạy:** `npm run translate -- --all --batch 100` (chạy lại mỗi ngày sau 15:00 tới khi xong, ~13 ngày), rồi `npm run data` để ghép vào từ điển (`translate/merge.ts`).
-1. Thử tay: Ollama thật với lệnh `OLLAMA_ORIGINS` ở tab Nguồn AI; T021 xem `data/grammar-eval/*.md`; nghiệm thu **T031** (DoD + nhập thử CSV vào Anki).
-2. Còn lại: T006, T010–T011, T024, T031.
+1. Thử tay theo `docs/Nghiem_thu_T031.md`: Gemini key + Ollama (`ollama pull qwen2.5:3b` + `OLLAMA_ORIGINS`, **T024**); nhập CSV vào Anki + offline + NHK News Web Easy (**T031**); chấm **T021** (`data/grammar-eval/*.md`).
+2. Còn lại: T010–T011, T024, T031.
 
 ## Lưu ý
 - Chỉ lưu một API key mỗi lúc: đổi nhà cung cấp rồi lưu thì phải dán key mới (cố ý, để key không gửi nhầm nơi).

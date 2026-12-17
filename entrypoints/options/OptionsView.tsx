@@ -814,12 +814,14 @@ export function OptionsView(props: OptionsViewProps) {
                         Phân cấp JLPT (N5–N1)
                       </h3>
                       <span className="rounded border border-line-subtle bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-ink-secondary">
-                        tham khảo
+                        tham khảo · không gắn offline
                       </span>
                     </div>
                     <p className="m-0 text-[13px] leading-[1.55] text-ink-secondary">
-                      Nhãn cấp độ JLPT được tổng hợp từ danh sách cộng đồng có giấy phép mở và chỉ mang tính{' '}
-                      <strong className="font-medium text-ink-primary">tham khảo</strong>. Mục từ hoặc chữ Kanji không có dữ liệu JLPT sẽ được để trống, không suy đoán.
+                      Do JLPT chính thức không công bố danh sách từ vựng/Kanji từ năm 2010, phiên bản MVP{' '}
+                      <strong className="font-medium text-ink-primary">không gắn nhãn JLPT vào từ điển offline</strong>{' '}
+                      (JMdict/KANJIDIC2) để đảm bảo minh bạch giấy phép và tránh sai lệch. Nhãn JLPT chỉ xuất hiện dưới dạng{' '}
+                      <strong className="font-medium text-ink-primary">tham khảo</strong> trong phần mẫu ngữ pháp do AI ước lượng ở Side Panel (không chắc chắn sẽ để trống).
                     </p>
                   </section>
 

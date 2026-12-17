@@ -176,6 +176,7 @@ describe('OptionsView', () => {
     expect(html).toContain('edrdg.org/edrdg/licence.html');
     expect(html).toContain('dịch máy');
     expect(html).toContain('tham khảo');
+    expect(html).toContain('không gắn nhãn JLPT vào từ điển offline');
     expect(html).toContain('0 telemetry');
   });
 });

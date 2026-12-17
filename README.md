@@ -97,7 +97,7 @@ npm run zip
 
 - **EDRDG (JMdict, KANJIDIC2, KRADFILE):** Dữ liệu từ điển gốc thuộc *Electronic Dictionary Research and Development Group (EDRDG)*, sử dụng theo giấy phép **CC BY-SA 4.0** ([edrdg.org/edrdg/licence.html](https://www.edrdg.org/edrdg/licence.html)).
 - **Nghĩa tiếng Việt (Tác phẩm phái sinh):** Phần nghĩa tiếng Việt trong từ điển offline do máy dịch (LLM) tạo ra và phát hành theo giấy phép **CC BY-SA 4.0**; mọi nghĩa tiếng Việt trên giao diện đều gắn nhãn `dịch máy` kèm nút xem nghĩa gốc tiếng Anh (`EN`).
-- **Phân cấp JLPT (N5–N1):** Tổng hợp từ nguồn cộng đồng giấy phép mở, chỉ mang tính **tham khảo**.
+- **Phân cấp JLPT (N5–N1):** Phiên bản MVP **không gắn nhãn JLPT vào từ điển offline** (do JLPT chính thức không công bố danh sách từ vựng từ năm 2010, tránh sai lệch và rủi ro giấy phép); nhãn `N5–N1 · tham khảo` chỉ xuất hiện ở phần mẫu ngữ pháp do AI ước lượng trong Side Panel (bỏ trống nếu không chắc chắn).
 - **Quyền riêng tư (0 Telemetry):**
   - Không có máy chủ trung gian, không thu thập lịch sử duyệt web hay lịch sử tra từ offline.
   - Khóa API lưu cục bộ trong `chrome.storage.local` ở mức `TRUSTED_CONTEXTS`, chỉ gửi qua HTTP header tới nhà cung cấp bạn chọn, tuyệt đối không truyền vào trang web hay content script.

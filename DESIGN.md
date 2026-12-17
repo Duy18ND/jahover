@@ -563,7 +563,7 @@ Mọi thông báo lỗi dùng Banner viền trái `3px` + nền mềm (`--status
      - 3 hành động xóa tách biệt (`FR-25`): `[Xóa cache ngữ pháp]`, `[Xóa toàn bộ sổ từ]`, `[Xóa API key]` — các hành động xóa dữ liệu lớn bắt buộc có hộp thoại xác nhận.
   4. **Nguồn dữ liệu, Giấy phép & Riêng tư (`FR-03`):**
      - Ghi công đầy đủ **EDRDG** (`JMdict`, `KANJIDIC2`, `KRADFILE`) với giấy phép **CC BY-SA 4.0**.
-     - Ghi rõ nguồn danh sách JLPT cộng đồng (`tham khảo`).
+     - Ghi rõ quyết định T006: từ điển offline MVP không gắn nhãn JLPT để đảm bảo minh bạch giấy phép; nhãn JLPT (`tham khảo`) chỉ xuất hiện ở mẫu ngữ pháp do AI ước lượng trong Side Panel.
      - Tuyên bố rõ ràng: phần nghĩa tiếng Việt trong từ điển offline do **máy dịch (LLM) phái sinh theo CC BY-SA 4.0**.
      - Tóm tắt chính sách riêng tư: 0 telemetry, chỉ gửi câu khi người dùng bấm yêu cầu.
 
