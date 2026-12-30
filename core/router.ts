@@ -1,8 +1,9 @@
 import type { JahoverDb } from './db/schema.ts';
 import type { DictionaryStatus } from './db/import.ts';
-import { findTerms, getKanji, isDictionaryReady, saveWord } from './db/query.ts';
+import { findTerms, getKanji, getKanjiBatch, isDictionaryReady, saveWord } from './db/query.ts';
 import { lookup } from './japanese/lookup.ts';
-import { fail, ok, parseRuntimeMessage, type MessageResponse } from './messages.ts';
+import { composePhraseOffline, extractUniqueKanji } from './japanese/study.ts';
+import { fail, ok, parseRuntimeMessage, type MessageResponse, type SentenceAiStudyResult } from './messages.ts';
 import { settingsForHost, type Settings } from './settings.ts';
 
 export interface MessageSenderLike {
@@ -17,9 +18,10 @@ export interface RouterDeps {
   getSettings: () => Promise<Partial<Settings> | undefined>;
   /** Tiến trình nạp; content script không tự đọc được storage.local nên phải hỏi qua DICT_ENSURE. */
   getDictionaryStatus?: () => Promise<DictionaryStatus | null>;
-  /** Các hook cho M2 (T022 — Side Panel ngữ pháp). */
+  /** Các hook cho M2 (T022 — Side Panel ngữ pháp) & v0.3 (Modal phân tích trực tiếp trên trang). */
   onGrammarOpen?: (sentence: string, sender: MessageSenderLike) => Promise<MessageResponse<{ requestId: string }>>;
   onGrammarCancel?: (requestId: string) => Promise<MessageResponse<{ cancelled: boolean }>>;
+  onSentenceAiStudy?: (sentence: string, acceptConsent?: boolean) => Promise<MessageResponse<SentenceAiStudyResult>>;
 }
 
 export interface MessageRouter {
@@ -79,6 +81,34 @@ export function createMessageRouter(deps: RouterDeps): MessageRouter {
           }
           const record = await getKanji(deps.db, msg.literal);
           return ok(record);
+        }
+
+        case 'KANJI_BATCH': {
+          if (!(await verifyDictionaryReady())) {
+            void deps.ensureDictionary();
+            return fail('DICT_NOT_READY', 'Từ điển đang được nạp lần đầu, vui lòng thử lại sau giây lát.');
+          }
+          const records = await getKanjiBatch(deps.db, msg.literals);
+          return ok(records);
+        }
+
+        case 'PHRASE_STUDY': {
+          if (!(await verifyDictionaryReady())) {
+            void deps.ensureDictionary();
+            return fail('DICT_NOT_READY', 'Từ điển đang được nạp lần đầu, vui lòng thử lại sau giây lát.');
+          }
+          const literals = extractUniqueKanji(msg.text);
+          const kanji = await getKanjiBatch(deps.db, literals);
+          const kanjiMap = new Map(kanji.map((k) => [k.literal, k]));
+          const phrase = await composePhraseOffline(msg.text, (forms) => findTerms(deps.db, forms), kanjiMap);
+          return ok({ phrase, kanji });
+        }
+
+        case 'SENTENCE_AI_STUDY': {
+          if (!deps.onSentenceAiStudy) {
+            return ok({ status: 'no_key' as const });
+          }
+          return await deps.onSentenceAiStudy(msg.sentence, msg.acceptConsent);
         }
 
         case 'WORD_SAVE': {

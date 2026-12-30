@@ -131,6 +131,30 @@ describe('OptionsView', () => {
       showApiKey: true,
     });
     expect(shownHtml).toContain('type="text"');
+    expect(shownHtml).toContain('Gemini Flash-Lite');
+
+    const fallbackHtml = renderOptions({
+      activeTab: 'ai',
+      aiDraft: acceptedCfg,
+      savedAiConfig: acceptedCfg,
+      onDiscoverModels: () => {},
+      onApplyModelAndSave: () => {},
+      discovery: { kind: 'done', result: { ok: true, models: ['gemini-flash-lite-latest', 'gemini-3-flash-preview'] } },
+      connection: {
+        kind: 'done',
+        result: {
+          ok: true,
+          model: 'gemini-3-flash-preview',
+          latencyMs: 310,
+          usedFallback: true,
+          requestedModel: 'gemini-2.5-flash',
+        },
+      },
+    });
+    expect(fallbackHtml).toContain('Quét model khả dụng');
+    expect(fallbackHtml).toContain('Tìm thấy 2 model khả dụng');
+    expect(fallbackHtml).toContain('tự chuyển sang model dự phòng');
+    expect(fallbackHtml).toContain('Đặt gemini-3-flash-preview làm model chính');
   });
 
   it('tab Nguồn AI (Groq) hiện ghi chú xin quyền host tùy chọn; Ollama hiện lệnh OLLAMA_ORIGINS', () => {

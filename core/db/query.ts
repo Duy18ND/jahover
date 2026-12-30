@@ -48,6 +48,14 @@ export async function getKanji(db: JahoverDb, literal: string): Promise<KanjiRec
   return (await db.kanji.get(literal)) ?? null;
 }
 
+/** Tra hàng loạt chữ Kanji trong một lượt đọc IndexedDB duy nhất (phục vụ badge Hán–Việt & lưới Chữ Hán). */
+export async function getKanjiBatch(db: JahoverDb, literals: readonly string[]): Promise<KanjiRecord[]> {
+  if (!literals.length) return [];
+  const unique = Array.from(new Set(literals));
+  const rows = await db.kanji.bulkGet(unique);
+  return rows.filter((row): row is KanjiRecord => row !== undefined);
+}
+
 /**
  * Lưu từ vào sổ từ cục bộ (FR-19).
  * Nếu trùng `[term+reading]` thì cập nhật nghĩa, câu ngữ cảnh, URL và thời điểm mới nhất.

@@ -424,4 +424,71 @@ describe('SidePanelView', () => {
     expect(aborted).toContain('ABORTED');
     expect(aborted).toContain('Phân tích lại');
   });
+
+  it('hiển thị đầy đủ Hiragana, Romaji, Giải thích từ vựng kèm Hán–Việt, Lưới Chữ Hán và Cách ghép ngữ pháp', () => {
+    const richResult: GrammarResult = {
+      ...SAMPLE_RESULT,
+      vocabulary: [
+        { word: '先生', baseForm: '先生', reading: 'せんせい', pos: 'Danh từ', meaning: 'thầy cô, giáo viên' },
+        { word: '褒められて', baseForm: '褒める', reading: 'ほめられて', pos: 'Động từ nhóm 2 · bị động', meaning: 'được khen' },
+      ],
+      patterns: [
+        {
+          pattern: '～られる（受身）',
+          jlpt: 'N4',
+          meaning: 'được, bị (ai đó làm gì)',
+          formation: 'Động từ nhóm 2 bỏ る + られる',
+          explanation: '褒める chuyển thành 褒められる.',
+          example: '母に褒められた。 — Tôi được mẹ khen.',
+        },
+      ],
+    };
+
+    const html = renderView(
+      {
+        status: 'done',
+        requestId: 'deep-1',
+        sentence: SAMPLE_SENTENCE,
+        outcome: { kind: 'structured', result: richResult, model: 'gemini-flash-lite-latest', cached: false },
+      },
+      {
+        sentenceKanji: [
+          {
+            literal: '先',
+            hanViet: ['tiên'],
+            on: ['セン'],
+            kun: ['さき'],
+            meaningsEn: ['before'],
+            meaningsVi: ['trước'],
+            strokes: 6,
+            radical: 10,
+            components: [],
+            compounds: [],
+          },
+          {
+            literal: '生',
+            hanViet: ['sinh'],
+            on: ['セイ'],
+            kun: ['い.きる'],
+            meaningsEn: ['life'],
+            meaningsVi: ['sống, sinh'],
+            strokes: 5,
+            radical: 100,
+            components: [],
+            compounds: [],
+          },
+        ],
+      },
+    );
+
+    expect(html).toContain('せんせいに ほめられて、 うれしかったです。');
+    expect(html).toContain('sensei ni homerarete, ureshikattadesu.');
+    expect(html).toContain('TIÊN SINH');
+    expect(html).toContain('Giải thích từ vựng');
+    expect(html).toContain('Chi tiết Chữ Hán');
+    expect(html).toContain('Cách ghép:');
+    expect(html).toContain('Động từ nhóm 2 bỏ る + られる');
+    expect(html).toContain('Ví dụ:');
+    expect(html).not.toContain('[object Object]');
+  });
 });

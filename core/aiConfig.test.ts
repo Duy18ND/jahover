@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   DEFAULT_AI_CONFIG,
+  cleanApiKeyInput,
   clearStoredApiKey,
   consentForDraft,
+  discoverProviderModels,
   hasRequiredApiKey,
   isLocalProvider,
   needsPrivacyConsent,
@@ -220,6 +222,43 @@ describe('aiConfig', () => {
       'Gemini Flash',
     );
     expect(providerBadgeLabel(normalizeAIConfig({ provider: 'gemini', model: 'gemini-2.5-pro' }))).toBe('Gemini');
+    expect(providerBadgeLabel(normalizeAIConfig({ provider: 'gemini', model: 'gemini-flash-lite-latest' }))).toBe(
+      'Gemini Lite',
+    );
     expect(providerBadgeLabel(normalizeAIConfig({ provider: 'ollama' }))).toBe('Ollama');
+  });
+
+  it('tự làm sạch API key khi người dùng dán kèm dấu ngoặc kép, xuống dòng hoặc chữ Bearer', () => {
+    expect(cleanApiKeyInput('  "AIzaSy-123\r\n"  ')).toBe('AIzaSy-123');
+    expect(cleanApiKeyInput(" 'Bearer gsk_abc' ")).toBe('gsk_abc');
+    expect(normalizeAIConfig({ provider: 'gemini', apiKey: ' "AIzaSy-xyz" ' }).apiKey).toBe('AIzaSy-xyz');
+  });
+
+  it('discoverProviderModels lọc đúng model văn bản và gửi key qua header an toàn', async () => {
+    const secret = 'AIzaSy-DISCOVER-SECRET';
+    const fetchMock = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          models: [
+            { name: 'models/gemini-flash-latest', supportedGenerationMethods: ['generateContent'] },
+            { name: 'models/gemini-flash-lite-latest', supportedGenerationMethods: ['generateContent'] },
+            { name: 'models/gemini-embedding-001', supportedGenerationMethods: ['embedContent'] },
+            { name: 'models/gemini-2.5-flash-preview-tts', supportedGenerationMethods: ['generateContent'] },
+          ],
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      ),
+    );
+    const res = await discoverProviderModels(
+      normalizeAIConfig({ provider: 'gemini', apiKey: secret }),
+      { fetch: fetchMock as never },
+    );
+    expect(res).toEqual({
+      ok: true,
+      models: ['gemini-flash-lite-latest', 'gemini-flash-latest'],
+    });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).not.toContain(secret);
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(secret);
   });
 });

@@ -3,9 +3,11 @@ import {
   DEFAULT_AI_MODELS,
   OPTIONAL_PROVIDER_ORIGINS,
   PROVIDER_LABELS,
+  RECOMMENDED_MODELS,
   type AIConfig,
   type AIConfigValidationErrors,
   type ConnectionTestResult,
+  type DiscoverModelsResult,
 } from '../../core/aiConfig.ts';
 import type { DictionaryStatus } from '../../core/db/import.ts';
 import { MAX_CACHE_ENTRIES } from '../../core/grammar/cache.ts';
@@ -20,6 +22,11 @@ export type ConnectionUiState =
   | { kind: 'idle' }
   | { kind: 'testing' }
   | { kind: 'done'; result: ConnectionTestResult };
+
+export type ModelDiscoveryUiState =
+  | { kind: 'idle' }
+  | { kind: 'loading' }
+  | { kind: 'done'; result: DiscoverModelsResult };
 
 export interface StorageStats {
   dictVersion: string | null;
@@ -41,6 +48,7 @@ export interface OptionsViewProps {
   showApiKey: boolean;
   copiedOllamaCmd: boolean;
   connection: ConnectionUiState;
+  discovery?: ModelDiscoveryUiState;
   domainInput: string;
   domainError: string | null;
   hasJaVoice: boolean;
@@ -66,6 +74,8 @@ export interface OptionsViewProps {
   onCopyOllamaCommand: () => void;
   onSaveAI: () => void;
   onTestConnection: () => void;
+  onDiscoverModels?: () => void;
+  onApplyModelAndSave?: (model: string) => void;
   onResetPrivacyConsent: () => void;
   onResumeDictionary: () => void;
   onRequestConfirm: (action: ConfirmActionKind) => void;
@@ -405,10 +415,22 @@ export function OptionsView(props: OptionsViewProps) {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="inp-model" className="text-[13px] font-medium text-ink-primary">
-                    Tên Model
-                  </label>
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 max-w-[440px]">
+                    <label htmlFor="inp-model" className="text-[13px] font-medium text-ink-primary">
+                      Tên Model
+                    </label>
+                    {props.onDiscoverModels && (
+                      <button
+                        type="button"
+                        className={btnGhostSm}
+                        disabled={props.discovery?.kind === 'loading'}
+                        onClick={props.onDiscoverModels}
+                      >
+                        {props.discovery?.kind === 'loading' ? 'Đang quét model…' : 'Quét model khả dụng'}
+                      </button>
+                    )}
+                  </div>
                   <input
                     id="inp-model"
                     type="text"
@@ -417,7 +439,7 @@ export function OptionsView(props: OptionsViewProps) {
                     spellCheck={false}
                     aria-invalid={aiErrors.model ? 'true' : 'false'}
                     aria-describedby={aiErrors.model ? 'err-model' : 'hint-model'}
-                    className={`${inputBase} max-w-[360px] font-[family-name:var(--font-mono)]`}
+                    className={`${inputBase} max-w-[440px] font-[family-name:var(--font-mono)]`}
                   />
                   {aiErrors.model ? (
                     <p id="err-model" role="alert" className="m-0 text-xs text-[var(--status-danger-fg)]">
@@ -430,9 +452,78 @@ export function OptionsView(props: OptionsViewProps) {
                         {DEFAULT_AI_MODELS[aiDraft.provider]}
                       </code>
                       {aiDraft.provider === 'gemini'
-                        ? ' (dùng Flash chuẩn để đọc đúng hơn Flash-Lite).'
+                        ? ' (tự động chuyển model dự phòng khi một model hết 20 lượt/ngày).'
                         : '.'}
                     </p>
+                  )}
+
+                  <div className="flex flex-wrap gap-1.5 pt-0.5 max-w-[540px]" aria-label="Model gợi ý chọn nhanh">
+                    {RECOMMENDED_MODELS[aiDraft.provider].map((preset) => {
+                      const active = aiDraft.model.trim() === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          title={preset.note}
+                          aria-pressed={active}
+                          onClick={() => props.onChangeModel(preset.id)}
+                          className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs transition-colors ${focusRing} ${
+                            active
+                              ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] font-semibold text-[var(--accent-subtle-fg)]'
+                              : 'border-line-subtle bg-surface-2 text-ink-secondary hover:border-line-default hover:text-ink-primary'
+                          }`}
+                        >
+                          <span>{preset.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {props.discovery?.kind === 'done' && (
+                    <div
+                      role={props.discovery.result.ok ? 'region' : 'alert'}
+                      aria-label="Danh sách model quét được"
+                      className={`mt-1 max-w-[540px] rounded-md border p-2.5 text-xs ${
+                        props.discovery.result.ok
+                          ? 'border-line-subtle bg-surface-2 text-ink-primary'
+                          : 'border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]'
+                      }`}
+                    >
+                      {props.discovery.result.ok ? (
+                        props.discovery.result.models.length === 0 ? (
+                          <p className="m-0 text-ink-secondary">
+                            Không tìm thấy model văn bản nào trên nguồn này.
+                          </p>
+                        ) : (
+                          <div className="flex flex-col gap-1.5">
+                            <p className="m-0 font-medium text-ink-secondary">
+                              Tìm thấy {props.discovery.result.models.length} model khả dụng (bấm để chọn):
+                            </p>
+                            <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
+                              {props.discovery.result.models.slice(0, 24).map((id) => {
+                                const active = aiDraft.model.trim() === id;
+                                return (
+                                  <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => props.onChangeModel(id)}
+                                    className={`rounded border px-2 py-0.5 font-[family-name:var(--font-mono)] text-[11px] transition-colors ${focusRing} ${
+                                      active
+                                        ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] font-semibold text-[var(--accent-subtle-fg)]'
+                                        : 'border-line-subtle bg-surface-1 text-ink-primary hover:border-line-default'
+                                    }`}
+                                  >
+                                    {id}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )
+                      ) : (
+                        <p className="m-0">{props.discovery.result.message}</p>
+                      )}
+                    </div>
                   )}
                 </div>
 
@@ -559,26 +650,54 @@ export function OptionsView(props: OptionsViewProps) {
                 {connection.kind === 'done' && (
                   <div
                     role={connection.result.ok ? 'status' : 'alert'}
-                    className={`rounded-md border border-l-[3px] p-3 text-[13px] leading-[1.5] ${
+                    className={`rounded-md border border-l-[3px] p-3 text-[13px] leading-[1.5] flex flex-col gap-1.5 ${
                       connection.result.ok
                         ? 'border-[var(--status-success-border)] border-l-[var(--status-success-fg)] bg-[var(--status-success-bg)] text-[var(--status-success-fg)]'
                         : 'border-[var(--status-danger-border)] border-l-[var(--status-danger-fg)] bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]'
                     }`}
                   >
                     {connection.result.ok ? (
-                      <p className="m-0 tabular-nums">
-                        <strong>Kết nối thành công</strong> · Model{' '}
-                        <code className="font-[family-name:var(--font-mono)]">
-                          {connection.result.model}
-                        </code>{' '}
-                        · {connection.result.latencyMs} ms
-                      </p>
+                      <>
+                        <p className="m-0 tabular-nums">
+                          <strong>Kết nối thành công</strong> · Model{' '}
+                          <code className="font-[family-name:var(--font-mono)]">
+                            {connection.result.model}
+                          </code>{' '}
+                          · {connection.result.latencyMs} ms
+                        </p>
+                        {connection.result.usedFallback && connection.result.requestedModel && (
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
+                            <span>
+                              Model <code className="font-[family-name:var(--font-mono)]">{connection.result.requestedModel}</code> đang hết hạn mức tạm thời — JAHOVER đã tự chuyển sang model dự phòng{' '}
+                              <code className="font-[family-name:var(--font-mono)]">{connection.result.model}</code>.
+                            </span>
+                            {props.onApplyModelAndSave && (
+                              <button
+                                type="button"
+                                className={btnSecondarySm}
+                                onClick={() => {
+                                  if (connection.result.ok) props.onApplyModelAndSave?.(connection.result.model);
+                                }}
+                              >
+                                Đặt {connection.result.model} làm model chính
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </>
                     ) : (
                       <>
                         <p className="m-0 font-semibold">
                           Kiểm tra kết nối thất bại ({connection.result.errorCode})
                         </p>
-                        <p className="mt-1 mb-0">{connection.result.message}</p>
+                        <p className="m-0">{connection.result.message}</p>
+                        {connection.result.errorCode === 'RATE_LIMITED' && (
+                          <p className="m-0 text-xs opacity-90">
+                            Gợi ý: Thử bấm một model khác ở hàng gợi ý phía trên (như{' '}
+                            <code className="font-[family-name:var(--font-mono)]">gemini-flash-lite-latest</code> hoặc{' '}
+                            <code className="font-[family-name:var(--font-mono)]">gemini-3-flash-preview</code>), hoặc dùng Groq / Ollama cục bộ.
+                          </p>
+                        )}
                       </>
                     )}
                   </div>

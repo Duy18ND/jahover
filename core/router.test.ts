@@ -199,6 +199,12 @@ describe('createMessageRouter — định tuyến và bảo mật', () => {
     const missingKanji = await router.handle({ type: 'KANJI_GET', literal: '龍' }, TRUSTED);
     expect(missingKanji).toEqual({ success: true, data: null, message: '' });
 
+    const batchKanji = await router.handle({ type: 'KANJI_BATCH', literals: ['食', '龍', '食'] }, TRUSTED);
+    expect(batchKanji).toEqual({ success: true, data: [SAMPLE_KANJI], message: '' });
+
+    const invalidBatch = await router.handle({ type: 'KANJI_BATCH', literals: ['食べ'] }, TRUSTED);
+    expect(invalidBatch).toMatchObject({ success: false, errorCode: 'INVALID_INPUT' });
+
     const saveRes = await router.handle(
       {
         type: 'WORD_SAVE',

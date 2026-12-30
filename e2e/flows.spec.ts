@@ -102,6 +102,99 @@ test.describe('Bôi đen và ngữ pháp', () => {
     expect(await panel.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
+  test('Modal nổi v0.3: tự sổ khi dừng chuột không cần giữ Shift, chuyển Từ / Cụm ↔ Cả câu ngay trên trang & đồng bộ cache Side Panel', async ({
+    web,
+    ext,
+    ai,
+    context,
+    id,
+  }) => {
+    ai.reply = JSON.stringify({
+      natural: 'Thứ không ăn được là món sushi.',
+      literal: 'Thứ đã không thể ăn là sushi.',
+      chunks: [
+        { text: '食べられなかったのは', reading: 'たべられなかったのは', role: 'Chủ đề' },
+        { text: '寿司です。', reading: 'すしです', role: 'Vị ngữ' },
+      ],
+      vocabulary: [
+        {
+          word: '食べられなかった',
+          baseForm: '食べる',
+          reading: 'たべられなかった',
+          pos: 'Động từ nhóm 2 · khả năng phủ định quá khứ',
+          meaning: 'đã không thể ăn được',
+        },
+        {
+          word: '寿司',
+          baseForm: '寿司',
+          reading: 'すし',
+          pos: 'Danh từ',
+          meaning: 'món sushi',
+        },
+      ],
+      particles: [{ particle: 'は', function: 'nêu chủ đề được nhấn mạnh' }],
+      patterns: [
+        {
+          pattern: '～のは～だ',
+          jlpt: 'N4',
+          meaning: 'cái mà... chính là...',
+          formation: 'Mệnh đề thể thường + のは + Danh từ + だ/です',
+          explanation: 'Danh từ hóa mệnh đề trước bằng の để nhấn mạnh phần thông tin ở vị ngữ.',
+          example: '大切なのは健康です。 — Điều quan trọng là sức khỏe.',
+        },
+      ],
+      nuance: 'Câu giải thích lịch sự với đuôi です.',
+    });
+
+    await setAIConfig(ext, { provider: 'ollama', model: 'mock', baseUrl: ai.baseUrl });
+
+    // 1. Dừng chuột tự nhiên (~300ms) KHÔNG giữ phím Shift -> Modal nổi tự mở ở tab Từ / Cụm
+    const box = (await web.locator('#verb').boundingBox())!;
+    await web.mouse.move(box.x + 12, box.y + box.height / 2);
+    const popup = web.locator('.jh-popup');
+    await expect(popup.locator('.jh-headword').first()).toHaveText('食べる');
+    await expect(popup.locator('.jh-romaji').first()).toHaveText('taberu');
+    await expect(popup.locator('.jh-badge-seal').first()).toContainText(/THỰC/i);
+    await expect(popup.getByRole('tab', { name: 'Từ / Cụm' })).toHaveAttribute('aria-selected', 'true');
+
+    // 2. Chuyển sang tab Cả câu ngay bên trong Modal nổi trên trang -> hiện đầy đủ Hiragana, Romaji, Dịch ngữ cảnh, Từ vựng, Chữ Hán, Ngữ pháp
+    await popup.getByRole('tab', { name: 'Cả câu' }).click();
+    await expect(popup.getByText('Thứ không ăn được là món sushi.')).toBeVisible();
+    await expect(popup.getByText('Theo ngữ cảnh bài đọc')).toBeVisible();
+    await expect(popup.getByText('たべられなかったのは すしです。')).toBeVisible();
+    await expect(popup.getByText('～のは～だ')).toBeVisible();
+    expect(ai.requests).toHaveLength(1);
+    expect(ai.requests[0]).toContain('食べられなかったのは寿司です。');
+
+    // 3. Bấm mở sang Side Panel -> lấy ngay từ cache không gọi AI lần hai, không tràn 320px
+    await popup.getByRole('button', { name: 'Phân tích ngữ pháp ↗' }).click();
+    const panel = await openPanelTab(context, id);
+    await expect(panel.getByText('Từ cache')).toBeVisible();
+    expect(ai.requests).toHaveLength(1);
+    await panel.getByRole('button', { name: 'Xem chi tiết chữ Hán 食' }).click();
+    await expect(panel.getByRole('button', { name: 'Thu gọn chi tiết chữ Hán' })).toBeVisible();
+    expect(await panel.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('ấn đúp (dblclick) vào từ Katakana mở thẳng Modal gọn (không hiện thanh Dịch nhanh), bao khung từ & kèm Chữ Hán + Ngữ pháp câu + trỏ tiếp sang từ khác mượt', async ({
+    web,
+  }) => {
+    await web.locator('#radio').dblclick();
+    await expect(web.getByRole('button', { name: 'Dịch nhanh' })).toHaveCount(0);
+
+    const popup = web.locator('.jh-popup');
+    await expect(popup.locator('.jh-headword').first()).toHaveText('ラジオ');
+    await expect(web.locator('.jh-highlight-rect').first()).toBeVisible();
+    await expect(popup.getByText('Chữ Hán trong câu')).toBeVisible();
+    await expect(popup.getByText('Ngữ pháp trong câu')).toBeVisible();
+    await expect(popup.getByRole('button', { name: 'Dịch & giải thích Cả câu →' })).toBeVisible();
+
+    // Sau khi click đúp, trỏ chuột tự nhiên sang động từ #verb vẫn bao khung & cập nhật Modal mượt mà
+    const verbBox = (await web.locator('#verb').boundingBox())!;
+    await web.mouse.move(verbBox.x + 12, verbBox.y + verbBox.height / 2);
+    await expect(popup.locator('.jh-headword').first()).toHaveText('食べる');
+  });
+
   test('đoạn trên 500 ký tự báo TEXT_TOO_LONG, không có nút phân tích', async ({ web }) => {
     await selectText(web, '#long');
     await expect(web.getByText(/Quá giới hạn 500 ký tự/)).toBeVisible();

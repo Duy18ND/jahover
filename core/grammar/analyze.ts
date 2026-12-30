@@ -48,16 +48,17 @@ export function createGrammarAnalyzer<T>({ db, provider, model, prompt }: Gramma
       if (result === null) return { kind: 'raw', text: reply.text, model };
     }
 
+    const activeModel = reply.model || model;
     const now = Date.now();
     await writeGrammarCache(db, {
       hash,
       sentence: normalizeSentence(sentence),
       result,
-      model,
+      model: activeModel,
       promptVersion: prompt.version,
       createdAt: now,
       lastUsed: now,
     }).catch(() => {});
-    return { kind: 'structured', result, model, cached: false };
+    return { kind: 'structured', result, model: activeModel, cached: false };
   };
 }

@@ -1,6 +1,7 @@
 import { containsJapanese } from '../../core/japanese/chars.ts';
 import { MAX_GRAMMAR_SENTENCE } from '../../core/messages.ts';
 import { unionRects, type RectLike } from './position.ts';
+import { extractSentenceFromRange } from './scan.ts';
 
 export type SelectionEvaluation =
   | { kind: 'valid'; text: string; charCount: number; limit: number }
@@ -9,6 +10,8 @@ export type SelectionEvaluation =
 export interface PageSelection {
   evaluation: SelectionEvaluation;
   anchor: RectLike;
+  rects: RectLike[];
+  surroundingSentence: string;
 }
 
 /**
@@ -57,5 +60,8 @@ export function readPageSelection(shadowHost: Node | null): PageSelection | null
 
   const anchor = unionRects(rects);
   if (!anchor) return null;
-  return { evaluation, anchor };
+  const fallback = evaluation.kind === 'valid' ? evaluation.text : '';
+  const surroundingSentence =
+    evaluation.kind === 'valid' ? extractSentenceFromRange(sel.getRangeAt(0), fallback) : '';
+  return { evaluation, anchor, rects, surroundingSentence };
 }

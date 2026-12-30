@@ -1,6 +1,8 @@
 import type { KanjiRecord } from '../tools/data-pipeline/types.ts';
-import type { LookupResult } from './japanese/lookup.ts';
 import type { DictionaryStatus } from './db/import.ts';
+import type { GrammarResult } from './grammar/prompt.ts';
+import type { LookupResult } from './japanese/lookup.ts';
+import type { PhraseOfflineStudy } from './japanese/study.ts';
 import type { PageSettings } from './settings.ts';
 
 /** Các mã lỗi chuẩn theo SRS Chương 7, cộng thêm INVALID_INPUT cho kiểm đầu vào. */
@@ -46,9 +48,23 @@ export interface SaveWordResult {
   updated: boolean;
 }
 
+export interface PhraseStudyResult {
+  phrase: PhraseOfflineStudy;
+  kanji: KanjiRecord[];
+}
+
+export type SentenceAiStudyResult =
+  | { status: 'ok'; result: GrammarResult; sourceLabel: string; cached: boolean }
+  | { status: 'no_key' }
+  | { status: 'needs_consent'; destination: string }
+  | { status: 'error'; errorCode: ErrorCode; message: string };
+
 export type RuntimeMessage =
   | { type: 'LOOKUP'; text: string }
   | { type: 'KANJI_GET'; literal: string }
+  | { type: 'KANJI_BATCH'; literals: string[] }
+  | { type: 'PHRASE_STUDY'; text: string }
+  | { type: 'SENTENCE_AI_STUDY'; sentence: string; acceptConsent?: boolean }
   | { type: 'GRAMMAR_OPEN'; sentence: string }
   | { type: 'GRAMMAR_CANCEL'; requestId: string }
   | ({ type: 'WORD_SAVE' } & SaveWordPayload)
@@ -58,6 +74,9 @@ export type RuntimeMessage =
 export interface MessageResultMap {
   LOOKUP: LookupResult;
   KANJI_GET: KanjiRecord | null;
+  KANJI_BATCH: KanjiRecord[];
+  PHRASE_STUDY: PhraseStudyResult;
+  SENTENCE_AI_STUDY: SentenceAiStudyResult;
   GRAMMAR_OPEN: { requestId: string };
   GRAMMAR_CANCEL: { cancelled: boolean };
   WORD_SAVE: SaveWordResult;
@@ -66,6 +85,7 @@ export interface MessageResultMap {
 }
 
 export const MAX_LOOKUP_INPUT = 200;
+export const MAX_KANJI_BATCH = 40;
 export const MAX_GRAMMAR_SENTENCE = 500;
 const MAX_HOST_LENGTH = 255;
 const MAX_REQUEST_ID_LENGTH = 128;
@@ -125,6 +145,55 @@ export function parseRuntimeMessage(raw: unknown): ParseResult {
         return invalid('KANJI_GET yêu cầu đúng một ký tự.');
       }
       return { ok: true, message: { type: 'KANJI_GET', literal: raw.literal } };
+    }
+
+    case 'KANJI_BATCH': {
+      if (!Array.isArray(raw.literals) || raw.literals.length > MAX_KANJI_BATCH) {
+        return invalid(`KANJI_BATCH yêu cầu mảng tối đa ${MAX_KANJI_BATCH} ký tự.`);
+      }
+      const literals: string[] = [];
+      for (const item of raw.literals) {
+        if (typeof item !== 'string' || [...item].length !== 1) {
+          return invalid('Mỗi phần tử trong KANJI_BATCH phải là đúng một ký tự.');
+        }
+        literals.push(item);
+      }
+      return { ok: true, message: { type: 'KANJI_BATCH', literals } };
+    }
+
+    case 'PHRASE_STUDY': {
+      if (typeof raw.text !== 'string' || raw.text.trim().length === 0) {
+        return invalid('Thiếu cụm hoặc câu cần phân tích offline.');
+      }
+      if ([...raw.text].length > MAX_GRAMMAR_SENTENCE) {
+        return {
+          ok: false,
+          errorCode: 'TEXT_TOO_LONG',
+          message: `Đoạn chọn vượt quá giới hạn ${MAX_GRAMMAR_SENTENCE} ký tự.`,
+        };
+      }
+      return { ok: true, message: { type: 'PHRASE_STUDY', text: raw.text } };
+    }
+
+    case 'SENTENCE_AI_STUDY': {
+      if (typeof raw.sentence !== 'string' || raw.sentence.trim().length === 0) {
+        return invalid('Thiếu câu tiếng Nhật cần phân tích.');
+      }
+      if ([...raw.sentence].length > MAX_GRAMMAR_SENTENCE) {
+        return {
+          ok: false,
+          errorCode: 'TEXT_TOO_LONG',
+          message: `Đoạn chọn vượt quá giới hạn ${MAX_GRAMMAR_SENTENCE} ký tự.`,
+        };
+      }
+      return {
+        ok: true,
+        message: {
+          type: 'SENTENCE_AI_STUDY',
+          sentence: raw.sentence,
+          ...(raw.acceptConsent === true ? { acceptConsent: true } : {}),
+        },
+      };
     }
 
     case 'GRAMMAR_OPEN': {

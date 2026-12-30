@@ -1,21 +1,29 @@
-import { createElement, Fragment } from 'react';
+import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { browser } from 'wxt/browser';
 import tokensCss from '../../assets/tokens.css?inline';
 import type { DictionaryStatus } from '../../core/db/import.ts';
-import type { LookupResult } from '../../core/japanese/lookup.ts';
-import type { MessageResponse, MessageResultMap, SaveWordPayload, SaveWordResult } from '../../core/messages.ts';
+import type { LookupEntry, LookupResult } from '../../core/japanese/lookup.ts';
+import type {
+  MessageResponse,
+  MessageResultMap,
+  PhraseStudyResult,
+  SaveWordPayload,
+  SaveWordResult,
+  SentenceAiStudyResult,
+} from '../../core/messages.ts';
 import { DEFAULT_SETTINGS, settingsForHost, type PageSettings } from '../../core/settings.ts';
-import { HoverPopup, type PopupViewState } from './HoverPopup.tsx';
+import type { KanjiRecord } from '../../tools/data-pipeline/types.ts';
+import { HoverPopup, type PopupViewState, type StudyModalMode } from './HoverPopup.tsx';
 import type { KanjiRecordWithMeta, KanjiViewState } from './KanjiDrawer.tsx';
 import popupCss from './popup.css?inline';
+import { isKanjiChar } from './posLabels.ts';
 import { unionRects, type RectLike } from './position.ts';
-import { translateLocally } from './quickTranslate.ts';
-import type { ScanResult } from './scan.ts';
+import { prewarmLocalTranslator, translateLocally } from './quickTranslate.ts';
+import { expandNaturalPhraseLength, scanAt, type ScanResult } from './scan.ts';
 import { readPageSelection } from './selection.ts';
-import { SelectionBar, type SelectionBarState } from './SelectionBar.tsx';
 import { speakJapanese, subscribeJapaneseVoice } from './speech.ts';
-import { createHoverTrigger } from './trigger.ts';
+import { createHoverTrigger, type TriggerSource } from './trigger.ts';
 
 function isVerticalRange(range: Range | undefined): boolean {
   const el =
@@ -42,33 +50,91 @@ function collectRects(ranges: Range[]): RectLike[] {
   return rects;
 }
 
+function extractUniqueKanjiFromStrings(strings: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const str of strings) {
+    for (const ch of str) {
+      if (ch !== '々' && isKanjiChar(ch) && !seen.has(ch)) {
+        seen.add(ch);
+        out.push(ch);
+        if (out.length >= 36) return out;
+      }
+    }
+  }
+  return out;
+}
+
+function isInteractivePageElement(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(
+    target.closest(
+      'a[href], button, input, textarea, select, label, summary, [role="button"], [role="link"], [contenteditable="true"]',
+    ),
+  );
+}
+
+/** Khoảng đệm (ms) giữ Modal mở khi người dùng di chuột từ chữ Nhật vào trong Modal. */
+const HOVER_BRIDGE_GRACE_MS = 340;
+/** Khoảng trễ cực ngắn (ms) trước khi tự gọi AI trên vùng bôi đen câu dài (hủy ngay nếu người dùng bấm mở Side Panel). */
+const AUTO_SENTENCE_AI_DELAY_MS = 180;
+/** Khoảng trễ nhỏ (ms) để nạp trước Kanji/ngữ pháp câu khi giữ Shift trỏ nhanh mà không làm chậm benchmark hover liên tục. */
+const INSTANT_SENTENCE_PREFETCH_DELAY_MS = 110;
+
 export default defineContentScript({
   matches: ['<all_urls>'],
   main(ctx) {
     let settings = settingsForHost(DEFAULT_SETTINGS, location.hostname);
     let view: PopupViewState = { kind: 'hidden' };
     let kanjiView: KanjiViewState | null = null;
-    let selectionBar: SelectionBarState | null = null;
+    let entryKanji: KanjiRecord[] = [];
+    /** Chỉ bật khi người dùng chủ động bấm nút Ghim 📌 trên thanh đầu Modal. */
     let pinned = false;
+    /** Giữ Modal mở khi rời chuột ra khoảng trắng (sau click đúp / tô chuột / mở tab), nhưng VẪN cho phép trỏ chuột sang từ Nhật mới để tra tiếp mượt mà. */
+    let stickyOpen = false;
     let hasJaVoice = false;
     let savedIds = new Set<number>();
+    let savedVocabKeys = new Set<string>();
     let lastPointer = { x: 0, y: 0 };
     let lookupSeq = 0;
     let kanjiSeq = 0;
+    let sentenceSeq = 0;
     let translateAbort: AbortController | null = null;
+    let closeGraceTimer: ReturnType<typeof setTimeout> | undefined;
+    let autoAiTimer: ReturnType<typeof setTimeout> | undefined;
+    let sentencePrefetchTimer: ReturnType<typeof setTimeout> | undefined;
     let dictionaryTimer: number | undefined;
 
-    // Shadow DOM cô lập 2 chiều tuyệt đối: tạo lười khi lần đầu cần hiển thị popup.
     let host: HTMLDivElement | null = null;
     let reactRoot: Root | null = null;
+
+    const clearCloseGrace = () => {
+      if (closeGraceTimer !== undefined) {
+        clearTimeout(closeGraceTimer);
+        closeGraceTimer = undefined;
+      }
+    };
+
+    const clearAutoAiTimer = () => {
+      if (autoAiTimer !== undefined) {
+        clearTimeout(autoAiTimer);
+        autoAiTimer = undefined;
+      }
+    };
+
+    const clearSentencePrefetchTimer = () => {
+      if (sentencePrefetchTimer !== undefined) {
+        clearTimeout(sentencePrefetchTimer);
+        sentencePrefetchTimer = undefined;
+      }
+    };
 
     const ensureShadowUi = () => {
       if (reactRoot) return;
       host = document.createElement('div');
       host.setAttribute('data-jahover-root', '');
       const shadow = host.attachShadow({ mode: 'open' });
-      // Script của trang chạm được vào shadow root mở. Chặn cú bấm giả trước khi tới React, nếu không
-      // trang có thể tự lưu từ hoặc tự gửi câu tới AI bằng key của người dùng (NFR-06, NFR-07).
+      // Chặn cú bấm giả từ script của trang (NFR-06, NFR-07).
       shadow.addEventListener(
         'click',
         (event) => {
@@ -76,6 +142,9 @@ export default defineContentScript({
         },
         { capture: true },
       );
+      shadow.addEventListener('mouseenter', () => {
+        clearCloseGrace();
+      });
 
       const style = document.createElement('style');
       style.textContent = `${tokensCss}\n${popupCss}`;
@@ -88,17 +157,180 @@ export default defineContentScript({
     };
 
     const closePopup = () => {
+      clearCloseGrace();
+      clearAutoAiTimer();
+      clearSentencePrefetchTimer();
+      translateAbort?.abort();
+      translateAbort = null;
       lookupSeq++;
       kanjiSeq++;
+      sentenceSeq++;
       pinned = false;
+      stickyOpen = false;
       kanjiView = null;
+      entryKanji = [];
       if (view.kind === 'hidden') return;
       view = { kind: 'hidden' };
       render();
     };
 
+    const loadEntryKanji = async (seq: number, texts: readonly string[]) => {
+      const literals = extractUniqueKanjiFromStrings(texts);
+      if (!literals.length) {
+        entryKanji = [];
+        return;
+      }
+      try {
+        const reply = (await browser.runtime.sendMessage({
+          type: 'KANJI_BATCH',
+          literals,
+        })) as MessageResponse<KanjiRecord[]> | undefined;
+        if (seq !== lookupSeq || view.kind !== 'results') return;
+        entryKanji = reply?.success ? reply.data : [];
+        render();
+      } catch {
+        // Bỏ qua nếu nền bận.
+      }
+    };
+
+    const loadPhraseOffline = async (seq: number, phraseText: string) => {
+      try {
+        const reply = (await browser.runtime.sendMessage({
+          type: 'PHRASE_STUDY',
+          text: phraseText,
+        })) as MessageResponse<PhraseStudyResult> | undefined;
+        if (seq !== lookupSeq || view.kind !== 'results') return;
+        if (reply?.success) {
+          entryKanji = reply.data.kanji;
+          view = { ...view, phraseOffline: reply.data.phrase };
+          render();
+        }
+      } catch {
+        // Giữ nguyên dữ liệu từ điển sẵn có.
+      }
+    };
+
+    const runLocalTranslationForView = async (seq: number, textToTranslate: string) => {
+      translateAbort?.abort();
+      const controller = new AbortController();
+      translateAbort = controller;
+      const res = await translateLocally(textToTranslate, controller.signal);
+      if (controller.signal.aborted || seq !== lookupSeq || view.kind !== 'results') return;
+      if (res.ok) {
+        view = { ...view, localTranslation: { text: res.text, source: res.source } };
+        render();
+      }
+    };
+
+    const prefetchSentenceOffline = (seq: number, fullSentence: string) => {
+      const trimmed = fullSentence.trim();
+      if (!trimmed) return;
+      void browser.runtime
+        .sendMessage({ type: 'PHRASE_STUDY', text: trimmed })
+        .then((reply) => {
+          const res = reply as MessageResponse<PhraseStudyResult> | undefined;
+          if (seq !== lookupSeq || view.kind !== 'results') return;
+          if (res?.success) {
+            view = { ...view, sentenceOffline: res.data };
+            render();
+          }
+        })
+        .catch(() => {});
+    };
+
+    const triggerSentenceStudy = async (acceptConsent = false) => {
+      if (view.kind !== 'results') return;
+      const fullSentence = (view.getSentence?.() || view.sentence).trim();
+      if (!fullSentence) return;
+
+      const sSeq = ++sentenceSeq;
+      const lSeq = lookupSeq;
+      const alreadyHasSentenceOffline = Boolean(view.sentenceOffline);
+      view = { ...view, sentenceAi: { kind: 'loading' } };
+      render();
+
+      // 1. Tải tức thì từ vựng + chữ Hán offline của toàn câu (< 15 ms) nếu chưa nạp sẵn + dịch cục bộ nếu có
+      if (!alreadyHasSentenceOffline) {
+        void browser.runtime
+          .sendMessage({ type: 'PHRASE_STUDY', text: fullSentence })
+          .then((reply) => {
+            const res = reply as MessageResponse<PhraseStudyResult> | undefined;
+            if (sSeq !== sentenceSeq || lSeq !== lookupSeq || view.kind !== 'results') return;
+            if (res?.success) {
+              view = { ...view, sentenceOffline: res.data };
+              render();
+            }
+          })
+          .catch(() => {});
+      }
+
+      void runLocalTranslationForView(lSeq, fullSentence);
+
+      // 2. Gọi Background Service Worker phân tích ngữ cảnh bằng AI (khóa API giữ kín trong TRUSTED_CONTEXTS)
+      try {
+        const reply = (await browser.runtime.sendMessage({
+          type: 'SENTENCE_AI_STUDY',
+          sentence: fullSentence,
+          ...(acceptConsent ? { acceptConsent: true } : {}),
+        })) as MessageResponse<SentenceAiStudyResult> | undefined;
+        if (sSeq !== sentenceSeq || lSeq !== lookupSeq || view.kind !== 'results') return;
+        if (!reply || !reply.success) {
+          view = {
+            ...view,
+            sentenceAi: {
+              kind: 'error',
+              errorCode: reply?.errorCode ?? 'INTERNAL',
+              message: reply?.message || 'Không phân tích được câu lúc này.',
+            },
+          };
+          render();
+          return;
+        }
+        const data = reply.data;
+        if (data.status === 'ok') {
+          view = {
+            ...view,
+            sentenceAi: {
+              kind: 'ok',
+              result: data.result,
+              sourceLabel: data.sourceLabel,
+              cached: data.cached,
+            },
+          };
+        } else if (data.status === 'needs_consent') {
+          view = { ...view, sentenceAi: { kind: 'needs_consent', destination: data.destination } };
+        } else if (data.status === 'no_key') {
+          view = { ...view, sentenceAi: { kind: 'no_key' } };
+        } else {
+          view = { ...view, sentenceAi: { kind: 'error', errorCode: data.errorCode, message: data.message } };
+        }
+        render();
+      } catch {
+        if (sSeq !== sentenceSeq || lSeq !== lookupSeq || view.kind !== 'results') return;
+        view = {
+          ...view,
+          sentenceAi: { kind: 'error', errorCode: 'NETWORK', message: 'Không kết nối được nền mở rộng.' },
+        };
+        render();
+      }
+    };
+
+    const handleSwitchMode = (mode: StudyModalMode) => {
+      if (view.kind !== 'results' || view.mode === mode) return;
+      clearCloseGrace();
+      clearAutoAiTimer();
+      stickyOpen = true;
+      kanjiView = null;
+      view = { ...view, mode };
+      render();
+      if (mode === 'sentence' && view.sentenceAi.kind === 'idle') {
+        void triggerSentenceStudy(false);
+      }
+    };
+
     const handleSelectKanji = async (literal: string) => {
-      pinned = true;
+      clearCloseGrace();
+      stickyOpen = true;
       const seq = ++kanjiSeq;
       kanjiView = { kind: 'loading', literal };
       render();
@@ -135,26 +367,35 @@ export default defineContentScript({
         if (seq !== lookupSeq || !reply?.success || !reply.data.entries.length || view.kind !== 'results') return;
         kanjiSeq++;
         kanjiView = null;
+        entryKanji = [];
         savedIds = new Set();
         view = {
           ...view,
+          mode: 'phrase',
           matchedText: word,
           entries: reply.data.entries,
+          phraseOffline: null,
+          localTranslation: null,
         };
         render();
+        const headwords = reply.data.entries.map((e) =>
+          e.term.kanji.includes(e.form) ? e.form : (e.term.kanji[0] ?? e.form),
+        );
+        void loadEntryKanji(seq, headwords);
       } catch {
         // Giữ nguyên ngăn Kanji nếu không tra được từ ghép.
       }
     };
 
-    const handleSaveWord = async (termId: number, payload: SaveWordPayload) => {
+    const handleSaveWord = async (termId: number, payload: SaveWordPayload, vocabKey?: string) => {
       try {
         const res = (await browser.runtime.sendMessage({
           type: 'WORD_SAVE',
           ...payload,
         })) as MessageResponse<SaveWordResult> | undefined;
         if (res?.success) {
-          savedIds = new Set(savedIds).add(termId);
+          if (termId >= 0) savedIds = new Set(savedIds).add(termId);
+          if (vocabKey) savedVocabKeys = new Set(savedVocabKeys).add(vocabKey);
           render();
         }
       } catch {
@@ -162,123 +403,165 @@ export default defineContentScript({
       }
     };
 
-    const closeSelectionBar = () => {
-      translateAbort?.abort();
-      translateAbort = null;
-      if (!selectionBar) return;
-      selectionBar = null;
-      render();
-    };
-
-    const handleQuickTranslate = async () => {
-      if (!selectionBar || selectionBar.evaluation.kind !== 'valid') return;
-      translateAbort?.abort();
-      const controller = new AbortController();
-      translateAbort = controller;
-      const text = selectionBar.evaluation.text;
-      selectionBar = { ...selectionBar, translate: { kind: 'loading' } };
-      render();
-
-      const res = await translateLocally(text, controller.signal, (downloadPercent) => {
-        if (controller.signal.aborted || !selectionBar) return;
-        selectionBar = { ...selectionBar, translate: { kind: 'loading', downloadPercent } };
-        render();
-      });
-      if (controller.signal.aborted || !selectionBar) return;
-
-      if (res.ok) {
-        selectionBar = { ...selectionBar, translate: { kind: 'ready', text: res.text, source: res.source } };
-      } else if (res.reason === 'unavailable') {
-        selectionBar = { ...selectionBar, translate: { kind: 'unavailable', message: res.message } };
-      } else if (res.reason !== 'aborted') {
-        selectionBar = { ...selectionBar, translate: { kind: 'notice', message: res.message } };
-      }
-      render();
-    };
-
-    const handleAnalyzeGrammar = () => {
-      if (!selectionBar || selectionBar.evaluation.kind !== 'valid') return;
-      const sentence = selectionBar.evaluation.text;
-      // Gửi ngay trong thao tác bấm để background gọi sidePanel.open() đồng bộ (FR-14).
+    const handleAnalyzeFromPopup = (sentence: string) => {
+      const trimmed = sentence.trim();
+      if (!trimmed) return;
+      clearAutoAiTimer();
+      // Gọi ngay trong thao tác bấm để background mở Side Panel đồng bộ (FR-14).
       void browser.runtime
-        .sendMessage({ type: 'GRAMMAR_OPEN', sentence })
+        .sendMessage({ type: 'GRAMMAR_OPEN', sentence: trimmed })
         .then((reply) => {
           const res = reply as MessageResponse<{ requestId: string }> | undefined;
-          if (!selectionBar) return;
           if (res?.success) {
-            closeSelectionBar();
-          } else {
-            selectionBar = {
-              ...selectionBar,
-              translate: { kind: 'notice', message: res?.message || 'Không mở được Side Panel ngữ pháp.' },
-            };
-            render();
+            closePopup();
           }
         })
-        .catch(() => {
-          // Extension vừa tải lại.
-        });
+        .catch(() => {});
     };
 
-    const syncSelection = () => {
-      if (!settings.enabled) {
-        closeSelectionBar();
-        return;
-      }
+    /** Mở Modal nổi trực tiếp từ ấn đúp (double-click) hoặc tô chuột (bôi đen từ/cụm hay cả câu). */
+    const openFromSelection = async () => {
+      if (!settings.enabled) return;
       const next = readPageSelection(host);
-      if (!next) {
-        closeSelectionBar();
+      if (!next) return;
+
+      clearCloseGrace();
+      clearAutoAiTimer();
+      clearSentencePrefetchTimer();
+
+      if (next.evaluation.kind === 'too-long') {
+        stickyOpen = true;
+        kanjiView = null;
+        view = {
+          kind: 'too-long',
+          charCount: next.evaluation.charCount,
+          limit: next.evaluation.limit,
+          anchor: next.anchor,
+        };
+        render();
         return;
       }
-      // Không chồng chéo với popup hover đang mở.
-      if (!pinned && view.kind !== 'hidden') closePopup();
-      translateAbort?.abort();
-      translateAbort = null;
-      selectionBar = {
-        evaluation: next.evaluation,
+
+      const selectedText = next.evaluation.text;
+      const isSentenceSelection =
+        next.evaluation.charCount > 16 || /[。！？!?\n]/.test(selectedText);
+      const fullSentence = isSentenceSelection
+        ? selectedText
+        : (next.surroundingSentence || selectedText);
+      const initialMode: StudyModalMode = isSentenceSelection ? 'sentence' : 'phrase';
+
+      // Nếu đã mở sẵn đúng từ/cụm này rồi thì chỉ giữ mở & cập nhật vùng sáng tại chỗ (0 nháy).
+      if (
+        view.kind === 'results' &&
+        view.matchedText === selectedText &&
+        view.mode === initialMode
+      ) {
+        stickyOpen = true;
+        view = {
+          ...view,
+          sentence: fullSentence || view.sentence,
+          anchor: next.anchor,
+          highlights: next.rects,
+        };
+        render();
+        if (!view.sentenceOffline && fullSentence) {
+          prefetchSentenceOffline(lookupSeq, fullSentence);
+        }
+        return;
+      }
+
+      const seq = ++lookupSeq;
+      sentenceSeq++;
+      kanjiView = null;
+      entryKanji = [];
+      savedIds = new Set();
+      savedVocabKeys = new Set();
+      stickyOpen = true;
+
+      let entries: LookupEntry[] = [];
+      if (!isSentenceSelection) {
+        try {
+          const lookupReply = (await browser.runtime.sendMessage({
+            type: 'LOOKUP',
+            text: selectedText,
+          })) as MessageResponse<LookupResult> | undefined;
+          if (seq !== lookupSeq) return;
+          if (lookupReply?.success) entries = lookupReply.data.entries;
+        } catch {
+          // Tiếp tục với ghép cụm offline.
+        }
+      }
+
+      view = {
+        kind: 'results',
+        mode: initialMode,
+        matchedText: selectedText,
+        sentence: fullSentence,
+        entries,
+        phraseOffline: null,
+        localTranslation: null,
+        sentenceOffline: null,
+        sentenceAi: { kind: 'idle' },
         anchor: next.anchor,
-        translate: { kind: 'idle' },
+        highlights: next.rects,
+        vertical: false,
       };
       render();
+
+      if (initialMode === 'phrase') {
+        void loadPhraseOffline(seq, selectedText);
+        if (fullSentence && fullSentence !== selectedText) {
+          prefetchSentenceOffline(seq, fullSentence);
+        }
+        if (!entries[0] || entries[0].matchedLength < selectedText.length) {
+          void runLocalTranslationForView(seq, selectedText);
+        }
+      } else {
+        // Nạp tức thì từ vựng + chữ Hán offline của câu đã bôi đen (0 AI request).
+        prefetchSentenceOffline(seq, fullSentence);
+        void runLocalTranslationForView(seq, fullSentence);
+
+        // Chờ nhịp cực ngắn 180ms rồi tự gọi AI ngữ cảnh (nếu người dùng bấm mở Side Panel ngay thì hủy để không gọi trùng).
+        autoAiTimer = setTimeout(() => {
+          autoAiTimer = undefined;
+          if (seq === lookupSeq && view.kind === 'results' && view.mode === 'sentence') {
+            void triggerSentenceStudy(false);
+          }
+        }, AUTO_SENTENCE_AI_DELAY_MS);
+      }
     };
 
     const render = () => {
-      if (view.kind === 'hidden' && !selectionBar && !reactRoot) return;
+      if (view.kind === 'hidden' && !reactRoot) return;
       ensureShadowUi();
       reactRoot?.render(
-        createElement(
-          Fragment,
-          null,
-          createElement(HoverPopup, {
-            view,
-            kanji: kanjiView,
-            pinned,
-            hasJaVoice,
-            savedIds,
-            onTogglePin: () => {
-              pinned = !pinned;
-              render();
-            },
-            onClose: closePopup,
-            onSpeak: (text) => void speakJapanese(text),
-            onSaveWord: (termId, payload) => void handleSaveWord(termId, payload),
-            onSelectKanji: (literal) => void handleSelectKanji(literal),
-            onBackFromKanji: () => {
-              kanjiSeq++;
-              kanjiView = null;
-              render();
-            },
-            onLookupCompound: (word) => void handleLookupCompound(word),
-          }),
-          createElement(SelectionBar, {
-            state: selectionBar,
-            hasJaVoice,
-            onQuickTranslate: () => void handleQuickTranslate(),
-            onAnalyzeGrammar: handleAnalyzeGrammar,
-            onSpeak: (text) => void speakJapanese(text),
-            onClose: closeSelectionBar,
-          }),
-        ),
+        createElement(HoverPopup, {
+          view,
+          kanji: kanjiView,
+          entryKanji,
+          pinned,
+          hasJaVoice,
+          savedIds,
+          savedVocabKeys,
+          onSwitchMode: handleSwitchMode,
+          onAcceptAiConsent: () => void triggerSentenceStudy(true),
+          onRetrySentenceAi: () => void triggerSentenceStudy(false),
+          onTogglePin: () => {
+            pinned = !pinned;
+            render();
+          },
+          onClose: closePopup,
+          onSpeak: (text) => void speakJapanese(text),
+          onSaveWord: (termId, payload, vocabKey) => void handleSaveWord(termId, payload, vocabKey),
+          onSelectKanji: (literal) => void handleSelectKanji(literal),
+          onBackFromKanji: () => {
+            kanjiSeq++;
+            kanjiView = null;
+            render();
+          },
+          onLookupCompound: (word) => void handleLookupCompound(word),
+          onAnalyzeSentence: handleAnalyzeFromPopup,
+        }),
       );
     };
 
@@ -293,7 +576,6 @@ export default defineContentScript({
       }
     };
 
-    /** Cập nhật tiến trình khi popup "đang nạp" còn mở; nạp xong thì tra lại đúng chỗ đang trỏ. */
     const watchDictionary = (scan: ScanResult) => {
       clearInterval(dictionaryTimer);
       dictionaryTimer = ctx.setInterval(async () => {
@@ -306,7 +588,7 @@ export default defineContentScript({
         if (status.state !== 'importing') clearInterval(dictionaryTimer);
         if (status.state === 'ready') {
           pinned = false;
-          void handleScan(scan);
+          void handleScan(scan, 'instant');
           return;
         }
         view = { ...view, status };
@@ -314,17 +596,42 @@ export default defineContentScript({
       }, 1000);
     };
 
-    const handleScan = async (scan: ScanResult | null) => {
-      if (pinned) return;
+    const handleScan = async (
+      scan: ScanResult | null,
+      source: TriggerSource,
+      options: { expandPhrase?: boolean; stickyOnOpen?: boolean } = {},
+    ) => {
+      // Nếu người dùng đã bấm nút Ghim 📌 thủ công thì khóa cố định cho tới khi bỏ ghim hoặc bấm click đúp từ mới.
+      if (pinned && !options.stickyOnOpen) return;
+
       if (!scan) {
-        if (view.kind !== 'hidden') {
-          view = { kind: 'hidden' };
-          render();
+        if (view.kind !== 'hidden' && !stickyOpen && !pinned) {
+          if (source === 'dwell') {
+            clearCloseGrace();
+            closeGraceTimer = setTimeout(() => {
+              closeGraceTimer = undefined;
+              if (!pinned && !stickyOpen) closePopup();
+            }, HOVER_BRIDGE_GRACE_MS);
+          } else {
+            closePopup();
+          }
         }
         return;
       }
 
+      // Nếu đang có vùng chữ do người dùng chủ động kéo bôi đen câu dài thì không để sự kiện rê chuột vô tình ghi đè, trừ khi giữ phím Shift (instant) hoặc click đúp mới.
+      if (!options.stickyOnOpen && source === 'dwell' && stickyOpen) {
+        const activeSel = window.getSelection();
+        if (activeSel && !activeSel.isCollapsed && [...activeSel.toString().trim()].length > 16) {
+          return;
+        }
+      }
+
+      clearCloseGrace();
+      clearAutoAiTimer();
+      clearSentencePrefetchTimer();
       const seq = ++lookupSeq;
+      sentenceSeq++;
       let reply: MessageResponse<LookupResult> | undefined;
       try {
         reply = (await browser.runtime.sendMessage({
@@ -334,13 +641,13 @@ export default defineContentScript({
       } catch {
         return;
       }
-      if (seq !== lookupSeq || pinned) return;
+      if (seq !== lookupSeq || (pinned && !options.stickyOnOpen)) return;
 
       if (!reply) return;
       if (!reply.success) {
         if (reply.errorCode === 'DICT_NOT_READY') {
           const dictStatus = await readDictionaryStatus();
-          if (seq !== lookupSeq || pinned) return;
+          if (seq !== lookupSeq || (pinned && !options.stickyOnOpen)) return;
           const fallbackRanges = scan.ranges(Math.min(2, scan.text.length));
           const anchor = unionRects(collectRects(fallbackRanges)) ?? pointRect(lastPointer.x, lastPointer.y);
           view = {
@@ -357,27 +664,77 @@ export default defineContentScript({
 
       const { entries, matchedLength } = reply.data;
       if (!entries.length || matchedLength <= 0) {
-        if (view.kind !== 'hidden') {
-          view = { kind: 'hidden' };
-          render();
+        if (view.kind !== 'hidden' && !options.stickyOnOpen && !stickyOpen && !pinned) {
+          if (source === 'dwell') {
+            clearCloseGrace();
+            closeGraceTimer = setTimeout(() => {
+              closeGraceTimer = undefined;
+              if (!pinned && !stickyOpen) closePopup();
+            }, HOVER_BRIDGE_GRACE_MS);
+          } else {
+            closePopup();
+          }
         }
         return;
       }
 
-      const ranges = scan.ranges(matchedLength);
+      const spanLength =
+        options.expandPhrase || source === 'dwell'
+          ? expandNaturalPhraseLength(scan.text, matchedLength)
+          : matchedLength;
+      const matchedText = scan.text.slice(0, spanLength);
+      const ranges = scan.ranges(spanLength);
       const highlights = collectRects(ranges);
       const anchor = unionRects(highlights) ?? pointRect(lastPointer.x, lastPointer.y);
       savedIds = new Set();
+      savedVocabKeys = new Set();
+      kanjiView = null;
+      entryKanji = [];
+      stickyOpen = Boolean(options.stickyOnOpen);
+
+      const eagerFullSentence =
+        options.stickyOnOpen || source === 'dwell' ? (scan.sentence() || scan.text) : scan.text;
+
       view = {
         kind: 'results',
-        matchedText: scan.text.slice(0, matchedLength),
-        sentence: scan.text,
+        mode: 'phrase',
+        matchedText,
+        sentence: eagerFullSentence,
+        getSentence: () => scan.sentence(),
         entries,
+        phraseOffline: null,
+        localTranslation: null,
+        sentenceOffline: null,
+        sentenceAi: { kind: 'idle' },
         anchor,
         highlights,
         vertical: isVerticalRange(ranges[0]),
       };
       render();
+
+      if (spanLength > matchedLength) {
+        void loadPhraseOffline(seq, matchedText);
+      } else {
+        const headwords = entries.map((e) =>
+          e.term.kanji.includes(e.form) ? e.form : (e.term.kanji[0] ?? e.form),
+        );
+        void loadEntryKanji(seq, headwords);
+      }
+
+      if (options.stickyOnOpen || source === 'dwell') {
+        if (eagerFullSentence && eagerFullSentence !== matchedText) {
+          prefetchSentenceOffline(seq, eagerFullSentence);
+        }
+      } else {
+        sentencePrefetchTimer = setTimeout(() => {
+          sentencePrefetchTimer = undefined;
+          if (seq !== lookupSeq || view.kind !== 'results') return;
+          const resolvedSentence = scan.sentence() || scan.text;
+          if (resolvedSentence && resolvedSentence !== matchedText) {
+            prefetchSentenceOffline(seq, resolvedSentence);
+          }
+        }, INSTANT_SENTENCE_PREFETCH_DELAY_MS);
+      }
     };
 
     const refreshSettings = async () => {
@@ -388,32 +745,36 @@ export default defineContentScript({
         })) as MessageResponse<PageSettings> | undefined;
         if (reply?.success) settings = reply.data;
       } catch {
-        // Extension vừa được cập nhật: giữ cài đặt đang có.
+        // Giữ cài đặt đang có khi extension vừa tải lại.
       }
       if (!settings.enabled) {
         trigger.stop();
         closePopup();
-        closeSelectionBar();
       }
     };
 
+    prewarmLocalTranslator();
     const trigger = createHoverTrigger(
       () => settings,
-      (result) => void handleScan(result),
+      (result, source) => void handleScan(result, source),
+      (event) => Boolean(host && event.composedPath().includes(host)),
     );
 
     const stopVoiceWatch = subscribeJapaneseVoice((available) => {
       if (hasJaVoice === available) return;
       hasJaVoice = available;
-      if (view.kind !== 'hidden' || selectionBar) render();
+      if (view.kind !== 'hidden') render();
     });
 
-    // Bốn listener dưới bỏ qua sự kiện do script của trang tự phát (isTrusted = false).
     ctx.addEventListener(
       document,
       'mousemove',
       (event: MouseEvent) => {
         if (!event.isTrusted) return;
+        if (host && event.composedPath().includes(host)) {
+          clearCloseGrace();
+          return;
+        }
         lastPointer = { x: event.clientX, y: event.clientY };
         trigger.onMouseMove(event);
       },
@@ -425,9 +786,8 @@ export default defineContentScript({
       'keydown',
       (event: KeyboardEvent) => {
         if (!event.isTrusted) return;
-        if (event.key === 'Escape' && (view.kind !== 'hidden' || selectionBar)) {
+        if (event.key === 'Escape' && view.kind !== 'hidden') {
           closePopup();
-          closeSelectionBar();
           return;
         }
         trigger.onKeyDown(event);
@@ -435,14 +795,56 @@ export default defineContentScript({
       { passive: true, capture: true },
     );
 
+    // Ấn đúp (double-click) vào bất kỳ chữ Nhật nào: ưu tiên quét chính xác từ/cụm ngay dưới mũi chuột để Chrome không tự bôi lan cả câu dài và không bao giờ bị hụt.
+    ctx.addEventListener(
+      document,
+      'dblclick',
+      (event: MouseEvent) => {
+        if (!event.isTrusted || !settings.enabled || event.button !== 0) return;
+        if (host && event.composedPath().includes(host)) return;
+        if (isInteractivePageElement(event.target)) return;
+        lastPointer = { x: event.clientX, y: event.clientY };
+        trigger.stop();
+
+        setTimeout(() => {
+          const sel = readPageSelection(host);
+          const selValid =
+            sel &&
+            sel.evaluation.kind === 'valid' &&
+            sel.evaluation.charCount <= 12 &&
+            !/[、。！？!?\n]/.test(sel.evaluation.text);
+
+          if (selValid) {
+            void openFromSelection();
+            return;
+          }
+
+          const scan = scanAt(event.clientX, event.clientY);
+          if (scan) {
+            // Xóa vùng bôi xanh quá dài của trình duyệt nếu Chrome tự chọn lan quá 12 chữ tiếng Nhật không dấu cách
+            if (sel) {
+              window.getSelection()?.removeAllRanges();
+            }
+            void handleScan(scan, 'dwell', { expandPhrase: true, stickyOnOpen: true });
+            return;
+          }
+          if (sel) {
+            void openFromSelection();
+          }
+        }, 0);
+      },
+      { passive: true, capture: true },
+    );
+
+    // Tô chuột kéo rê (drag-select, detail <= 1) hoặc bấm 3 lần chọn cả câu (detail >= 3): mở thẳng Modal.
+    // Nhường detail === 2 hoàn toàn cho listener `dblclick` ở trên để không bao giờ đua (race) 2 luồng.
     ctx.addEventListener(
       document,
       'mouseup',
       (event: MouseEvent) => {
-        if (!event.isTrusted) return;
+        if (!event.isTrusted || event.detail === 2) return;
         if (host && event.composedPath().includes(host)) return;
-        // Chờ trình duyệt hoàn tất cập nhật Selection sau mouseup.
-        setTimeout(syncSelection, 0);
+        setTimeout(() => void openFromSelection(), 0);
       },
       { passive: true, capture: true },
     );
@@ -454,26 +856,23 @@ export default defineContentScript({
         if (!event.isTrusted) return;
         if (event.key === 'Escape') return;
         if (host && event.composedPath().includes(host)) return;
-        if (event.shiftKey || event.key.startsWith('Arrow')) syncSelection();
+        if (event.shiftKey || event.key.startsWith('Arrow')) void openFromSelection();
       },
       { passive: true, capture: true },
     );
 
-    ctx.addEventListener(document, 'selectionchange', () => {
-      if (!selectionBar) return;
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed) closeSelectionBar();
-    });
-
-    // Bấm ra ngoài Shadow DOM host thì đóng popup và thanh bôi đen (FR-08, FR-12).
+    // Bấm chuột đơn ra ngoài vùng Modal: dừng bộ đếm hover (để không nảy Modal lên chặn cú click thứ 2 của click đúp) và đóng Modal cũ nếu đang mở.
     ctx.addEventListener(
       document,
-      'pointerdown',
-      (event: PointerEvent) => {
-        if (view.kind === 'hidden' && !selectionBar) return;
+      'mousedown',
+      (event: MouseEvent) => {
+        if (!event.isTrusted) return;
         if (host && event.composedPath().includes(host)) return;
-        closePopup();
-        closeSelectionBar();
+        trigger.stop();
+        if (event.detail >= 2) return;
+        if (view.kind !== 'hidden') {
+          closePopup();
+        }
       },
       { passive: true, capture: true },
     );
@@ -482,8 +881,16 @@ export default defineContentScript({
     ctx.addEventListener(
       window,
       'scroll',
-      () => {
-        if (!pinned && view.kind !== 'hidden') closePopup();
+      (event: Event) => {
+        if (host && event.target instanceof Node && host.contains(event.target)) return;
+        if (view.kind === 'hidden') return;
+        if (!pinned && !stickyOpen) {
+          closePopup();
+        } else if (view.kind === 'results' && view.highlights.length > 0) {
+          // Khi cuộn trang trong lúc Modal đang ghim/giữ mở, ẩn khung viền tọa độ cũ để khung không bị trôi lệch khỏi chữ.
+          view = { ...view, highlights: [] };
+          render();
+        }
       },
       { passive: true, capture: true },
     );
@@ -495,6 +902,9 @@ export default defineContentScript({
     ctx.onInvalidated(() => {
       trigger.stop();
       stopVoiceWatch();
+      clearCloseGrace();
+      clearAutoAiTimer();
+      clearSentencePrefetchTimer();
       translateAbort?.abort();
       reactRoot?.unmount();
       reactRoot = null;

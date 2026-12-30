@@ -6,6 +6,7 @@ import {
   DEFAULT_AI_CONFIG,
   clearStoredApiKey,
   consentForDraft,
+  discoverProviderModels,
   normalizeAIConfig,
   optionalOriginForProvider,
   resetPrivacyConsent,
@@ -33,6 +34,7 @@ import {
   ollamaCorsCommand,
   type ConfirmActionKind,
   type ConnectionUiState,
+  type ModelDiscoveryUiState,
   type OptionsTab,
   type StorageStats,
 } from './OptionsView.tsx';
@@ -95,6 +97,7 @@ export function OptionsApp() {
   const [showApiKey, setShowApiKey] = useState(false);
   const [copiedOllamaCmd, setCopiedOllamaCmd] = useState(false);
   const [connection, setConnection] = useState<ConnectionUiState>({ kind: 'idle' });
+  const [discovery, setDiscovery] = useState<ModelDiscoveryUiState>({ kind: 'idle' });
   const [domainInput, setDomainInput] = useState('');
   const [domainError, setDomainError] = useState<string | null>(null);
   const [hasJaVoice, setHasJaVoice] = useState(false);
@@ -214,6 +217,7 @@ export function OptionsApp() {
     setAiSavedNotice(null);
     setPermissionNotice(null);
     setConnection({ kind: 'idle' });
+    setDiscovery({ kind: 'idle' });
   };
 
   const handleSaveAI = async () => {
@@ -264,10 +268,45 @@ export function OptionsApp() {
     setConnection({ kind: 'testing' });
     const candidate = normalizeAIConfig({
       ...aiDraft,
-      privacyAcceptedProviders: savedAiConfig.privacyAcceptedProviders,
+      privacyAcceptedProviders: consentForDraft(savedAiConfig, aiDraft),
     });
     const result = await testAIConnection(candidate);
     setConnection({ kind: 'done', result });
+    if (result.ok && !isAiConfigEqual(candidate, savedAiConfig)) {
+      await browser.storage.local.set({ [AI_CONFIG_STORAGE_KEY]: candidate });
+      setSavedAiConfig(candidate);
+      setAiDraft(candidate);
+      setAiSavedNotice('Đã lưu cấu hình AI');
+    }
+  };
+
+  const handleDiscoverModels = async () => {
+    setPermissionNotice(null);
+    const granted = await ensureOptionalHostPermission(aiDraft.provider);
+    if (!granted) {
+      const origin = optionalOriginForProvider(aiDraft.provider);
+      setPermissionNotice(`Cần cấp quyền truy cập ${origin ?? aiDraft.provider} trước khi quét danh sách model.`);
+      return;
+    }
+    setDiscovery({ kind: 'loading' });
+    const candidate = normalizeAIConfig({
+      ...aiDraft,
+      privacyAcceptedProviders: savedAiConfig.privacyAcceptedProviders,
+    });
+    const result = await discoverProviderModels(candidate);
+    setDiscovery({ kind: 'done', result });
+  };
+
+  const handleApplyModelAndSave = async (model: string) => {
+    const next = normalizeAIConfig({
+      ...aiDraft,
+      model,
+      privacyAcceptedProviders: consentForDraft(savedAiConfig, { ...aiDraft, model }),
+    });
+    await browser.storage.local.set({ [AI_CONFIG_STORAGE_KEY]: next });
+    setSavedAiConfig(next);
+    setAiDraft(next);
+    setAiSavedNotice(`Đã đặt ${model} làm model chính`);
   };
 
   const handleResetPrivacyConsent = async () => {
@@ -328,6 +367,7 @@ export function OptionsApp() {
       showApiKey={showApiKey}
       copiedOllamaCmd={copiedOllamaCmd}
       connection={connection}
+      discovery={discovery}
       domainInput={domainInput}
       domainError={domainError}
       hasJaVoice={hasJaVoice}
@@ -368,6 +408,8 @@ export function OptionsApp() {
       onCopyOllamaCommand={() => void handleCopyOllamaCommand()}
       onSaveAI={() => void handleSaveAI()}
       onTestConnection={() => void handleTestConnection()}
+      onDiscoverModels={() => void handleDiscoverModels()}
+      onApplyModelAndSave={(model) => void handleApplyModelAndSave(model)}
       onResetPrivacyConsent={() => void handleResetPrivacyConsent()}
       onResumeDictionary={() => void browser.runtime.sendMessage({ type: 'DICT_ENSURE' }).catch(() => {})}
       onRequestConfirm={setPendingConfirm}

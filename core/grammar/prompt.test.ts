@@ -81,6 +81,35 @@ describe('kiểm kết quả ngữ pháp (FR-15)', () => {
   ])('bỏ cách đọc không khớp %s → %s', (text, value) => {
     expect(reading(text, value)).toBe('');
   });
+
+  it('nhận thêm vocabulary, formation, example của v5 và chặn triệt để lỗi [object Object]', () => {
+    const rich = parse({
+      ...valid(),
+      vocabulary: [
+        { word: '降っている', baseForm: '降る', reading: 'ふっている', pos: 'Động từ nhóm 1 · tiếp diễn', meaning: 'đang rơi' },
+        { word: '今日', baseForm: '今日', reading: 'きょう', pos: 'Danh từ', meaning: 'hôm nay' },
+        { word: '存在しない語', reading: 'そんざいしないご', pos: 'Danh từ', meaning: 'từ bịa ngoài câu' },
+      ],
+      patterns: [
+        {
+          pattern: '～ため（に）',
+          jlpt: 'N3',
+          meaning: 'vì, do',
+          formation: { formula: 'V (thể thường) + ため' },
+          explanation: 'Diễn tả nguyên nhân khách quan.',
+          example: '[object Object]',
+        },
+      ],
+    })!;
+
+    expect(rich.vocabulary).toEqual([
+      { word: '降っている', baseForm: '降る', reading: 'ふっている', pos: 'Động từ nhóm 1 · tiếp diễn', meaning: 'đang rơi' },
+      { word: '今日', reading: 'きょう', pos: 'Danh từ', meaning: 'hôm nay' },
+    ]);
+    expect(rich.patterns[0]?.formation).toBe('V (thể thường) + ため');
+    expect(rich.patterns[0]?.example).toBeUndefined();
+    expect(JSON.stringify(rich)).not.toContain('[object Object]');
+  });
 });
 
 describe('lời nhắc', () => {
@@ -90,6 +119,6 @@ describe('lời nhắc', () => {
 
   it('đổi lời nhắc hoặc lược đồ thì phải tăng version, nếu không cache cũ vẫn được dùng', () => {
     const hash = createHash('sha256').update(grammarPrompt.system + JSON.stringify(grammarPrompt.schema)).digest('hex');
-    expect([grammarPrompt.version, hash.slice(0, 12)]).toEqual(['4', '8c06716d4912']);
+    expect([grammarPrompt.version, hash.slice(0, 12)]).toEqual(['5', 'ea8a3137f770']);
   });
 });

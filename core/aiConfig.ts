@@ -1,5 +1,7 @@
 import type { ErrorCode } from './messages.ts';
+import { errorFromResponse, send } from './providers/http.ts';
 import { createAIProvider } from './providers/index.ts';
+import { DEFAULT_BASE_URLS } from './providers/openaiCompat.ts';
 import { ProviderError, type AIProvider, type ProviderConfig, type ProviderId } from './providers/types.ts';
 
 /**
@@ -16,6 +18,53 @@ export const DEFAULT_AI_MODELS: Record<ProviderId, string> = {
   groq: 'llama-3.3-70b-versatile',
   openrouter: 'google/gemini-2.5-flash',
   ollama: 'qwen2.5:7b',
+};
+
+export interface ModelPreset {
+  id: string;
+  label: string;
+  note: string;
+}
+
+/** Danh sách model gợi ý để chọn nhanh 1 chạm trong Trang Cài đặt. */
+export const RECOMMENDED_MODELS: Record<ProviderId, readonly ModelPreset[]> = {
+  gemini: [
+    {
+      id: 'gemini-flash-latest',
+      label: 'Gemini Flash (Mặc định)',
+      note: 'Độ chính xác cao · tự động chuyển dự phòng khi hết 20 lượt/ngày',
+    },
+    {
+      id: 'gemini-3-flash-preview',
+      label: 'Gemini 3 Flash Preview',
+      note: 'Thế hệ mới, phân tích sâu · hạn mức riêng',
+    },
+    {
+      id: 'gemini-flash-lite-latest',
+      label: 'Gemini Flash-Lite',
+      note: 'Hạn mức miễn phí cao & tốc độ nhanh (~3–4s)',
+    },
+    {
+      id: 'gemini-2.5-flash-lite',
+      label: 'Gemini 2.5 Flash-Lite',
+      note: 'Ổn định, hạn mức ngày rộng cho học liên tục',
+    },
+  ],
+  groq: [
+    { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B', note: 'Phân tích chi tiết, tốc độ rất nhanh' },
+    { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B', note: 'Hiểu tiếng Nhật & tiếng Việt tốt' },
+    { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B Instant', note: 'Siêu nhanh, hạn mức rộng' },
+  ],
+  openrouter: [
+    { id: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash', note: 'Độ chính xác cao cho ngữ pháp Nhật' },
+    { id: 'deepseek/deepseek-chat-v3-0324:free', label: 'DeepSeek V3 (Free)', note: 'Miễn phí trên OpenRouter' },
+    { id: 'qwen/qwen-2.5-72b-instruct', label: 'Qwen 2.5 72B', note: 'Mạnh về Hán tự & ngữ cảnh Đông Á' },
+  ],
+  ollama: [
+    { id: 'qwen2.5:7b', label: 'Qwen 2.5 7B', note: 'Khuyên dùng cho máy ≥ 8 GB RAM' },
+    { id: 'qwen2.5:3b', label: 'Qwen 2.5 3B', note: 'Nhẹ, chạy mượt trên laptop phổ thông' },
+    { id: 'gemma3:4b', label: 'Gemma 3 4B', note: 'Gọn nhẹ, phản hồi nhanh offline' },
+  ],
 };
 
 export const PROVIDER_LABELS: Record<ProviderId, string> = {
@@ -46,6 +95,23 @@ function isProviderId(value: unknown): value is ProviderId {
   return typeof value === 'string' && (PROVIDER_IDS as readonly string[]).includes(value);
 }
 
+/**
+ * Làm sạch khóa API khi người dùng sao chép thừa khoảng trắng, xuống dòng, dấu ngoặc kép hoặc tiền tố `Bearer `.
+ */
+export function cleanApiKeyInput(raw: string): string {
+  let cleaned = raw.trim().replace(/[\r\n]+/g, '');
+  if (
+    (cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+    (cleaned.startsWith("'") && cleaned.endsWith("'"))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  if (/^bearer\s+/i.test(cleaned)) {
+    cleaned = cleaned.replace(/^bearer\s+/i, '').trim();
+  }
+  return cleaned;
+}
+
 /** Chuẩn hóa dữ liệu đọc từ storage, luôn ra cấu hình hợp lệ với giá trị mặc định an toàn. */
 export function normalizeAIConfig(raw: unknown): AIConfig {
   const input = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
@@ -54,7 +120,7 @@ export function normalizeAIConfig(raw: unknown): AIConfig {
   const model = rawModel || DEFAULT_AI_MODELS[provider];
   // Ollama không dùng key; nguồn đám mây không dùng endpoint riêng. Bỏ phần thừa để key không đi nhầm nơi.
   const isOllama = provider === 'ollama';
-  const apiKey = !isOllama && typeof input.apiKey === 'string' ? input.apiKey.trim() : undefined;
+  const apiKey = !isOllama && typeof input.apiKey === 'string' ? cleanApiKeyInput(input.apiKey) : undefined;
   const baseUrl = isOllama && typeof input.baseUrl === 'string' ? input.baseUrl.trim() : undefined;
   const accepted = Array.isArray(input.privacyAcceptedProviders)
     ? Array.from(new Set(input.privacyAcceptedProviders.filter(isProviderId)))
@@ -178,7 +244,7 @@ export function validateAIConfig(
   if (!config.model.trim()) {
     errors.model = 'Tên model không được để trống.';
   }
-  if (options.requireApiKey && config.provider !== 'ollama' && !config.apiKey?.trim()) {
+  if (options.requireApiKey && config.provider !== 'ollama' && !cleanApiKeyInput(config.apiKey ?? '')) {
     errors.apiKey = `Hãy nhập khóa API ${PROVIDER_LABELS[config.provider]} trước khi kiểm tra kết nối.`;
   }
   if (config.provider === 'ollama' && config.baseUrl?.trim() && !isValidHttpUrl(config.baseUrl.trim())) {
@@ -188,7 +254,7 @@ export function validateAIConfig(
 }
 
 export type ConnectionTestResult =
-  | { ok: true; model: string; latencyMs: number }
+  | { ok: true; model: string; latencyMs: number; usedFallback?: boolean; requestedModel?: string }
   | { ok: false; errorCode: ErrorCode; message: string };
 
 export interface ConnectionTestDeps {
@@ -208,14 +274,16 @@ export async function testAIConnection(
   config: AIConfig,
   deps: ConnectionTestDeps = {},
 ): Promise<ConnectionTestResult> {
-  const errors = validateAIConfig(config, { requireApiKey: true });
+  const normalized = normalizeAIConfig(config);
+  const errors = validateAIConfig(normalized, { requireApiKey: true });
   if (errors.apiKey) return { ok: false, errorCode: 'NO_API_KEY', message: errors.apiKey };
   if (errors.model) return { ok: false, errorCode: 'INVALID_INPUT', message: errors.model };
   if (errors.baseUrl) return { ok: false, errorCode: 'INVALID_INPUT', message: errors.baseUrl };
 
-  const provider = (deps.createProvider ?? createAIProvider)(config);
+  const provider = (deps.createProvider ?? createAIProvider)(normalized);
   const controller = new AbortController();
-  const defaultTimeout = config.provider === 'ollama' ? OLLAMA_CONNECTION_TIMEOUT_MS : DEFAULT_CONNECTION_TIMEOUT_MS;
+  const defaultTimeout =
+    normalized.provider === 'ollama' ? OLLAMA_CONNECTION_TIMEOUT_MS : DEFAULT_CONNECTION_TIMEOUT_MS;
   const timeoutMs = deps.timeoutMs ?? defaultTimeout;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const startedAt = Date.now();
@@ -226,10 +294,18 @@ export async function testAIConnection(
       user: 'OK',
       signal: controller.signal,
     });
+    const actualModel = reply.model || normalized.model;
+    const usedFallback =
+      normalized.provider === 'gemini' &&
+      actualModel.toLowerCase() !== normalized.model.toLowerCase() &&
+      !(
+        normalized.model === 'gemini-flash-latest' && /^gemini-2\.5-flash$/i.test(actualModel)
+      );
     return {
       ok: true,
-      model: reply.model || config.model,
+      model: actualModel,
       latencyMs: Math.max(1, Date.now() - startedAt),
+      ...(usedFallback ? { usedFallback: true, requestedModel: normalized.model } : {}),
     };
   } catch (error) {
     if (error instanceof ProviderError) {
@@ -252,11 +328,126 @@ export async function testAIConnection(
   }
 }
 
+export type DiscoverModelsResult =
+  | { ok: true; models: string[] }
+  | { ok: false; errorCode: ErrorCode; message: string };
+
+const NON_TEXT_GEMINI_MODEL = /(embedding|imagen|veo|tts|audio|live|robotics|computer-use|aqa|learnlm)/i;
+
+/**
+ * Lấy danh sách model văn bản/chat đang khả dụng trực tiếp từ tài khoản API key hoặc máy chủ Ollama.
+ * Key chỉ truyền qua HTTP header, không bao giờ nằm trong URL hay thông báo lỗi.
+ */
+export async function discoverProviderModels(
+  config: AIConfig,
+  deps: { fetch?: typeof fetch; timeoutMs?: number } = {},
+): Promise<DiscoverModelsResult> {
+  const normalized = normalizeAIConfig(config);
+  if (normalized.provider !== 'ollama' && !normalized.apiKey) {
+    return {
+      ok: false,
+      errorCode: 'NO_API_KEY',
+      message: `Hãy nhập khóa API ${PROVIDER_LABELS[normalized.provider]} trước khi quét danh sách model.`,
+    };
+  }
+  if (normalized.provider === 'ollama' && normalized.baseUrl && !isValidHttpUrl(normalized.baseUrl)) {
+    return {
+      ok: false,
+      errorCode: 'INVALID_INPUT',
+      message: 'Địa chỉ endpoint phải bắt đầu bằng http:// hoặc https://.',
+    };
+  }
+
+  const request = deps.fetch ?? fetch;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), deps.timeoutMs ?? DEFAULT_CONNECTION_TIMEOUT_MS);
+
+  try {
+    if (normalized.provider === 'gemini') {
+      const response = await send(
+        'Gemini',
+        request,
+        'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+        {
+          method: 'GET',
+          headers: { 'x-goog-api-key': normalized.apiKey! },
+          signal: controller.signal,
+        },
+      );
+      if (!response.ok) {
+        const err = await errorFromResponse('Gemini', response, controller.signal);
+        return { ok: false, errorCode: err.errorCode, message: err.message };
+      }
+      const data = (await response.json()) as {
+        models?: { name?: string; supportedGenerationMethods?: string[] }[];
+      };
+      const models = (data.models ?? [])
+        .filter(
+          (item) =>
+            typeof item.name === 'string' &&
+            /gemini/i.test(item.name) &&
+            !NON_TEXT_GEMINI_MODEL.test(item.name) &&
+            (!item.supportedGenerationMethods || item.supportedGenerationMethods.includes('generateContent')),
+        )
+        .map((item) => item.name!.replace(/^models\//, ''))
+        .sort((a, b) => {
+          const score = (id: string) =>
+            id === 'gemini-flash-lite-latest'
+              ? 0
+              : id === 'gemini-3-flash-preview'
+                ? 1
+                : id === 'gemini-flash-latest'
+                  ? 2
+                  : /flash/i.test(id)
+                    ? 3
+                    : 4;
+          return score(a) - score(b) || a.localeCompare(b);
+        });
+      return { ok: true, models: Array.from(new Set(models)) };
+    }
+
+    const customUrl = normalized.provider === 'ollama' ? normalized.baseUrl?.trim() : undefined;
+    const baseUrl = (customUrl || DEFAULT_BASE_URLS[normalized.provider]).replace(/\/+$/, '');
+    const label = PROVIDER_LABELS[normalized.provider];
+    const response = await send(label, request, `${baseUrl}/models`, {
+      method: 'GET',
+      headers: {
+        ...(normalized.provider !== 'ollama' && normalized.apiKey
+          ? { authorization: `Bearer ${normalized.apiKey}` }
+          : {}),
+      },
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      const err = await errorFromResponse(label, response, controller.signal);
+      return { ok: false, errorCode: err.errorCode, message: err.message };
+    }
+    const data = (await response.json()) as { data?: { id?: string }[]; models?: { name?: string }[] };
+    const rawList = [
+      ...(data.data ?? []).map((item) => item.id),
+      ...(data.models ?? []).map((item) => item.name),
+    ].filter((id): id is string => typeof id === 'string' && id.trim().length > 0);
+    return { ok: true, models: Array.from(new Set(rawList)) };
+  } catch (error) {
+    if (error instanceof ProviderError) {
+      return { ok: false, errorCode: error.errorCode, message: error.message };
+    }
+    return {
+      ok: false,
+      errorCode: 'NETWORK',
+      message: 'Không tải được danh sách model từ nguồn AI. Kiểm tra mạng hoặc khóa API.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Nhãn ngắn cho badge nguồn AI trên header Side Panel (phù hợp bề rộng 320px). */
 export function providerBadgeLabel(config: AIConfig, activeModel?: string): string {
   const model = (activeModel || config.model).trim();
   switch (config.provider) {
     case 'gemini':
+      if (/lite/i.test(model)) return 'Gemini Lite';
       return /flash/i.test(model) ? 'Gemini Flash' : 'Gemini';
     case 'groq':
       return 'Groq';

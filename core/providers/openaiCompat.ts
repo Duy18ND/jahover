@@ -1,4 +1,4 @@
-import { errorFromStatus, readJson, send } from './http.ts';
+import { errorFromResponse, readJson, send } from './http.ts';
 import {
   ProviderError,
   type AIProvider,
@@ -64,7 +64,7 @@ export function createOpenAICompatProvider(
         signal,
       });
 
-      if (!response.ok) throw errorFromStatus(label, response.status);
+      if (!response.ok) throw await errorFromResponse(label, response, signal);
       const data = (await readJson(label, response, signal)) as ChatResponse;
       const choice = data.choices?.[0];
       const text = choice?.message?.content ?? '';

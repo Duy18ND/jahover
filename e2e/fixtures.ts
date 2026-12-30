@@ -12,6 +12,7 @@ const PAGE_HTML = `<!doctype html><html lang="ja"><meta charset="utf-8"><title>T
 <body style="margin:0;padding:24px;font:24px/2 serif">
 <p><span id="verb">食べられなかった</span>のは寿司です。</p>
 <p id="sentence">東京へ行くつもりです。</p>
+<p id="nhk">アムと<span id="radio">ラジオ</span>日本は、海外にお住まいの方々にニュースをお届けします。</p>
 <p id="latin">No Japanese here.</p>
 <button id="page-button">Nút của trang</button>
 <p id="long">${'日本語'.repeat(200)}</p>

@@ -61,6 +61,63 @@ describe('Gemini provider', () => {
     const blocked = vi.fn(async () => json({ promptFeedback: { blockReason: 'SAFETY' } }));
     expect(await codeOf(createAIProvider(configs[0]!, { fetch: blocked as never }).complete(req))).toBe('BAD_AI_OUTPUT');
   });
+
+  it('tự động chuyển sang model Gemini dự phòng khi model chính bị 429, 503 hoặc 404', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(json({ error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded' } }, 429))
+      .mockResolvedValueOnce(json({ error: { code: 503, message: 'Overloaded' } }, 503))
+      .mockResolvedValueOnce(
+        json({
+          modelVersion: 'gemini-flash-lite-latest',
+          candidates: [{ finishReason: 'STOP', content: { parts: [{ text: 'OK' }] } }],
+        }),
+      );
+    const ai = createAIProvider({ provider: 'gemini', model: 'gemini-flash-latest', apiKey: SECRET }, { fetch: fetchMock as never });
+    const out = await ai.complete(req);
+    expect(out).toEqual({ text: 'OK', model: 'gemini-flash-lite-latest' });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('HTTP 400 kèm API_KEY_INVALID báo đúng NO_API_KEY ngay lập tức và không thử model dự phòng, không lộ key', async () => {
+    const fetchMock = vi.fn(async () =>
+      json(
+        {
+          error: {
+            code: 400,
+            message: `API key not valid: ${SECRET}`,
+            status: 'INVALID_ARGUMENT',
+            details: [{ reason: 'API_KEY_INVALID' }],
+          },
+        },
+        400,
+      ),
+    );
+    const ai = createAIProvider({ provider: 'gemini', model: 'gemini-flash-latest', apiKey: SECRET }, { fetch: fetchMock as never });
+    const err = await ai.complete(req).catch((e: Error) => e);
+    expect(err).toBeInstanceOf(ProviderError);
+    expect((err as ProviderError).errorCode).toBe('NO_API_KEY');
+    expect((err as Error).message).not.toContain(SECRET);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('tắt thinkingBudget=0 trên model Gemini Flash 2.5/3/latest khi xuất JSON schema để phản hồi nhanh, tự thử lại nếu model preview trả HTTP 400', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(json({ error: { code: 400, message: 'Unknown name thinkingConfig' } }, 400))
+      .mockResolvedValueOnce(geminiOk('{"fast":true}'));
+    const ai = createAIProvider(
+      { provider: 'gemini', model: 'gemini-flash-latest', apiKey: SECRET },
+      { fetch: fetchMock as never },
+    );
+    const out = await ai.complete({ ...req, schema: { type: 'object' } });
+    expect(out.text).toBe('{"fast":true}');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const firstBody = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    const secondBody = JSON.parse((fetchMock.mock.calls[1] as unknown as [string, RequestInit])[1].body as string);
+    expect(firstBody.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+    expect(secondBody.generationConfig.thinkingConfig).toBeUndefined();
+  });
 });
 
 describe('Nhóm tương thích OpenAI', () => {
