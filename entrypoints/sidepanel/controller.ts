@@ -6,7 +6,7 @@ import {
 } from '../../core/aiConfig.ts';
 import type { JahoverDb } from '../../core/db/schema.ts';
 import { createGrammarAnalyzer, type GrammarAnalyze, type GrammarOutcome } from '../../core/grammar/analyze.ts';
-import { grammarCacheKey } from '../../core/grammar/cache.ts';
+import { grammarCacheKey, type GrammarHistoryItem } from '../../core/grammar/cache.ts';
 import { grammarPrompt, type GrammarResult } from '../../core/grammar/prompt.ts';
 import { connectGrammarPanel, type GrammarRequest, type WatchableStore } from '../../core/grammar/requests.ts';
 import { createGrammarSession, type GrammarSession, type GrammarState } from '../../core/grammar/session.ts';
@@ -41,6 +41,8 @@ export interface SidePanelController {
   cancelByUser(): void;
   /** Gọi lại phân tích cho câu gần nhất (khi gặp lỗi hoặc sau khi hủy). */
   retry(): void;
+  /** Mở lại một câu trong Lịch sử: không gọi AI, vẫn cho phép "Phân tích lại". */
+  showCachedEntry(item: GrammarHistoryItem): void;
   /** Bỏ qua cache của câu hiện tại và gọi AI phân tích lại từ đầu. */
   reanalyze(): Promise<void>;
   /** Quay về trạng thái trống sau khi đóng thông báo hủy. */
@@ -194,6 +196,24 @@ export function createSidePanelController({
       if (disposed) return;
       lastRequest = request;
       innerSession.start(request);
+    },
+
+    showCachedEntry(item) {
+      cancelInnerQuietly();
+      const request: GrammarRequest = {
+        requestId: crypto.randomUUID(),
+        sentence: item.sentence,
+        windowId,
+        createdAt: Date.now(),
+      };
+      lastRequest = request;
+      void db.grammar_cache.update(item.hash, { lastUsed: Date.now() }).catch(() => {});
+      emit({
+        status: 'done',
+        requestId: request.requestId,
+        sentence: item.sentence,
+        outcome: { kind: 'structured', result: item.result, model: item.model, cached: true },
+      });
     },
 
     dismissAborted() {

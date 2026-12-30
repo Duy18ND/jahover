@@ -1,7 +1,7 @@
-# PROGRESS · JAHOVER (file bàn giao, đọc file này trước; cập nhật 17/12/2026, giữ ≤ 30 dòng)
+# PROGRESS · JAHOVER (file bàn giao, đọc file này trước; cập nhật 30/12/2026)
 
 **Dự án:** Chrome Extension MV3 đọc tiếng Nhật cho người Việt: rê chuột tra từ/Kanji offline, bôi đen dịch nhanh, Side Panel giải thích ngữ pháp bằng AI, lưu từ + xuất CSV Anki.
-**Stack:** WXT, React 19, TypeScript, Tailwind v4, Dexie, Vitest. **Kiểm tra:** `npm test` (497 qua; chạy từ PowerShell, Git Bash sẽ lỗi) · `npm run typecheck` · `npm run test:e2e` (17 qua, tự build; NFR-01 p95 20,6ms, NFR-03 27,3s) · `npm run zip` (11.02 MB).
+**Stack:** WXT, React 19, TypeScript, Tailwind v4, Dexie, Vitest. **Kiểm tra:** `npm test` (525 qua; chạy từ PowerShell, Git Bash sẽ lỗi) · `npm run typecheck` · `npm run test:e2e` (19 qua, tự build; NFR-01 p95 15,6ms, NFR-03 22,5s) · `npm run zip` (11.10 MB).
 **Đọc thêm khi cần:** `docs/SRS_JAHOVER.docx` (yêu cầu FR), `DESIGN.md` (UI; Side Panel 8.4, Cài đặt 8.5), `docs/Phan_Cong_Team.xlsx` (việc T001–T032). Không đọc `data/`, `public/data/`, `.output/`, `node_modules/`, `.env`.
 
 ## Đã xong
@@ -17,13 +17,31 @@
 - T006 + T024: chốt bỏ nhãn JLPT offline MVP (`OptionsView.tsx`, `README.md`, `DESIGN.md`); đã thử thật **Ollama (`qwen2.5:3b` + `OLLAMA_ORIGINS`)** & **Gemini** trên `.output/chrome-mv3`, vá 2 lỗi thực tế ở `core/aiConfig.ts` (timeout Ollama `60s` cho cold-load, đổi mặc định Gemini `gemini-2.5-flash` 404 → `gemini-flash-latest`).
 - T010 + T011: dịch đủ **25.657/25.657 mục (100%)** (`0` lỗi, `dictVersion 0792156d2e91`), kiểm mẫu 200 mục (`docs/Cham_Mau_Dich_T011.xlsx`, `docs/Ra_soat_T011.md`): **178 Đúng · 19 Gượng · 3 Sai = 98,5% ĐẠT**, đã sửa cả 3 lỗi + `Manchester`, ghép `npm run data` + vá ổn định nạp IndexedDB (`schema.ts` relaxed, `background.ts` retry + keepAlive).
 - T031: nghiệm thu DoD **6/6 đạt** (`docs/Nghiem_thu_T031.md`), đã kiểm chứng nhập CSV thật vào collection `.anki2` bằng **engine Anki 26.11 chính thức** (`delimiter=COMMA`, giữ nguyên Nhật/Việt, không rò BOM; đã thêm lưu ý chọn Comma vào `README.md`).
-- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.02 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **32/32 việc Done (100%)**.
+- T032: đã viết `README.md`, 3 ảnh demo (`docs/demo/`), đóng gói `.output/jahover-0.1.0-chrome.zip` (11.06 MB). Excel (`docs/Phan_Cong_Team.xlsx`) đã đồng bộ **32/32 việc Done (100%)**.
+- Icon/Avatar: đã tạo bộ icon Sumi & Washi (`public/icon/{16,32,48,96,128}.png`), gắn `manifest.icons` trong `wxt.config.ts` và favicon cho `options`/`notebook`/`sidepanel`.
+- v0.2 (Gemini 4 Carbon High — ĐÃ XONG): (1) **Vá lỗi 429/API key:** `gemini.ts` tự chuyển model Gemini dự phòng (`gemini-3-flash-preview` → `gemini-flash-lite-latest` → `gemini-2.5-flash-lite`) khi gặp `429/503/404`, `http.ts` bắt đúng `400 API_KEY_INVALID` → `NO_API_KEY` không lộ key, `aiConfig.ts` tự làm sạch key + `discoverProviderModels`, `OptionsView/App` có chip chọn nhanh model, quét model từ key & tự lưu khi test kết nối thành công; (2) **Học cực chi tiết:** `core/japanese/{romaji,study}.ts` + `prompt.ts` v5 + `KANJI_BATCH` + `scan.sentence()` + nâng cấp `SidePanelView` & `HoverPopup` (Hiragana & Romaji cả câu, thẻ Từ vựng kèm Hán–Việt chuẩn, Lưới Chữ Hán 2 cột bấm mở rộng, Mẫu ngữ pháp kèm Cách ghép & Ví dụ chống `[object Object]`, nút *Học cả câu ↗* ngay trên popup). Đạt **519/519 unit test**, **18/18 E2E**, Visual QA sạch.
 
-## Việc tiếp
-- **Hoàn thành 100% (32/32 WBS).** Đã push `origin/master` (`e207e25`) và phát hành GitHub Release `v0.1.0` (kèm `.output/jahover-0.1.0-chrome.zip`): https://github.com/Duy18ND/jahover/releases/tag/v0.1.0.
+- v0.3 (Gemini 4 Carbon High — ĐÃ XONG): **In-Page Floating Study Modal `[訳] [Từ / Cụm | Cả câu] [×]`** ngay trên trang web (`HoverPopup.tsx`, `popup.css`, `index.ts`, `trigger.ts`, `scan.ts`, `core/japanese/grammarCatalog.ts`, `PHRASE_STUDY` & `SENTENCE_AI_STUDY` ở `background.ts`): (1) 3 cách mở tự nhiên không cần giữ `Shift` (dừng chuột ~280ms dwell có cầu di chuột vào Modal, click bắt cụm, tô chuột bôi đen); (2) Tab `Từ / Cụm` ghép cụm + số (`から5` → `kara5` → `từ 5`) và bắt tức thì mẫu ngữ pháp/trợ từ JLPT offline (`~から~まで`…) không tốn quota AI; (3) Tab `Cả câu` sổ trực tiếp trong Modal (Hiragana xanh sáng, Romaji, `VIETNAMESE` theo ngữ cảnh, thẻ Từ vựng + Hán–Việt, Lưới Chữ Hán 2 cột, Ngữ pháp chi tiết) mà vẫn khóa chặt API key ở `TRUSTED_CONTEXTS`. Đạt **523/523 unit test**, **18/18 E2E**, Visual QA khớp chuẩn ảnh mẫu.
+
+- v0.3.1 (Gemini 4 Carbon High — ĐÃ XONG): **Ấn đúp / Tô chuột mở thẳng Modal + Tối ưu tốc độ dịch** (`HoverPopup.tsx`, `popup.css`, `index.ts`, `core/providers/gemini.ts`, `core/japanese/study.ts`): (1) Xóa bỏ hoàn toàn luồng thanh trung gian `Dịch nhanh`, nối trực tiếp `dblclick` + `mouseup` mở thẳng Modal `[訳] [Từ / Cụm | Cả câu]` không nháy; (2) Kể cả khi ấn đúp vào từ thuần Katakana/Hiragana (như `ラジオ`), Modal nạp sẵn tức thì thẻ **Câu đang đọc**, **Chữ Hán trong câu đang đọc** (lưới 2 cột) và **Cấu trúc ngữ pháp trong câu này** + nút 1 chạm `Dịch & giải thích Cả câu →`, đồng thời sửa chuẩn ranh giới Katakana + trợ từ (`とラジオ`, `にお住まい`); (3) Tối ưu tốc độ AI 3x–5x: tắt `thinkingBudget: 0` trên Gemini 2.5/3 Flash JSON schema, ưu tiên `gemini-flash-lite-latest`, nhớ cooldown model 429/404 trong phiên (`0 ms` bỏ qua) và giảm trễ tự dịch câu xuống `180 ms`. Đạt **525/525 unit test**, **19/19 E2E**, Visual QA sạch.
+
+- v0.3.2 (Gemini 4 Carbon High — ĐÃ XONG): **Thu gọn Modal dễ nhìn + Không đè chữ + Click đúp & Khung bao trỏ chuột mượt 100%** (`HoverPopup.tsx`, `popup.css`, `index.ts`, `scan.ts`, `trigger.ts`): (1) Thu gọn Modal `352px` thoáng sạch (phiên âm 1 dòng `hiragana · romaji`, nghĩa súc tích, ô Chữ Hán 2 cột gọn, nút `Romaji` bật/tắt và thanh lọc `[Tất cả | Từ vựng | Chữ Hán | Ngữ pháp]` ở `Cả câu`, tự reset `scrollTop = 0` và tự co `maxHeight` theo khoảng trống trên/dưới để **tuyệt đối không đè che dòng chữ đang đọc**); (2) Bỏ bắt single-click gây nháy, ưu tiên trọn từ khi `dblclick` giữa chữ + tự lùi về đầu từ Katakana liền mạch (`ラジオ`), tách `stickyOpen` khỏi `pinned` để rê chuột sang từ tiếp theo luôn bao khung xanh rõ nét quanh cả cụm từ vựng – ngữ pháp (`放送だけでなく`…). Đạt **525/525 unit test**, **19/19 E2E** (`NFR-01` p50 `8.6 ms`, p95 `17.8 ms`), Visual QA 3 trạng thái sạch.
+
+## Active Workers & File Locks
+| Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| *(none — free to claim)* | `master` | *(free)* | *(idle)* | `idle` |
+
+## Việc tiếp & Checklist
+- [x] **MVP v0.1.0** (32/32 WBS, DoD 6/6) và **v0.2 → v0.3.2** đã commit `6fd1397`.
+- [x] **v0.2.0 Store-Ready (30/12/2026, Claude Sonnet 5.5, đã duyệt spec):** Toolbar Popup (`entrypoints/popup/`, `activeTab`), Ollama → `optional_host_permissions` (`optionalOriginForConfig`), Lịch sử câu ngữ pháp (`SidePanelHistory.tsx`, `listGrammarHistory`, `controller.showCachedEntry`), Sổ từ Sao lưu/Khôi phục JSON + `sanitizeSourceUrl` + theme, `PRIVACY.md`, 4 ảnh `docs/store/` 1280×800, cập nhật `DESIGN.md` 8.4/8.6/8.7 + `README.md`, version `0.2.0`. Kiểm chứng: `typecheck` 0 lỗi, **545/545 unit test**, **22/22 E2E** (NFR-01 p95 14,7 ms), `npm run zip` → `.output/jahover-0.2.0-chrome.zip` (11,11 MB, manifest đúng quyền).
+- [ ] **Còn lại (người dùng):** Reload `chrome://extensions/` kiểm tay Popup/Lịch sử/Sao lưu trên trang thật; nộp Chrome Web Store (cần tài khoản dev + URL `PRIVACY.md`). Chưa push, chưa tag `v0.2.0`.
+- [ ] *(v0.3.0 tùy chọn)* AnkiConnect, Pitch Accent, nhãn JLPT offline, tag Sổ từ, đồng bộ đám mây (Non-Goals của spec).
+- **Last Agent:** `Claude Code (Sonnet 5.5)` · **Handoff Mode:** `sequential` · **Next Agent:** `Chờ quyết định người dùng`
 
 ## Lưu ý
 - Chỉ lưu một API key mỗi lúc: đổi nhà cung cấp rồi lưu thì phải dán key mới (cố ý, để key không gửi nhầm nơi).
 - Đổi prompt/lược đồ thì tăng `version` trong `prompt.ts` (có test nhắc), rồi `npm run eval:grammar`.
 - Gemini miễn phí: Flash khoảng 20 lượt/ngày mỗi model, reset 15:00 giờ VN, hay trả 503.
 - T010 đã mở được luồng `gemini-3.5-flash-lite` chạy `--batch 100` rất nhanh (không còn kẹt mức 20 lượt/ngày của Flash thường).
+- **Agent/Skill (30/12):** `~/.claude/agents` chỉ bật 3 agent (`customer-persona-simulator`, `debugger`, `git-workflow-manager`); 31 agent `web-*` nằm ở `~/.claude/agents_pool` & `.gemini/config/agents/web`. Skill có sẵn đủ cho dự án này (`web-qa-playwright`, `duy-visual-qa`, `duy-ui-art-direction`, `tailwind-design-system`, `security-audit`, `accessible-animation`).

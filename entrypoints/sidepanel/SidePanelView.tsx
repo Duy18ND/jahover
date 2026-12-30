@@ -33,6 +33,9 @@ export interface SidePanelViewProps {
   onReanalyze: () => void;
   onDismissAborted: () => void;
   onOpenSettings: () => void;
+  /** Số câu trong Lịch sử; không truyền thì ẩn nút Lịch sử. */
+  historyCount?: number;
+  onOpenHistory?: () => void;
 }
 
 const focusRing =
@@ -216,6 +219,15 @@ function RefreshIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <path d="M21 12a9 9 0 1 1-2.64-6.36" />
       <polyline points="21 3 21 9 15 9" />
+    </svg>
+  );
+}
+
+function HistoryIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
     </svg>
   );
 }
@@ -850,6 +862,8 @@ export function SidePanelView({
   onReanalyze,
   onDismissAborted,
   onOpenSettings,
+  historyCount = 0,
+  onOpenHistory,
 }: SidePanelViewProps) {
   const [filter, setFilter] = useState<StudySectionFilter>('all');
   const [showRomaji, setShowRomaji] = useState(true);
@@ -900,6 +914,22 @@ export function SidePanelView({
                 onClick={onReanalyze}
               >
                 <RefreshIcon />
+              </button>
+            )}
+            {onOpenHistory && (
+              <button
+                type="button"
+                className={`${btnIcon} relative`}
+                title="Lịch sử câu đã phân tích"
+                aria-label={`Lịch sử (${historyCount} câu)`}
+                onClick={onOpenHistory}
+              >
+                <HistoryIcon />
+                {historyCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-accent px-1 text-center text-[10px] font-semibold leading-4 text-accent-fg tabular-nums">
+                    {historyCount > 99 ? '99+' : historyCount}
+                  </span>
+                )}
               </button>
             )}
             <button
@@ -983,6 +1013,11 @@ export function SidePanelView({
             <p className="m-0 max-w-[34ch] text-xs leading-[1.45] text-ink-muted">
               Câu đã phân tích sẽ được lưu cache để mở lại tức thì không tốn lượt AI.
             </p>
+            {onOpenHistory && historyCount > 0 && (
+              <button type="button" className={btnSecondarySm} onClick={onOpenHistory}>
+                Xem {historyCount} câu đã phân tích gần đây
+              </button>
+            )}
           </div>
         )}
 

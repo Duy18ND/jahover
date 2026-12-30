@@ -220,6 +220,24 @@ export function optionalOriginForProvider(provider: ProviderId): string | null {
   return OPTIONAL_PROVIDER_ORIGINS[provider] ?? null;
 }
 
+/**
+ * Origin cần xin quyền tùy chọn theo cấu hình. Ollama chỉ có quyền khai báo sẵn cho
+ * `localhost:11434` và `127.0.0.1:11434`; máy chủ/cổng khác trả null (dựa vào CORS của máy chủ đích).
+ */
+export function optionalOriginForConfig(config: Pick<AIConfig, 'provider' | 'baseUrl'>): string | null {
+  if (config.provider !== 'ollama') return optionalOriginForProvider(config.provider);
+  const raw = config.baseUrl?.trim() || 'http://localhost:11434';
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'http:' || (url.port || '80') !== '11434') return null;
+    if (url.hostname === 'localhost') return 'http://localhost:11434/*';
+    if (url.hostname === '127.0.0.1') return 'http://127.0.0.1:11434/*';
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export interface AIConfigValidationErrors {
   model?: string;
   apiKey?: string;

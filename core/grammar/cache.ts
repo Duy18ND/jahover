@@ -1,4 +1,5 @@
 import type { GrammarCacheEntry, JahoverDb } from '../db/schema.ts';
+import { parseGrammar, type GrammarResult } from './prompt.ts';
 
 export const MAX_CACHE_ENTRIES = 500;
 
@@ -41,4 +42,46 @@ export async function writeGrammarCache(
       await db.grammar_cache.bulkDelete(stale);
     }
   });
+}
+
+export interface GrammarHistoryItem {
+  hash: string;
+  sentence: string;
+  result: GrammarResult;
+  model: string;
+  lastUsed: number;
+}
+
+/** Các câu đã phân tích gần nhất; bỏ bản ghi hỏng hoặc theo cấu trúc prompt cũ không còn hợp lệ. */
+export async function listGrammarHistory(db: JahoverDb, limit = 50): Promise<GrammarHistoryItem[]> {
+  const entries = await db.grammar_cache.orderBy('lastUsed').reverse().limit(limit * 2).toArray();
+  const items: GrammarHistoryItem[] = [];
+  for (const entry of entries) {
+    if (items.length >= limit) break;
+    let result: GrammarResult | null = null;
+    try {
+      result = parseGrammar(JSON.stringify(entry.result), entry.sentence);
+    } catch {
+      result = null;
+    }
+    if (result) {
+      items.push({ hash: entry.hash, sentence: entry.sentence, result, model: entry.model, lastUsed: entry.lastUsed });
+    }
+  }
+  return items;
+}
+
+export async function deleteGrammarHistoryEntry(db: JahoverDb, hash: string): Promise<void> {
+  await db.grammar_cache.delete(hash);
+}
+
+/** Tìm không phân biệt hoa thường theo câu gốc và bản dịch tự nhiên. */
+export function filterGrammarHistory(items: readonly GrammarHistoryItem[], query: string): GrammarHistoryItem[] {
+  const needle = query.normalize('NFKC').trim().toLowerCase();
+  if (!needle) return [...items];
+  return items.filter(
+    (item) =>
+      item.sentence.normalize('NFKC').toLowerCase().includes(needle) ||
+      item.result.natural.toLowerCase().includes(needle),
+  );
 }

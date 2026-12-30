@@ -17,7 +17,10 @@ Tiện ích Chrome (Manifest V3) giúp người Việt đọc tiếng Nhật tr�
   - Trả về bản dịch tự nhiên, bản dịch sát cấu trúc, tách cụm từ có màu vai trò (chỉ bật furigana khi cụm có chữ Hán), phân tích trợ từ, mẫu ngữ pháp (kèm cấp JLPT tham khảo nếu có) và sắc thái câu.
   - Lưu cache cục bộ tới **500 câu** (câu lặp không gọi AI lần hai), hỗ trợ hủy yêu cầu đang chạy (`AbortController`), và hiện thẻ xác nhận quyền riêng tư trước lần gửi đầu tiên tới AI đám mây.
   - Hỗ trợ **Google Gemini (`gemini-flash-latest`)**, **Groq**, **OpenRouter**, hoặc **Ollama chạy cục bộ trên máy**.
+- **Toolbar Popup (v0.2.0):** bật/tắt nhanh toàn cục hoặc theo trang đang đọc, xem trạng thái từ điển/AI, mở Side Panel, Sổ từ, Cài đặt.
+- **Lịch sử câu ngữ pháp (v0.2.0):** nút đồng hồ trên Side Panel, tìm/mở lại/xóa các câu đã phân tích mà không tốn lượt AI.
 - **Sổ từ & Xuất CSV cho Anki:**
+  - **Sao lưu / Khôi phục JSON** (gộp theo `term+reading`, tối đa 5 MB / 20.000 mục); URL nguồn tự lược `?query` và `#hash`.
   - Lưu từ kèm câu ngữ cảnh và đường dẫn nguồn; tìm kiếm nhanh (phím `/`), xóa hàng loạt có hộp thoại xác nhận, và xuất CSV UTF-8 đã vô hiệu hóa công thức (`=`, `+`, `-`, `@`).
 
 ---
@@ -94,6 +97,8 @@ npm run zip
 ---
 
 ## Nguồn dữ liệu, Giấy phép & Quyền riêng tư
+
+Chi tiết từng quyền của extension: xem [PRIVACY.md](PRIVACY.md).
 
 - **EDRDG (JMdict, KANJIDIC2, KRADFILE):** Dữ liệu từ điển gốc thuộc *Electronic Dictionary Research and Development Group (EDRDG)*, sử dụng theo giấy phép **CC BY-SA 4.0** ([edrdg.org/edrdg/licence.html](https://www.edrdg.org/edrdg/licence.html)).
 - **Nghĩa tiếng Việt (Tác phẩm phái sinh):** Phần nghĩa tiếng Việt trong từ điển offline do máy dịch (LLM) tạo ra và phát hành theo giấy phép **CC BY-SA 4.0**; mọi nghĩa tiếng Việt trên giao diện đều gắn nhãn `dịch máy` kèm nút xem nghĩa gốc tiếng Anh (`EN`).

@@ -8,7 +8,7 @@ import {
   consentForDraft,
   discoverProviderModels,
   normalizeAIConfig,
-  optionalOriginForProvider,
+  optionalOriginForConfig,
   resetPrivacyConsent,
   switchProvider,
   testAIConnection,
@@ -73,8 +73,8 @@ function isAiConfigEqual(a: AIConfig, b: AIConfig): boolean {
   );
 }
 
-async function ensureOptionalHostPermission(provider: ProviderId): Promise<boolean> {
-  const origin = optionalOriginForProvider(provider);
+async function ensureOptionalHostPermission(config: Pick<AIConfig, 'provider' | 'baseUrl'>): Promise<boolean> {
+  const origin = optionalOriginForConfig(config);
   if (!origin) return true;
   if (!browser.permissions?.contains || !browser.permissions?.request) return true;
   try {
@@ -227,9 +227,9 @@ export function OptionsApp() {
     setAiErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    const granted = await ensureOptionalHostPermission(aiDraft.provider);
+    const granted = await ensureOptionalHostPermission(aiDraft);
     if (!granted) {
-      const origin = optionalOriginForProvider(aiDraft.provider);
+      const origin = optionalOriginForConfig(aiDraft);
       setPermissionNotice(
         `Chrome chưa được cấp quyền truy cập ${origin ?? aiDraft.provider}. Hãy chấp nhận hộp thoại cấp quyền để sử dụng nhà cung cấp này.`,
       );
@@ -256,9 +256,9 @@ export function OptionsApp() {
       return;
     }
 
-    const granted = await ensureOptionalHostPermission(aiDraft.provider);
+    const granted = await ensureOptionalHostPermission(aiDraft);
     if (!granted) {
-      const origin = optionalOriginForProvider(aiDraft.provider);
+      const origin = optionalOriginForConfig(aiDraft);
       setPermissionNotice(
         `Cần cấp quyền truy cập ${origin ?? aiDraft.provider} trước khi kiểm tra kết nối.`,
       );
@@ -282,9 +282,9 @@ export function OptionsApp() {
 
   const handleDiscoverModels = async () => {
     setPermissionNotice(null);
-    const granted = await ensureOptionalHostPermission(aiDraft.provider);
+    const granted = await ensureOptionalHostPermission(aiDraft);
     if (!granted) {
-      const origin = optionalOriginForProvider(aiDraft.provider);
+      const origin = optionalOriginForConfig(aiDraft);
       setPermissionNotice(`Cần cấp quyền truy cập ${origin ?? aiDraft.provider} trước khi quét danh sách model.`);
       return;
     }

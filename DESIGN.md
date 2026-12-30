@@ -539,6 +539,7 @@ Mọi thông báo lỗi dùng Banner viền trái `3px` + nền mềm (`--status
   7. **Khối Sắc thái (`nuance`) & Ghi chú AI:**
      - Đoạn văn phân tích sắc thái lịch sự/ngữ cảnh.
      - Chân trang cố định nhỏ (`12px`, `--text-muted`): *"Phân tích do AI tạo và có thể sai sót. Hãy đối chiếu với ngữ cảnh thực tế."*
+- **Lịch sử câu (v0.2.0):** nút đồng hồ cạnh nút Cài đặt trên header `48px` (badge số câu, `tabular-nums`). Bấm vào đổi sang màn danh sách: nút `←` quay lại, ô tìm `h-8`, tối đa 50 câu gần nhất (2 dòng câu Nhật, 1 dòng bản dịch, ngày + model) và nút `✕` xóa từng mục. Bấm một mục mở lại kết quả từ cache (`Từ cache`, không gọi AI, vẫn bấm được *Phân tích lại*). Có câu mới từ trang thì tự quay về màn kết quả.
 - **4 Trạng thái bắt buộc khác của Side Panel:**
   - **Trống (Empty):** Minh họa ký tự Nhật tối giản (không dùng ảnh lớn), tiêu đề `"Chọn một câu tiếng Nhật để phân tích"`, hướng dẫn 2 bước ngắn (Bôi đen trên trang → Bấm *Phân tích ngữ pháp*).
   - **Thông báo quyền riêng tư lần đầu (`FR-24`):** Hiện card xác nhận rõ trước lần gửi đầu tiên: nêu rõ **câu bôi đen sẽ gửi tới nhà cung cấp nào** (vd: Google Gemini), lưu ý **gói miễn phí có thể dùng dữ liệu để cải thiện model**, nút `[Đồng ý & Tiếp tục]` hoặc `[Đổi sang Ollama cục bộ]`.
@@ -571,7 +572,7 @@ Mọi thông báo lỗi dùng Banner viền trái `3px` + nền mềm (`--status
 - **Bố cục:** `max-width: 1040px` trên `--bg-canvas`, padding `24px`.
 - **Thanh đầu trang:**
   - Tiêu đề `Sổ từ đã lưu` + bộ đếm tổng số mục (`128 từ`, `tabular-nums`).
-  - Nút chính `[Xuất CSV cho Anki]` (kèm chú thích nhỏ UTF-8, an toàn công thức).
+  - Nút chính `[Xuất CSV cho Anki]` (kèm chú thích nhỏ UTF-8, an toàn công thức) và 2 nút phụ `[Sao lưu JSON]`, `[Nhập JSON]` (nhập gộp theo `term+reading`, tối đa 5 MB / 20.000 mục). Kết quả nhập hiện ở thanh `role="status"` ngay dưới header. URL nguồn luôn bị lược `?query` và `#hash`. Trang đồng bộ `data-theme` theo Cài đặt.
 - **Thanh tìm kiếm & Thao tác hàng loạt:**
   - Ô tìm kiếm (phím tắt `/`, tìm theo chữ Nhật, cách đọc, nghĩa hoặc câu ngữ cảnh).
   - Khi tick chọn `>= 1` mục: hiện thanh tác vụ nổi nhẹ `Đã chọn 4 mục` + nút Danger `[Xóa các mục đã chọn]` (mở modal xác nhận trước khi xóa theo `FR-20`).
@@ -579,6 +580,10 @@ Mọi thông báo lỗi dùng Banner viền trái `3px` + nền mềm (`--status
   - Cột: `[Checkbox]` · `Từ vựng & Cách đọc (lang="ja")` · `Nghĩa` · `Câu ngữ cảnh & Nguồn` · `Ngày lưu (tabular-nums)` · `Thao tác (Phát âm / Xóa)`.
   - Dài quá tự động thu gọn 2 dòng (`line-clamp-2`) và bung khi hover/chọn.
 - **Trạng thái trống:** Hướng dẫn ngắn cách bấm nút Lưu trên Popup Hover; và trạng thái `Không tìm thấy từ khớp với "..."` kèm nút `[Xóa bộ lọc]`.
+
+### 8.7 Bề mặt 7: Toolbar Popup & Icon thương hiệu (v0.2.0)
+- **Icon:** Sumi & Washi, giấy `#FAF8F5`, chữ mực, con triện đỏ góc dưới phải; `public/icon/{16,32,48,96,128}.png`.
+- **Popup rộng `320px`** (`entrypoints/popup/`): header `48px` (icon, `JAHOVER`, phiên bản) → 2 công tắc `role="switch"` (toàn cục; theo tên miền tab hiện tại, tên miền con bị tắt theo tên miền cha thì ghi *Đang tắt (theo …)*; trang `chrome://` khóa công tắc và báo *Không chạy trên trang nội bộ*) → dòng trạng thái từ điển / nguồn AI → nút chính *Mở Side Panel ngữ pháp* + 2 nút phụ *Sổ từ (N)*, *Cài đặt AI*. Chỉ dùng quyền `activeTab`, không dùng `tabs`.
 
 ---
 

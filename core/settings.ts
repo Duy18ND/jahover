@@ -90,3 +90,20 @@ export function settingsForHost(stored: Partial<Settings> | undefined, host: str
   const blocked = disabledHosts.some((domain) => host === domain || host.endsWith(`.${domain}`));
   return { enabled: enabled && !blocked, modifier };
 }
+
+/** Mục trong `disabledHosts` đang chặn `hostname` (chính nó hoặc tên miền cha), hoặc null. */
+export function matchingDisabledHost(disabledHosts: readonly string[], hostname: string): string | null {
+  const host = hostname.trim().toLowerCase();
+  return disabledHosts.find((domain) => host === domain || host.endsWith(`.${domain}`)) ?? null;
+}
+
+/**
+ * Bật/tắt extension cho `hostname`: nếu đang bị chặn (kể cả bởi tên miền cha) thì gỡ đúng mục khớp,
+ * nếu chưa thì thêm chính `hostname`. Trả mảng mới, không sửa mảng gốc.
+ */
+export function toggleHostDisabled(disabledHosts: readonly string[], hostname: string): string[] {
+  const matched = matchingDisabledHost(disabledHosts, hostname);
+  if (matched) return disabledHosts.filter((domain) => domain !== matched);
+  const checked = validateDomainInput(hostname);
+  return checked.ok ? [...disabledHosts, checked.domain] : [...disabledHosts];
+}

@@ -1,7 +1,16 @@
 import { liveQuery } from 'dexie';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createDb, type SavedWord } from '../core/db/schema.ts';
-import { filterWords, formatSavedAt, toCsv } from '../core/notebook.ts';
+import {
+  BACKUP_MAX_BYTES,
+  describeImport,
+  exportNotebookJson,
+  filterWords,
+  formatSavedAt,
+  importNotebookWords,
+  parseNotebookBackup,
+  toCsv,
+} from '../core/notebook.ts';
 
 const db = createDb();
 
@@ -9,6 +18,7 @@ type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; words:
 
 const btn =
   'inline-flex h-9 items-center justify-center rounded-md px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-focus)] disabled:cursor-not-allowed disabled:opacity-50';
+const btnSecondary = `${btn} border border-line-default bg-surface-1 text-ink-primary hover:bg-surface-2`;
 const btnPrimary = `${btn} bg-accent text-accent-fg hover:bg-accent-hover`;
 const btnDanger = `${btn} border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]`;
 const btnGhost = `${btn} h-7 px-2.5 text-xs text-ink-secondary hover:bg-surface-2`;
@@ -20,6 +30,23 @@ export function NotebookPage() {
   const [pendingDelete, setPendingDelete] = useState<number[] | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+
+  // Đồng bộ giao diện sáng/tối với Cài đặt.
+  useEffect(() => {
+    const apply = (raw: unknown) => {
+      const theme = (raw as { theme?: string } | undefined)?.theme;
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      else delete document.documentElement.dataset.theme;
+    };
+    void browser.storage.local.get('settings').then((stored) => apply(stored.settings)).catch(() => {});
+    const onChanged = (changes: Record<string, { newValue?: unknown }>) => {
+      if ('settings' in changes) apply(changes.settings?.newValue);
+    };
+    browser.storage.local.onChanged.addListener(onChanged);
+    return () => browser.storage.local.onChanged.removeListener(onChanged);
+  }, []);
 
   useEffect(() => {
     const subscription = liveQuery(() => db.saved_words.orderBy('createdAt').reverse().toArray()).subscribe({
@@ -96,6 +123,39 @@ export function NotebookPage() {
     URL.revokeObjectURL(url);
   };
 
+  const download = (content: string, type: string, name: string) => {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportJson = () =>
+    download(exportNotebookJson(words), 'application/json;charset=utf-8', `jahover-so-tu-${new Date().toISOString().slice(0, 10)}.json`);
+
+  const importJson = async (file: File | undefined) => {
+    if (fileRef.current) fileRef.current.value = '';
+    if (!file) return;
+    if (file.size > BACKUP_MAX_BYTES) {
+      setNotice({ kind: 'error', text: 'Tệp sao lưu quá lớn (tối đa 5 MB).' });
+      return;
+    }
+    const parsed = parseNotebookBackup(await file.text());
+    if (!parsed.ok) {
+      setNotice({ kind: 'error', text: parsed.error });
+      return;
+    }
+    try {
+      const result = await importNotebookWords(db, parsed.words);
+      setNotice({ kind: 'ok', text: describeImport(result, parsed.skippedInvalid) });
+    } catch {
+      setNotice({ kind: 'error', text: 'Không ghi được vào sổ từ. Hãy thử lại.' });
+    }
+  };
+
   return (
     <main className="mx-auto min-h-screen max-w-[1040px] bg-canvas px-6 py-6 font-sans text-ink-primary">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -105,10 +165,40 @@ export function NotebookPage() {
             {load.state === 'ready' ? `${words.length} từ` : load.state === 'loading' ? 'Đang tải…' : 'Lỗi tải'}
           </span>
         </div>
-        <button type="button" className={btnPrimary} disabled={!words.length} onClick={exportCsv}>
-          Xuất CSV cho Anki
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className={btnSecondary} disabled={!words.length} onClick={exportJson}>
+            Sao lưu JSON
+          </button>
+          <button type="button" className={btnSecondary} onClick={() => fileRef.current?.click()}>
+            Nhập JSON
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            tabIndex={-1}
+            aria-label="Chọn tệp sao lưu JSON"
+            onChange={(event) => void importJson(event.target.files?.[0])}
+          />
+          <button type="button" className={btnPrimary} disabled={!words.length} onClick={exportCsv}>
+            Xuất CSV cho Anki
+          </button>
+        </div>
       </header>
+
+      {notice && (
+        <p
+          role="status"
+          className={`mt-3 rounded-md border px-3 py-2 text-[13px] ${
+            notice.kind === 'ok'
+              ? 'border-[var(--accent-border)] bg-accent-subtle text-[var(--accent-subtle-fg)]'
+              : 'border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]'
+          }`}
+        >
+          {notice.text}
+        </p>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="relative min-w-60 max-w-[420px] flex-1">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { browser } from 'wxt/browser';
 import {
   AI_CONFIG_STORAGE_KEY,
@@ -22,6 +22,12 @@ import {
   type SidePanelState,
 } from './controller.ts';
 import { SidePanelView } from './SidePanelView.tsx';
+import { SidePanelHistory } from './SidePanelHistory.tsx';
+import {
+  deleteGrammarHistoryEntry,
+  listGrammarHistory,
+  type GrammarHistoryItem,
+} from '../../core/grammar/cache.ts';
 
 const db = createDb();
 
@@ -59,7 +65,23 @@ export function SidePanelApp() {
   const [sentenceKanji, setSentenceKanji] = useState<KanjiRecord[]>([]);
   const [offlineVocab, setOfflineVocab] = useState<StudyVocabItem[]>([]);
   const [savedVocabKeys, setSavedVocabKeys] = useState<ReadonlySet<string>>(() => new Set());
+  const [history, setHistory] = useState<GrammarHistoryItem[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const controllerRef = useRef<SidePanelController | null>(null);
+
+  const refreshHistory = useCallback(async () => {
+    try {
+      setHistory(await listGrammarHistory(db));
+    } catch {
+      // Bỏ qua nếu IndexedDB đang bận; lịch sử chỉ là tiện ích phụ.
+    }
+  }, []);
+
+  // Có kết quả mới (hoặc câu mới từ trang) thì quay về màn kết quả và làm mới số đếm.
+  useEffect(() => {
+    setShowHistory(false);
+    if (state.status === 'done' || state.status === 'idle') void refreshHistory();
+  }, [state, refreshHistory]);
 
   const activeSentence = state.status !== 'idle' ? state.sentence : '';
 
@@ -161,8 +183,26 @@ export function SidePanelApp() {
     }
   };
 
+  if (showHistory) {
+    return (
+      <SidePanelHistory
+        items={history}
+        onBack={() => setShowHistory(false)}
+        onOpen={(item) => controllerRef.current?.showCachedEntry(item)}
+        onDelete={(hash) => {
+          void deleteGrammarHistoryEntry(db, hash).then(refreshHistory);
+        }}
+      />
+    );
+  }
+
   return (
     <SidePanelView
+      historyCount={history.length}
+      onOpenHistory={() => {
+        void refreshHistory();
+        setShowHistory(true);
+      }}
       state={state}
       config={config}
       hasJaVoice={hasJaVoice}

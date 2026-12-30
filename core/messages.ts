@@ -4,6 +4,7 @@ import type { GrammarResult } from './grammar/prompt.ts';
 import type { LookupResult } from './japanese/lookup.ts';
 import type { PhraseOfflineStudy } from './japanese/study.ts';
 import type { PageSettings } from './settings.ts';
+import { sanitizeSourceUrl } from './notebook.ts';
 
 /** Các mã lỗi chuẩn theo SRS Chương 7, cộng thêm INVALID_INPUT cho kiểm đầu vào. */
 export type ErrorCode =
@@ -257,7 +258,7 @@ export function parseRuntimeMessage(raw: unknown): ParseResult {
           reading: cleanReading,
           meaning: meaning.trim(),
           sentence: sentence.trim(),
-          url: url.trim(),
+          url: sanitizeSourceUrl(url.trim()),
         },
       };
     }

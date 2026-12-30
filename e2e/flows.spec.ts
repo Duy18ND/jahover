@@ -241,3 +241,84 @@ test.describe('Bôi đen và ngữ pháp', () => {
     }
   });
 });
+
+test.describe('v0.2.0 Store-Ready', () => {
+  test('Toolbar Popup: hiện trạng thái, trang nội bộ khóa công tắc theo tên miền, tắt toàn cục ghi vào settings', async ({ ext, context, id }) => {
+    const popup = await context.newPage();
+    await popup.setViewportSize({ width: 320, height: 600 });
+    await popup.goto(`chrome-extension://${id}/popup.html`);
+    await expect(popup.getByRole('heading', { name: 'JAHOVER' })).toBeVisible();
+    await expect(popup.getByText(/Từ điển: Sẵn sàng/)).toBeVisible();
+    await expect(popup.getByText('Không chạy trên trang nội bộ của trình duyệt')).toBeVisible();
+    await expect(popup.getByRole('switch', { name: 'Bật hoặc tắt tra từ cho trang này' })).toBeDisabled();
+
+    await popup.getByRole('switch', { name: 'Bật hoặc tắt tra từ toàn cục' }).click();
+    await expect
+      .poll(() => ext.evaluate(async () => ((await chrome.storage.local.get('settings')).settings as { enabled?: boolean } | undefined)?.enabled))
+      .toBe(false);
+    expect(await popup.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('Lịch sử Side Panel: mở lại câu từ cache không gọi AI, xóa từng mục', async ({ web, ext, ai, context, id }) => {
+    await setAIConfig(ext, { provider: 'ollama', model: 'mock', baseUrl: ai.baseUrl });
+    await selectText(web, '#sentence');
+    await web.getByRole('button', { name: 'Phân tích ngữ pháp ↗' }).click();
+    await expect.poll(async () => (await readStore(ext, 'grammar_cache')).length).toBe(1);
+
+    const panel = await openPanelTab(context, id);
+    await panel.getByRole('button', { name: 'Lịch sử (1 câu)' }).click();
+    await expect(panel.getByText('Lịch sử câu đã phân tích')).toBeVisible();
+    await panel.getByRole('button', { name: /Tôi định đi Tokyo/ }).click();
+    await expect(panel.getByText('Từ cache')).toBeVisible();
+    expect(ai.requests).toHaveLength(1);
+
+    await panel.getByRole('button', { name: /^Lịch sử/ }).click();
+    await panel.getByRole('button', { name: /^Xóa câu/ }).click();
+    await expect(panel.getByText('Chưa có câu nào')).toBeVisible();
+    await expect.poll(async () => (await readStore(ext, 'grammar_cache')).length).toBe(0);
+  });
+
+  test('Sổ từ: URL lưu không dính ?query, sao lưu JSON rồi nhập lại khôi phục từ đã xóa', async ({ ext, context, id }) => {
+    await ext.evaluate(() =>
+      chrome.runtime.sendMessage({
+        type: 'WORD_SAVE',
+        term: '本',
+        reading: 'ほん',
+        meaning: 'sách',
+        sentence: '',
+        url: 'https://example.com/doc?token=bi-mat#phan',
+      }),
+    );
+    await expect.poll(async () => (await readStore(ext, 'saved_words')).length).toBe(1);
+    expect((await readStore(ext, 'saved_words'))[0]).toMatchObject({ url: 'https://example.com/doc' });
+
+    const notebook = await context.newPage();
+    await notebook.goto(`chrome-extension://${id}/notebook.html`);
+    const download = notebook.waitForEvent('download');
+    await notebook.getByRole('button', { name: 'Sao lưu JSON', exact: true }).click();
+    const file = await (await download).path();
+    const json = await readFile(file, 'utf8');
+    expect(json).toContain('"app": "jahover"');
+    expect(json).not.toContain('token');
+
+    await ext.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const open = indexedDB.open('jahover');
+          open.onsuccess = () => {
+            const tx = open.result.transaction('saved_words', 'readwrite');
+            tx.objectStore('saved_words').clear();
+            tx.oncomplete = () => resolve();
+          };
+        }),
+    );
+    await expect.poll(async () => (await readStore(ext, 'saved_words')).length).toBe(0);
+
+    await notebook.getByLabel('Chọn tệp sao lưu JSON').setInputFiles(file);
+    await expect(notebook.getByRole('status').filter({ hasText: 'Đã nhập 1 từ mới' })).toBeVisible();
+    await expect.poll(async () => (await readStore(ext, 'saved_words')).length).toBe(1);
+
+    await notebook.getByLabel('Chọn tệp sao lưu JSON').setInputFiles({ name: 'sai.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"khac"}') });
+    await expect(notebook.getByText('Đây không phải tệp sao lưu của JAHOVER.')).toBeVisible();
+  });
+});

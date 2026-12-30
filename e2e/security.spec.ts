@@ -97,8 +97,13 @@ test('đầu ra AI chứa HTML chỉ hiện dạng chữ', async ({ ext, ai, con
 
 test('gói build: quyền tối thiểu, không lộ tài nguyên, content script không chứa mã gọi AI', async () => {
   const manifest = JSON.parse(await readFile(join(EXTENSION_DIR, 'manifest.json'), 'utf8'));
-  expect([...manifest.permissions].sort()).toEqual(['sidePanel', 'storage', 'unlimitedStorage']);
-  expect(manifest.host_permissions).toEqual(['https://generativelanguage.googleapis.com/*', 'http://localhost:11434/*']);
+  expect([...manifest.permissions].sort()).toEqual(['activeTab', 'sidePanel', 'storage', 'unlimitedStorage']);
+  expect(manifest.permissions).not.toContain('tabs');
+  expect(manifest.host_permissions).toEqual(['https://generativelanguage.googleapis.com/*']);
+  expect(manifest.optional_host_permissions).toEqual(
+    expect.arrayContaining(['http://localhost:11434/*', 'http://127.0.0.1:11434/*']),
+  );
+  expect(manifest.action?.default_popup).toBe('popup.html');
   expect(manifest.web_accessible_resources).toBeUndefined();
   expect(manifest.externally_connectable).toBeUndefined();
   const content = await readFile(join(EXTENSION_DIR, 'content-scripts/content.js'), 'utf8');

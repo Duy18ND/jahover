@@ -13,10 +13,15 @@ export default defineConfig({
       96: 'icon/96.png',
       128: 'icon/128.png',
     },
-    permissions: ['storage', 'unlimitedStorage'],
-    // Gemini và Ollama cục bộ (SRS 5.5); Groq, OpenRouter chỉ xin khi người dùng chọn (T025).
-    host_permissions: ['https://generativelanguage.googleapis.com/*', 'http://localhost:11434/*'],
-    optional_host_permissions: ['https://api.groq.com/*', 'https://openrouter.ai/*'],
+    permissions: ['storage', 'unlimitedStorage', 'activeTab'],
+    // Chỉ Gemini có sẵn; Groq, OpenRouter, Ollama cục bộ chỉ xin khi người dùng chọn (T025). `activeTab` cho Toolbar Popup (không dùng `tabs`).
+    host_permissions: ['https://generativelanguage.googleapis.com/*'],
+    optional_host_permissions: [
+      'https://api.groq.com/*',
+      'https://openrouter.ai/*',
+      'http://localhost:11434/*',
+      'http://127.0.0.1:11434/*',
+    ],
     // caretPositionFromPoint có từ Chrome 128.
     minimum_chrome_version: '128',
   },
