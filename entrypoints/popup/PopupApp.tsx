@@ -49,6 +49,8 @@ export function PopupApp() {
   const [tab, setTab] = useState<ActiveTab>({ hostname: null });
   const [dictionary, setDictionary] = useState('Đang kiểm tra…');
   const [notebookCount, setNotebookCount] = useState(0);
+  // Chưa đọc xong cài đặt thì không cho ghi, tránh đè mặc định lên `settings` đã lưu.
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -56,6 +58,7 @@ export function PopupApp() {
       const next = normalizeSettings(stored[SETTINGS_STORAGE_KEY]);
       setSettings(next);
       applyTheme(next.theme);
+      setLoaded(true);
       setAi(normalizeAIConfig(stored[AI_CONFIG_STORAGE_KEY]));
 
       const [active] = await browser.tabs.query({ active: true, currentWindow: true });
@@ -83,9 +86,10 @@ export function PopupApp() {
   }, []);
 
   const save = useCallback(async (next: Settings) => {
+    if (!loaded) return;
     setSettings(next);
     await browser.storage.local.set({ [SETTINGS_STORAGE_KEY]: next });
-  }, []);
+  }, [loaded]);
 
   const hostname = tab.hostname;
   const blockedBy = hostname ? matchingDisabledHost(settings.disabledHosts, hostname) : null;

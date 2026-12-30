@@ -35,7 +35,8 @@
 ## Việc tiếp & Checklist
 - [x] **MVP v0.1.0** (32/32 WBS, DoD 6/6) và **v0.2 → v0.3.2** đã commit `6fd1397`.
 - [x] **v0.2.0 Store-Ready (30/12/2026, Claude Sonnet 5.5, đã duyệt spec):** Toolbar Popup (`entrypoints/popup/`, `activeTab`), Ollama → `optional_host_permissions` (`optionalOriginForConfig`), Lịch sử câu ngữ pháp (`SidePanelHistory.tsx`, `listGrammarHistory`, `controller.showCachedEntry`), Sổ từ Sao lưu/Khôi phục JSON + `sanitizeSourceUrl` + theme, `PRIVACY.md`, 4 ảnh `docs/store/` 1280×800, cập nhật `DESIGN.md` 8.4/8.6/8.7 + `README.md`, version `0.2.0`. Kiểm chứng: `typecheck` 0 lỗi, **545/545 unit test**, **22/22 E2E** (NFR-01 p95 14,7 ms), `npm run zip` → `.output/jahover-0.2.0-chrome.zip` (11,11 MB, manifest đúng quyền).
-- [ ] **Còn lại (người dùng):** Reload `chrome://extensions/` kiểm tay Popup/Lịch sử/Sao lưu trên trang thật; nộp Chrome Web Store (cần tài khoản dev + URL `PRIVACY.md`). Chưa push, chưa tag `v0.2.0`.
+- [x] **Phát hành v0.2.0 (30/12/2026):** test lại `typecheck` 0 lỗi · 545/545 unit · 22/22 E2E · zip 11,11 MB; code-review độc lập không có lỗi chặn (đã vá race Popup ghi đè settings). Đã push `master`, tag `v0.2.0`, GitHub Release kèm zip.
+- [ ] **Còn lại (người dùng):** nộp Chrome Web Store (cần tài khoản dev + URL `PRIVACY.md`); kiểm tay nâng cấp v0.1.0→v0.2.0 với Ollama (quyền tùy chọn, nếu mất thì lưu lại ở Cài đặt). Tồn đọng nhỏ: Phân tích lại câu từ Lịch sử khác model có thể tạo mục trùng; nhập JSON thiếu `createdAt` được coi là mới.
 - [ ] *(v0.3.0 tùy chọn)* AnkiConnect, Pitch Accent, nhãn JLPT offline, tag Sổ từ, đồng bộ đám mây (Non-Goals của spec).
 - **Last Agent:** `Claude Code (Sonnet 5.5)` · **Handoff Mode:** `sequential` · **Next Agent:** `Chờ quyết định người dùng`
 
